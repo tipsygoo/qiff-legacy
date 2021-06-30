@@ -1,0 +1,3 @@
+NAME = 'qiff'
+VERSION = '0.05.02'
+
