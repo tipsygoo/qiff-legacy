@@ -213,7 +213,7 @@ def sellOrder(sniff, ns):
 
   else:
 
-    targetPrice = SniffRead.SellOrder(sniff.data, 'target')
+    targetPrice = SniffOrderRead.SellOrderTarget(sniff.data)
 
     response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{executedQty:.8f}', f'{targetPrice:.8f}')
 
@@ -512,7 +512,7 @@ def flatReset(sniff, ns):
 
   target, stopLoss, dragBack = SniffTradeRead.Thresholds(sniff.data)
 
-  MaxVal, MinVal = SniffTradeRead.PriceMaxMin(sniff.data)
+  MaxPrice, MinPrice = SniffTradeRead.PriceMaxMin(sniff.data)
 
   boughtPrice = SniffOrderRead.BuyOrderPrice(sniff.data)
 
@@ -522,7 +522,7 @@ def flatReset(sniff, ns):
 
   noProfitPrice = SellOrderParams.RecursiveTargetCalculation(sniff.data, ns.df, profit = False)
 
-  minSelectedPrice = min(Max, noProfitPrice)
+  minSelectedPrice = min(MaxPrice, noProfitPrice)
 
   if currentPrice > boughtPrice:
 
