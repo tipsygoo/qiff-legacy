@@ -22,7 +22,7 @@ def main():
 
     sniffData = SniffExchangeUpdate.Precisions(sniffData, precisions)
 
-    Sniff.Save(sniffData, market)
+    Sniff.SaveData(sniffData, market)
 
   print('Exchange information manually updated for active sniffers')
 
