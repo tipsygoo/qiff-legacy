@@ -14,7 +14,7 @@ from topassets import TopObject, Tops, Filter
 from blacklisting import BlackList, WhiteList
 
 from sniffFunctions import Sniff
-from sniffexchangeFunctions import SniffExchnageUpdate
+from sniffexchangeFunctions import SniffExchangeUpdate
 
 from ktheaders import tickersOriginalHeaders, tickersCustomHeaders, tickerNumericHeaders
 
@@ -71,9 +71,9 @@ def sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange):
 
     precisions = Exchange.ParsePrecisions(market, exInfo)
 
-    sniffData[market] = SniffExchnageUpdate.Filters(sniffData[market], filters)
+    sniffData[market] = SniffExchangeUpdate.Filters(sniffData[market], filters)
 
-    sniffData[market] = SniffExchnageUpdate.Precisions(sniffData[market], precisions)
+    sniffData[market] = SniffExchangeUpdate.Precisions(sniffData[market], precisions)
 
     sniffData[market] = Sniff.SetAvgChange(sniffData[market], round(avgChange, 4))
 
@@ -97,12 +97,11 @@ def consolidateInformationAndSaveNewSniffers(avgChange):
 
     sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange)
 
-  else:
+  # else:
 
-    message = Notify.SetMessage(['No new top markets to process after checking active sniffers'])
+  #   message = Notify.SetMessage(['No new top markets to process after checking active sniffers'])
 
-    Notify.Send(message)
-
+  #   Notify.Send(message)
 
 class TopFinder(object):
 

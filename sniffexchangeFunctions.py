@@ -1,4 +1,4 @@
-class SniffExchnageUpdate(object):
+class SniffExchangeUpdate(object):
 
   def Filters(sniffData, filters):
 
