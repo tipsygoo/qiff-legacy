@@ -35,9 +35,11 @@ def main():
 
       updateMsg2 = Exchange.UpdateInfo()
 
-      updateMsg3 = init()
+      # updateMsg3 = init()
 
-      message = Notify.SetMessage([updateMsg1, updateMsg2, updateMsg3])
+      # message = Notify.SetMessage([updateMsg1, updateMsg2, updateMsg3])
+      message = Notify.SetMessage([updateMsg1, updateMsg2])
+
       Notify.Send(message)
 
       sleep(waitTime * 24)

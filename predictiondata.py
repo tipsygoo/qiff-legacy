@@ -185,7 +185,7 @@ class PredictionData(object):
 
     predictionData += pdata
 
-    predictionData += Append.BaseIndicators(sniff.market, sniff.data, baseInterval)
+    # predictionData += Append.BaseIndicators(sniff.market, sniff.data, baseInterval)
 
     predictionData.append(sniff.data['change'])
 
