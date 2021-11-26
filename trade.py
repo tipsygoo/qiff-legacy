@@ -54,7 +54,17 @@ class Trade(object):
 
     decimals = len(ref) - 1
 
-    return round(quantity, decimals)
+    ##
+    # Truncate quantity for open orders in case LOT_SIZE is updated by the Exchange
+    ##
+
+    if SniffTradeRead.Status(sniffData) < 2:
+
+      return round(quantity, decimals)
+    
+    else:
+
+      return Helper.Truncate(quantity, decimals)
 
   def FilterValidation(sniffData, quantity, price):
 
