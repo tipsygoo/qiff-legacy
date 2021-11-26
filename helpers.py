@@ -1,5 +1,6 @@
 import time
-import random
+
+from random import randint
 
 from datetime import datetime as dt
 from datetime import timedelta
@@ -68,13 +69,21 @@ class Helper(object):
 
     return x/y if y else 0
 
+  def Truncate(n , decimals = 0):
+
+    multiplier = 10 ** decimals
+
+    number = int(n * multiplier) / multiplier
+
+    return number if decimals > 0 else int(number)
+
   def RandomNumber():
 
     number = ''
     
     for x in range(0, 4):
       
-      number = number + str(random.randint(1, 99))
+      number = number + str(randint(1, 99))
 
     return number
 
