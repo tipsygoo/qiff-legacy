@@ -207,15 +207,17 @@ def sellOrder(sniff, ns):
 
   executedQty = SniffOrderRead.BuyOrderExecutedQty(sniff.data)
 
+  verifiedQty = Trade.LotSizeVerification(sniff.data, executedQty)
+
   if sMODE == 'WAIT_MARKET':
 
-    response, submitFlag = BinanceOrder.Market(sniff.market, 'SELL', f'{executedQty:.8f}')
+    response, submitFlag = BinanceOrder.Market(sniff.market, 'SELL', f'{verifiedQty:.8f}')
 
   else:
 
     targetPrice = SniffOrderRead.SellOrderTarget(sniff.data)
 
-    response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{executedQty:.8f}', f'{targetPrice:.8f}')
+    response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{verifiedQty:.8f}', f'{targetPrice:.8f}')
 
   if submitFlag:
 
@@ -684,17 +686,19 @@ def nextSellOrder(sniff, ns):
 
   orderType = SniffOrderRead.SellOrderType(sniff.data)
 
-  quantity = SniffOrderRead.BuyOrderExecutedQty(sniff.data)
+  executedQty = SniffOrderRead.BuyOrderExecutedQty(sniff.data)
+
+  verifiedQty = Trade.LotSizeVerification(sniff.data, executedQty)
   
   if orderType == 'MARKET':
 
-    response, submitFlag = BinanceOrder.Market(sniff.market, 'SELL', f'{quantity:.8f}')
+    response, submitFlag = BinanceOrder.Market(sniff.market, 'SELL', f'{verifiedQty:.8f}')
 
   elif orderType == 'LIMIT':
 
     target = SniffOrderRead.SellOrderTarget(sniff.data)
     
-    response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{quantity:.8f}', f'{target:.8f}')
+    response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{verifiedQty:.8f}', f'{target:.8f}')
     
   elif orderType == 'STOP_LOSS_LIMIT':
 
@@ -702,7 +706,7 @@ def nextSellOrder(sniff, ns):
 
     stopLoss = SniffOrderRead.SellOrderStopLoss(sniff.data)
 
-    response, submitFlag = BinanceOrder.StopLimit(sniff.market, 'SELL', f'{quantity:.8f}',
+    response, submitFlag = BinanceOrder.StopLimit(sniff.market, 'SELL', f'{verifiedQty:.8f}',
                                                                         f'{target:.8f}',
                                                                         f'{stopLoss:.8f}')
 
@@ -710,7 +714,7 @@ def nextSellOrder(sniff, ns):
 
     price, stopLoss, stopLimit = SniffOrderRead.OcoSellOrderLimits(sniff.data)
 
-    response, submitFlag = BinanceOcoOrder.New(sniff.market, 'SELL', f'{quantity:.8f}',
+    response, submitFlag = BinanceOcoOrder.New(sniff.market, 'SELL', f'{verifiedQty:.8f}',
                                                                      f'{price:.8f}',
                                                                      f'{stopLoss:.8f}',
                                                                      f'{stopLimit:.8f}')

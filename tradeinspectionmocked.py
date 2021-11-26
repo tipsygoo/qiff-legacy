@@ -224,6 +224,8 @@ def sellOrder(sniff, ns):
 
   executedQty = SniffOrderRead.BuyOrderExecutedQty(sniff.data)
 
+  verifiedQty = Trade.LotSizeVerification(sniff.data, executedQty)
+
   if sMODE == 'WAIT_MARKET':
 
     mockedMktPrice = Digest.LastPrice(ns.df)
@@ -232,7 +234,7 @@ def sellOrder(sniff, ns):
                                                   'MARKET',
                                                   sniff.market,
                                                   'SELL',
-                                                  f'{executedQty:.8f}',
+                                                  f'{verifiedQty:.8f}',
                                                   f'{mockedMktPrice:.8f}',
                                                   'NEW'
                                                   )
@@ -245,7 +247,7 @@ def sellOrder(sniff, ns):
                                                   'LIMIT',
                                                   sniff.market,
                                                   'SELL',
-                                                  f'{executedQty:.8f}',
+                                                  f'{verifiedQty:.8f}',
                                                   f'{targetPrice:.8f}',
                                                   'NEW'
                                                   )
@@ -727,7 +729,9 @@ def nextSellOrder(sniff, ns):
 
   orderType = SniffOrderRead.SellOrderType(sniff.data)
 
-  quantity = SniffOrderRead.BuyOrderExecutedQty(sniff.data)
+  executedQty = SniffOrderRead.BuyOrderExecutedQty(sniff.data)
+
+  verifiedQty = Trade.LotSizeVerification(sniff.data, executedQty)
 
   if orderType == 'MARKET':
 
@@ -737,7 +741,7 @@ def nextSellOrder(sniff, ns):
                                                   'MARKET',
                                                   sniff.market,
                                                   'SELL',
-                                                  f'{quantity:.8f}',
+                                                  f'{verifiedQty:.8f}',
                                                   f'{mockedMktPrice:.8f}',
                                                   'NEW'
                                                   )
@@ -750,7 +754,7 @@ def nextSellOrder(sniff, ns):
                                                   'LIMIT',
                                                   sniff.market,
                                                   'SELL',
-                                                  f'{quantity:.8f}',
+                                                  f'{verifiedQty:.8f}',
                                                   f'{target:.8f}',
                                                   'NEW'
                                                   )
@@ -765,7 +769,7 @@ def nextSellOrder(sniff, ns):
                                                   'STOP_LOSS_LIMIT',
                                                   sniff.market,
                                                   'SELL',
-                                                  f'{quantity:.8f}',
+                                                  f'{verifiedQty:.8f}',
                                                   f'{target:.8f}',
                                                   'NEW',
                                                   stopPrice = f'{stopLoss:.8f}'
@@ -778,7 +782,7 @@ def nextSellOrder(sniff, ns):
     fakeResponse, submitFlag = MockedOrder.SubmitOco(
                                                       sniff.market,
                                                       'SELL',
-                                                      f'{quantity:.8f}',
+                                                      f'{verifiedQty:.8f}',
                                                       f'{price:.8f}', 
                                                       f'{stopLoss:.8f}',
                                                       f'{stopLimit:.8f}',
