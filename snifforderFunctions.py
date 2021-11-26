@@ -5,10 +5,11 @@ class SniffOrderUpdate(object):
 
   def AddSellOrderRegister(sniffData):
 
-    currentStatus = sniffData['sell_order'][-1]['status']
+    carryingStatus = sniffData['sell_order'][-1]['status']
+    carryingErrorLog = sniffData['sell_order'][-1]['error_log']
 
     sniffData['sell_order'].append({
-                                    'status' : currentStatus,
+                                    'status' : carryingStatus,
                                     'target' : '-1',
                                     'trailing' : False,
                                     'previous_target' : '-1',
@@ -29,8 +30,8 @@ class SniffOrderUpdate(object):
                                     'limit' : '-1',
                                     'stop_exe_qty' : '-1',
                                     'cancel_id' : 'NaN',
-                                    'submit_log' : 'NaN',
-                                    'condition_log' : 'NaN'
+                                    'execution_time' : 'NaN',
+                                    'error_log' : carryingErrorLog
                                   })
 
     return sniffData
