@@ -23,7 +23,7 @@ permanentBlkList = [
                     'EURUSDT', 'EURBUSD',
                     'AUDUSDT', 'AUDBUSD',
 
-                    'COCOSBNB', 'COCOSUSDT',
+                    'SKYBTC',
 
                     'ADADOWNUSDT', 'ADAUPUSDT',
                     'BNBDOWNUSDT', 'BNBUPUSDT',
@@ -48,8 +48,8 @@ permanentBlkList = [
                     'XRPBNB', 'XRPUSDT', 'XRPBTC', 'XRPETH',
                     'TRXBNB', 'TRXUSDT', 'TRXBTC', 'TRXETH',
                     'JSTBNB', 'JSTUSDT', 'JSTBTC', 'JSTETH',
-                    'DOGEBNB', 'DOGEUSDT', 'DOGEBTC', 'DOGEETH',
-                    'SHIBBNB', 'SHIBUSDT', 'SHIBBTC', 'SHIBETH',
+                    # 'DOGEBNB', 'DOGEUSDT', 'DOGEBTC', 'DOGEETH',
+                    # 'SHIBBNB', 'SHIBUSDT', 'SHIBBTC', 'SHIBETH',
                     'RUNEBNB', 'RUNEUSDT', 'RUNEBTC', 'RUNEETH',
 
                     'ADABNB', 'ADAUSDT', 'ADABTC', 'ADAETH',         # ASSETS IN LENDING
@@ -115,7 +115,6 @@ class BlackList(object):
   def RevisionTime():
 
     jsonObject = JsonObjects.Load('blk')
-    # jsonObject = JsonObjects.Inits('blk')
 
     revisedTime = jsonObject['blk']['revised_at']
 
