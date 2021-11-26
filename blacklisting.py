@@ -257,7 +257,6 @@ class Listings(object):
 
   def RunUpdates():
 
-    # blkMarkets, blkObject = BlackList.Read(getObject = True)
     blkMarkets = BlackList.Read()
 
     blkObject = BlackList.ObjectData()
