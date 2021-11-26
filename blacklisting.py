@@ -70,26 +70,6 @@ temporaryWhtList = []
 
 class BlackList(object):
 
-  # def Read(getObject = False):
-
-  #   jsonObject = JsonObjects.Load('blk')
-
-  #   blkMarkets = []
-
-  #   if jsonObject['blk']['assets']:
-
-  #     totalAssets = len(jsonObject['blk']['assets'])
-
-  #     for i in range(0, totalAssets):
-
-  #       blkMarkets.append(jsonObject['blk']['assets'][i]['pair'])  
-
-  #   if not getObject:
-
-  #     return blkMarkets
-
-  #   return blkMarkets, jsonObject['blk']
-
   def Read():
 
     jsonObject = JsonObjects.Load('blk')
