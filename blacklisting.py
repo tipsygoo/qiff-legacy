@@ -165,7 +165,6 @@ class WhiteList(object):
   def Read():
 
     jsonObject = JsonObjects.Load('wht')
-    # jsonObject = JsonObjects.Inits('wht')
 
     whtMarkets = jsonObject['wht']
   
