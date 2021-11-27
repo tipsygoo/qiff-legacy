@@ -24,13 +24,19 @@ from subprocesses import SubProcess
 from digestindicators import Digest
 
 from dataframes import SniffFrames
+
 from csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
+
+from connectiontest import ConnTest
+
+from sniffFunctions import Sniff
+
 
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
-from connectiontest import reConnectionAttempts, ConnTest
-
 from configfortraining import klTh, trainingIntervals
+
+from connectiontest import reConnectionAttempts
 
 
 class csniff(object):
