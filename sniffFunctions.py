@@ -319,12 +319,6 @@ class Sniff(object):
 
     return sniffData
 
-  def ReadSummaryPercent(sniffData):
-
-    percent = sniffData['summary']['percent']
-
-    return percent
-
   def ReadTimeCreated(sniffData):
 
     timeCreated = sniffData['time_created']
@@ -337,15 +331,34 @@ class Sniff(object):
 
     return timeFinished
 
+  def ReadSwipingPosition(sniffData):
+
+    position = sniffData['swiping_position']
+
+    return position
+
+
   def ReadSummaryDuration(sniffData):
 
     duration = sniffData['summary']['duration']
 
     return duration
 
-  def ReadSwipingPosition(sniffData):
+  def ReadSummaryPercent(sniffData):
 
-    position = sniffData['swiping_position']
+    percent = sniffData['summary']['percent']
 
-    return position
+    return percent
+
+  def ReadSummaryInvestedAmount(sniffData):
+
+    investedAmount = sniffData['summary']['invested_amount']
+
+    return investedAmount
+  
+  def ReadSummaryReturnedAmount(sniffData):
+
+    returnedAmount = sniffData['summary']['returned_amount']
+
+    return returnedAmount
 
