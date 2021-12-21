@@ -3,8 +3,6 @@ import pandas as pd
 import hmac, hashlib
 import urllib3, certifi
 
-from text import Text
-from notify import Notify
 from orders import OrderId
 from helpers import Stamp, Helper
 from credentials import Key, Secret
@@ -37,16 +35,10 @@ class Binance(object):
         
     try:
 
-      # if header:
-
       head = header if header else {}
 
       requestResponse = http.request(method, url, headers = head, timeout = timeout)
-      
-      # else:
-        
-      #   requestResponse = http.request(method, url, timeout = timeout)
-  
+
       if requestResponse.status == 200:
         
         jsonRequestResponse = json.loads(requestResponse.data.decode('utf-8'))
@@ -62,9 +54,6 @@ class Binance(object):
         return binanceApiMSG, False
 
     except Exception as e:  
-
-      # print(Text.RED + 'error: Problem found [@Binance.SubmitRequest]' + Text.END)
-      # print(Text.RED + str(e) + Text.END)
 
       return 'HTTP Exception @Binance.SubmitRequest, {}'.format(e), False
 
