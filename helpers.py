@@ -54,7 +54,7 @@ class Time(object):
 
     endTime = startTime + timedelta(seconds=sec)
 
-    delta = endTime - dt.now()
+    # delta = endTime - dt.now()
 
     if dt.now() > endTime:
 
@@ -62,6 +62,13 @@ class Time(object):
     
     return False
 
+class DateTime():
+
+  def DeltaDaysFromNowISO(date):
+
+    days = (dt.strptime(date, '%Y%m%d') - dt.now()).days
+
+    return days
 
 class Helper(object):
 
