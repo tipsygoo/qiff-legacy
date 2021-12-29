@@ -331,6 +331,18 @@ class Sniff(object):
 
     return timeFinished
 
+  def ReadAvgChange(sniffData):
+
+    avgChange = sniffData['avg_change']
+
+    return avgChange
+
+  def ReadMarketChange(sniffData):
+
+    marketChange = sniffData['change']
+
+    return marketChange
+
   def ReadSwipingPosition(sniffData):
 
     position = sniffData['swiping_position']
