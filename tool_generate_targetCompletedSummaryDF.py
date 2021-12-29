@@ -5,61 +5,50 @@ import pandas as pd
 
 from text import Text
 
-from helpers import Stamp, DateTime
+from helpers import Stamp, DateTime, Helper
 
 from binaryfiles import saveBinary
 
-# from normalization import Normalize
-
 from sniffFunctions import Sniff
-# from sniffintervalFunctions import SniffIntervalRead
 from snifforderFunctions import SniffOrderRead
 
 from config import wrappedSniffFolder
 
 
 daysToProcess = 30
-lwInt = '3m'
-mdInt = '15m'
 
 analysisDirectory = 'tools/analysis/dfs'
 
 quoteAssets = ['BTC', 'BNB', 'ETH', 'USDT', 'BUSD']
 
-headers = ('Start Time', 'Base Asset', 'Quote Asset', 'Days', 'Mins', 'Buy Price', 'Invested Amount', 'Sell Price', 'Returned Amount', 'End Time',
-          'Avg Change', 'Change')
-          # ,
-          # 'lwIntMax', 'lwIntMin', 'lwIntEMARef', 'lwIntEMASup High', 'lwIntEMASup Low',
-          # 'mdIntMax', 'mdIntMin', 'mdIntEMARef', 'mdIntEMASup High', 'mdIntEMASup Low',
-          # "X' Low Interval BuyPrice", "X' Low Interval EMARef", "X' Low Interval EMASup High", "X' Low Interval EMASup Low",
-          # "X' Mid Interval BuyPrice", "X' Mid Interval EMARef", "X' Mid Interval EMASup High", "X' Mid Interval EMASup Low")
+headers = ('Start Time', 'Base Asset', 'Quote Asset', 'Days', 'Mins', 'Buy Price', 'Invested Amount', 'Sell Price', 'Returned Amount', 'End Time')
 
 df = pd.DataFrame(columns = headers)
 
 
-def getQuoteAsset(market):
+# def getQuoteAsset(market):
   
-  for quoteAsset in quoteAssets :
+#   for quoteAsset in quoteAssets :
       
-    idx = len(quoteAsset)
+#     idx = len(quoteAsset)
 
-    if market[-idx:] == quoteAsset: 
+#     if market[-idx:] == quoteAsset: 
       
-      return quoteAsset
+#       return quoteAsset
   
-  return False
+#   return False
 
-def getBaseAsset(market):
+# def getBaseAsset(market):
 
-  for quoteAsset in quoteAssets:
+#   for quoteAsset in quoteAssets:
     
-    idx = len(quoteAsset)
+#     idx = len(quoteAsset)
 
-    if market[-idx:] == quoteAsset:
+#     if market[-idx:] == quoteAsset:
       
-      return market[:-idx]
+#       return market[:-idx]
   
-  return False
+#   return False
 
 def listFoldersWithTargetCategory():
 
@@ -110,14 +99,14 @@ def loadWrappedSniffData(folder):
 
   return sniffJson[market] if sniffJson else False
 
-def analysisPerQuoteAsset(folders):
+def generateDf(folders):
 
   for idx, folder in enumerate(folders):
 
     data = loadWrappedSniffData(folder)
 
-    baseAsset = getBaseAsset(folder.split(' ')[2])
-    quoteAsset = getQuoteAsset(folder.split(' ')[2])
+    quoteAsset = Helper.GetQuoteAsset(folder.split(' ')[2])
+    baseAsset = Helper.GetBaseAsset(folder.split(' ')[2])
 
     ##
     # Time when buy order was placed (executed)
@@ -146,52 +135,6 @@ def analysisPerQuoteAsset(folders):
     df.loc[idx, 'Sell Price'] = SniffOrderRead.SellOrderPrice(data)
     df.loc[idx, 'Returned Amount'] = Sniff.ReadSummaryReturnedAmount(data)
     df.loc[idx, 'End Time'] = endTime
-    df.loc[idx, 'Avg Change'] = Sniff.ReadAvgChange(data)
-    df.loc[idx, 'Change'] = Sniff.ReadMarketChange(data)
-
-    # lwIntMax, lwIntMin = SniffIntervalRead.MaxMin(data, lwInt)
-    # (lwIntEMARefN, lwIntEMARefVal) = SniffIntervalRead.EMAReference(data, lwInt)
-    # (lwIntEMASupHighN, lwIntEMASupHighVal), (lwIntEMASupLowN, lwIntEMASupLowVal) = SniffIntervalRead.EMASupport(data, lwInt)
-
-    # df.loc[idx, 'lwIntMax'] = lwIntMax
-    # df.loc[idx, 'lwIntMin'] = lwIntMin
-    # df.loc[idx, 'lwIntEMARef'] = lwIntEMARefVal
-    # df.loc[idx, 'lwIntEMASup High'] = lwIntEMASupHighVal
-    # df.loc[idx, 'lwIntEMASup Low'] = lwIntEMASupLowVal
-
-    # mdIntMax, mdIntMin = SniffIntervalRead.MaxMin(data, mdInt)
-    # (mdIntEMARefN, mdIntEMARefVal) = SniffIntervalRead.EMAReference(data, mdInt)
-    # (mdIntEMASupHighN, mdIntEMASupHighVal), (mdIntEMASupLowN, mdIntEMASupLowVal) = SniffIntervalRead.EMASupport(data, mdInt)
-    
-    # df.loc[idx, 'mdIntMax'] = mdIntMax
-    # df.loc[idx, 'mdIntMin'] = mdIntMin
-    # df.loc[idx, 'mdIntEMARef'] = mdIntEMARefVal
-    # df.loc[idx, 'mdIntEMASup High'] = mdIntEMASupHighVal
-    # df.loc[idx, 'mdIntEMASup Low'] = mdIntEMASupLowVal
-
-    # normVal = Normalize.FeatureScaling(buyPrice, lwIntMin, lwIntMax)
-    # df.loc[idx, "X' Low Interval BuyPrice"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(lwIntEMARefVal, lwIntMin, lwIntMax)
-    # df.loc[idx, "X' Low Interval EMARef"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(lwIntEMASupHighVal, lwIntMin, lwIntMax)
-    # df.loc[idx, "X' Low Interval EMASup High"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(lwIntEMASupLowVal, lwIntMin, lwIntMax)
-    # df.loc[idx, "X' Low Interval EMASup Low"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(buyPrice, mdIntMin, mdIntMax)
-    # df.loc[idx, "X' Mid Interval BuyPrice"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(mdIntEMARefVal, mdIntMin, mdIntMax)
-    # df.loc[idx, "X' Mid Interval EMARef"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(mdIntEMASupHighVal, mdIntMin, mdIntMax)
-    # df.loc[idx, "X' Mid Interval EMASup High"] = normVal if normVal >= 0 else -1
-
-    # normVal = Normalize.FeatureScaling(mdIntEMASupLowVal, mdIntMin, mdIntMax)
-    # df.loc[idx, "X' Mid Interval EMASup Low"] = normVal if normVal >=0 else -1
 
   return df
 
@@ -202,7 +145,7 @@ def main():
 
   filteredFolders = filterByDate(allFolders)
 
-  summarizedDf = analysisPerQuoteAsset(filteredFolders)
+  summarizedDf = generateDf(filteredFolders)
 
   fileName = str(daysToProcess) + 'days_targetCompletedSummary_' + Stamp.ToISO().replace(' ', '_')
 
