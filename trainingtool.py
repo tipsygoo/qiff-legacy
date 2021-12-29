@@ -18,6 +18,8 @@ from strategy import Strategy
 from topassets import TopObject
 from filemanagement import FolderHandling
 
+from notify import Notify
+
 from wsfunctions import WSFunction
 from subprocesses import SubProcess
 
@@ -458,6 +460,10 @@ class TradeBotSubProcess(object):
     ws_p.terminate()
 
     nsMain.newSniffCheck = False
+
+    terminatedMessage = Notify.SetMessage(['Training Tool Terminated'])
+
+    Notify.Send(terminatedMessage)
 
 def main(arg):
 

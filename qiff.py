@@ -12,6 +12,8 @@ from helpers import Stamp
 from topfinder import TopFinder
 from topassets import TopObject, Tops
 
+from notify import Notify
+
 from wsfunctions import WSFunction
 
 from swipingtechnic import Swiping
@@ -270,6 +272,10 @@ class Qiff(object):
     ws_p.terminate()
 
     nsMain.exploreNewMarkets = False
+
+    terminatedMessage = Notify.SetMessage(['Qiff Terminated'])
+
+    Notify.Send(terminatedMessage)
 
 def main(arg):
 
