@@ -26,30 +26,6 @@ headers = ('Start Time', 'Base Asset', 'Quote Asset', 'Days', 'Mins', 'Buy Price
 df = pd.DataFrame(columns = headers)
 
 
-# def getQuoteAsset(market):
-  
-#   for quoteAsset in quoteAssets :
-      
-#     idx = len(quoteAsset)
-
-#     if market[-idx:] == quoteAsset: 
-      
-#       return quoteAsset
-  
-#   return False
-
-# def getBaseAsset(market):
-
-#   for quoteAsset in quoteAssets:
-    
-#     idx = len(quoteAsset)
-
-#     if market[-idx:] == quoteAsset:
-      
-#       return market[:-idx]
-  
-#   return False
-
 def listFoldersWithTargetCategory():
 
   foldersWithTargetCategory = os.listdir(wrappedSniffFolder + '/' + 'target')
