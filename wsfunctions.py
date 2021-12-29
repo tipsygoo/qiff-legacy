@@ -23,11 +23,11 @@ class WSFunction(object):
       for n in range(0, totalMarkets):
 
         market = markets[n].lower()
-                                                          
+
         if n < totalMarkets - 1:
 
-          stream = stream + market + '@kline_' + tradeInterval + '/'     
-                                                        
+          stream = stream + market + '@kline_' + tradeInterval + '/'
+
         else:
 
           stream = stream + market + '@kline_' + tradeInterval
@@ -65,8 +65,9 @@ class WSFunction(object):
         print(Text.RED + 'error: ' + Text.BOLD + str(e) + Text.END)
 
         if str(e) != '[Errno 110] Connection timed out':
-                  
-          message = Notify.SetMessage(['Web Socket Disconnected', '<b>' + str(e) + '</b>'])           
+
+          message = Notify.SetMessage(['Web Socket Disconnected', '<b>' + str(e) + '</b>'])
+
           Notify.Send(message)
 
         nsMain.wsActive = False
