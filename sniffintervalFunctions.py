@@ -87,35 +87,35 @@ class SniffIntervalRead(object):
 
   def EMAReference(sniffData, interval):
     
-    n = sniffData['intervals'][interval]['ema_ref']['n']
-
-    avgValue = sniffData['intervals'][interval]['ema_ref']['value']
+    n = sniffData['intervals'][interval]['indicators']['ema_ref']['n']
+    avgValue = sniffData['intervals'][interval]['indicators']['ema_ref']['value']
     
     return (n, avgValue)
 
   def EMASupport(sniffData, interval):
     
-    nHigh = sniffData['intervals'][interval]['ema_support']['high']['n']
-    avgHigh = sniffData['intervals'][interval]['ema_support']['high']['value']
-    nLow = sniffData['intervals'][interval]['ema_support']['low']['n']
-    avgLow = sniffData['intervals'][interval]['ema_support']['low']['value']
-    
+    nHigh = sniffData['intervals'][interval]['indicators']['ema_support']['high']['n']
+    avgHigh = sniffData['intervals'][interval]['indicators']['ema_support']['high']['value']
+
+    nLow = sniffData['intervals'][interval]['indicators']['ema_support']['low']['n']
+    avgLow = sniffData['intervals'][interval]['indicators']['ema_support']['low']['value']
+
     return (nHigh, avgHigh), (nLow, avgLow)
 
   def RSI(sniffData, interval):
 
-    lastRSI = sniffData['intervals'][interval]['rsi']['last_value']
-    rsiFlag = sniffData['intervals'][interval]['rsi']['direction_flag']['flag']
-    rsiLevel = sniffData['intervals'][interval]['rsi']['direction_flag']['level']
+    lastRSI = sniffData['intervals'][interval]['indicators']['rsi']['last_value']
+    rsiFlag = sniffData['intervals'][interval]['indicators']['rsi']['direction_flag']['flag']
+    rsiLevel = sniffData['intervals'][interval]['indicators']['rsi']['direction_flag']['level']
     
     return lastRSI, rsiFlag, rsiLevel
 
   def MACD(sniffData, interval):
     
-    cicle = sniffData['intervals'][interval]['macd']['cicle']
-    crossLevel = sniffData['intervals'][interval]['macd']['cross_level']
-    flag = sniffData['intervals'][interval]['macd']['direction_flag']['flag']
-    flagLevel = sniffData['intervals'][interval]['macd']['direction_flag']['level']
+    cicle = sniffData['intervals'][interval]['indicators']['macd']['cicle']
+    crossLevel = sniffData['intervals'][interval]['indicators']['macd']['cross_level']
+    flag = sniffData['intervals'][interval]['indicators']['macd']['direction_flag']['flag']
+    flagLevel = sniffData['intervals'][interval]['indicators']['macd']['direction_flag']['level']
     
     return cicle, crossLevel, flag, flagLevel
 
