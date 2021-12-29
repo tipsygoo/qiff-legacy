@@ -111,7 +111,7 @@ def createSniffObjects(markets, nsMain):
 
     else:
 
-      print(Text.RED + 'error: Sniff for ' + market + ' not found, @qiffmocked/createSniffObjects' + Text.END)
+      print(Text.RED + 'error: Sniff for ' + market + ' not found, @qiff/createSniffObjects' + Text.END)
 
   return objDict
 
