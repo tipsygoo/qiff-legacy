@@ -1,31 +1,36 @@
-import pickle
+# import pickle
 
-from text import Text
+# from text import Text
+from binaryfiles import readBinary
 
 from config import modelsFolder
 
 
-tradeModelPath = modelsFolder + '/' + 'trade'
+# tradeModelPath = modelsFolder + '/' + 'trade'
 
-trailModelPath = modelsFolder + '/' + 'trail'
+# trailModelPath = modelsFolder + '/' + 'trail'
 
-def loadModel(path):
+# def loadModel(path):
 
-  try:
+#   try:
 
-    with open(path, 'rb') as f:
+#     with open(path, 'rb') as f:
 
-      model = pickle.load(f)
+#       model = pickle.load(f)
 
-      return model
+#       return model
           
-  except Exception as e:
+#   except Exception as e:
       
-    print(Text.RED + 'error: File not found @prediction.loadModel ' + str(e) + Text.END)
+#     print(Text.RED + 'error: File not found @prediction.loadModel ' + str(e) + Text.END)
 
-tradeModel = loadModel(tradeModelPath)
+# tradeModel = loadModel(tradeModelPath)
 
-trailModel = loadModel(trailModelPath)
+# trailModel = loadModel(trailModelPath)
+
+tradeModel = readBinary(modelsFolder, 'trade')
+
+trailModel = readBinary(modelsFolder, 'trail')
 
 
 class Oracle(object):
@@ -41,5 +46,4 @@ class Oracle(object):
     prediction = trailModel.predict([data])[0]
 
     return prediction
-
 
