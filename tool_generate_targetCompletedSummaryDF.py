@@ -7,17 +7,13 @@ from text import Text
 
 from helpers import Stamp, DateTime, Helper
 
-from binaryfiles import saveBinary
-
 from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 
-from config import wrappedSniffFolder
+from config import wrappedSniffFolder, analysisDfsFolder
 
 
 daysToProcess = 30
-
-analysisDirectory = 'tools/analysis/dfs'
 
 quoteAssets = ['BTC', 'BNB', 'ETH', 'USDT', 'BUSD']
 
@@ -125,7 +121,7 @@ def main():
 
   fileName = str(daysToProcess) + 'days_targetCompletedSummary_' + Stamp.ToISO().replace(' ', '_')
 
-  saveBinary(summarizedDf, analysisDirectory, fileName)
+  summarizedDf.to_csv(analysisDfsFolder + '/' + fileName + '.csv')
 
 
 if __name__ == '__main__':
