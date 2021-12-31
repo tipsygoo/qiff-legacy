@@ -30,7 +30,6 @@ class CMD(object):
 
         if error[1] :
 
-          # print(Text.RED + 'error: Relocation sniffer failed, please check' + Text.END)
           print(Text.RED + 'error: Command: ' + ''.join(error[0]) + 'returned an error' + Text.END) 
 
           return False
@@ -42,8 +41,6 @@ class CMD(object):
   def Popen(commands, wd = False):
 
     if commands:
-
-      # results = []
 
       for cmd in commands:
 
