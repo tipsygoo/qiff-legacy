@@ -4,29 +4,89 @@ from cmdfunctions import CMD
 
 from config import activeSniffFolder, wrappedSniffFolder
 
+
+def verifyIfFileExists(filename, wd = False):
+
+  cmd = ['ls']
+
+  response, returnCode = CMD.Popen(cmd, wd)
+
+  if returnCode == 0:
+
+    fileList = response[0].decode("utf-8").split('\n')
+
+    for f in fileList:
+
+      if f == filename:
+
+        return True
+
+  return False
+
+def moveFile(sourceFolder, filename, destPath):
+
+  if verifyIfFileExists(filename, sourceFolder):
+
+    cmd = ['mv', '-f', filename, destPath]
+    # cmd = ['mv', '-f', filename, '../../' + destPath]
+
+    cmdFlag = CMD.Call([cmd], sourceFolder)
+
+    return cmdFlag
+
+  return False
+
+def removeFile(sourceFolder, filename):
+
+  if verifyIfFileExists(filename, sourceFolder):
+
+    cmd = ['rm', filename]
+
+    cmdFlag = CMD.Call([cmd], sourceFolder)
+
+    return cmdFlag
+
+  return False
+
+def createNewRelocationFolder(market, destFolder):
+
+  relocTimeStamp = Stamp.CurrentISO()
+
+  newFolderName = str(relocTimeStamp) + ' ' + market
+
+  cmd = ['mkdir', newFolderName]
+
+  cmdFlag = CMD.Call([cmd], wrappedSniffFolder + '/' + destFolder)
+
+  return cmdFlag, newFolderName
+
+
 class FileHandling(object):
 
   def __init__(self):
     pass
 
   def Relocate(market, destFolder):
-    
-    structureFlag = checkIfExists(destFolder, wrappedSniffFolder)
-    
+
+    structureFlag = verifyIfFileExists(destFolder, wrappedSniffFolder)
+
     if structureFlag:
 
-      createdFlag, newFolder = createNewFolder(market, destFolder)
+      createdFlag, newFolder = createNewRelocationFolder(market, destFolder)
 
       if createdFlag:
 
-        destPath = wrappedSniffFolder + '/' + destFolder + '/' + newFolder
+        destPath = '../../' + wrappedSniffFolder + '/' + destFolder + '/' + newFolder
 
-        if relocateSniff(market, destPath):
-          
+        sniffFile = market + '.json'
+
+        if moveFile(activeSniffFolder, sniffFile, destPath):
+        # if relocateSniff(market, destPath):
+
           return True 
-        
+
         else:
-          
+
           print(Text.RED + 'error: File not relocated to ' + newFolder + ': ' + market + Text.END)
           return False
 
@@ -38,7 +98,10 @@ class FileHandling(object):
 
   def Remove(market):
 
-    if deleteSniff(market):
+    fileName = market + '.json'
+
+    if removeFile(activeSniffFolder, fileName):
+    # if deleteSniff(market):
 
       return True
 
@@ -51,7 +114,7 @@ class FolderHandling(object):
     pass
 
   def CreateCSniffFolder(market):
-    
+
     cmd = ['mkdir', market]
 
     if not CMD.Call([cmd], 'training/csniffers'):
@@ -62,7 +125,7 @@ class FolderHandling(object):
 
   def RelocateCSniffFolder(market, dest):
 
-    if verifyFile(market, 'training/csniffers'):
+    if verifyIfFileExists(market, 'training/csniffers'):
 
       sourceDir = 'training/csniffers/' + market
 
@@ -78,91 +141,37 @@ class FolderHandling(object):
 
     return False
 
-def verifyFile(name, wd = False):
+# def verifyFile(name, wd = False):
 
-  cmd = ['ls']
+#   cmd = ['ls']
 
-  response, rtnCode = CMD.Popen(cmd, wd)
+#   response, rtnCode = CMD.Popen(cmd, wd)
 
-  if rtnCode == 0:
+#   if rtnCode == 0:
 
-    fileList = response[0].decode("utf-8").split('\n')
+#     fileList = response[0].decode("utf-8").split('\n')
 
-    for f in fileList:
+#     for f in fileList:
 
-        if f == name:
+#         if f == name:
 
-          return True
+#           return True
 
-  return False
+#   return False
 
-def checkIfExists(filename, wd = False):
+# def relocateSniff(market, destPath):
 
-  cmd = ['ls']
-  
-  response, returnCode = CMD.Popen(cmd, wd)
-  
-  if returnCode == 0:
+#   sniffFile = market + '.json' 
 
-    fileList = response[0].decode("utf-8").split('\n')
+#   mvFlag = moveFile(activeSniffFolder, sniffFile, destPath)
 
-    for f in fileList:
+#   return mvFlag
 
-      if f == filename:
+# def deleteSniff(market):
 
-        return True
+#   fileName = market + '.json'
 
-  return False
+#   removeFlag = removeFile(activeSniffFolder, fileName)
 
-def createNewFolder(market, destFolder):
-    
-  relocTimeStamp = Stamp.CurrentISO()
-  
-  newFolderName = str(relocTimeStamp) + ' ' + market
-
-  cmd = ['mkdir', newFolderName]
-
-  cmdFlag = CMD.Call([cmd], wrappedSniffFolder + '/' + destFolder)
-
-  return cmdFlag, newFolderName
-
-def relocateSniff(market, destPath):
-  
-  sniffFile = market + '.json' 
-
-  mvFlag = moveFile(activeSniffFolder, sniffFile, destPath)
-  
-  return mvFlag
-
-def deleteSniff(market):
-
-  fileName = market + '.json'
-
-  removeFlag = removeFile(activeSniffFolder, fileName)
-  
-  return removeFlag
-
-def moveFile(sourceFolder, filename, destPath):
-  
-  if checkIfExists(filename, sourceFolder):
-
-    cmd = ['mv', '-f', filename, '../../' + destPath]
-
-    cmdFlag = CMD.Call([cmd], sourceFolder)
-
-    return cmdFlag
-
-  return False
-
-def removeFile(sourceFolder, filename):
-
-  if checkIfExists(filename, sourceFolder):
-
-    cmd = ['rm', filename]
-
-    cmdFlag = CMD.Call([cmd], sourceFolder)
-
-    return cmdFlag
-
-  return False
+#   return removeFlag
 
