@@ -1,9 +1,11 @@
 import sys
-import pickle
+# import pickle
 import pandas as pd
 
 from getopt import getopt
 from random import randint
+
+from binaryfiles import readBinary
 
 from helpers import Helper
 from unpackfunctions import Unpack
@@ -21,9 +23,13 @@ from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin
 
 
-model = pickle.load(open(modelPath + '/' + modelName, 'rb'))
+# model = pickle.load(open(modelPath + '/' + modelName, 'rb'))
 
-trailModel = pickle.load(open(modelPath + '/' + trailModelName, 'rb'))
+# trailModel = pickle.load(open(modelPath + '/' + trailModelName, 'rb'))
+
+model = readBinary(modelPath, modelName)
+
+trailModel = readBinary(modelPath, trailModelName)
 
 
 def extractArguments(argv):
@@ -35,7 +41,7 @@ def extractArguments(argv):
   except:
 
     print('backtesting.py [-h | --help][-t | --trail][-e | --expire]')
-    
+
     sys.exit(2)
 
   return opts, args
@@ -43,6 +49,7 @@ def extractArguments(argv):
 def validateScriptArguments(opts, args):
 
   trailing = False
+
   stopLoss = True
 
   for opt, arg in opts:
@@ -53,8 +60,8 @@ def validateScriptArguments(opts, args):
       print('-h Print this help')
       print('-t Test with trail prediction')
       print('-e Do not close trade when reaching stop loss, let it expire')
-      
-      sys.exit()
+
+      sys.exit(2)
 
     if opt == '-t' or opt == '--trail':
 
@@ -63,7 +70,7 @@ def validateScriptArguments(opts, args):
     if opt == '-e' or opt == 'expire':
 
       stopLoss = False
-  
+
   return trailing, stopLoss
 
 def sellParams(price):
@@ -77,13 +84,13 @@ def sellParams(price):
 def reSizeRegister(register):
 
   if register >= len(trailStopMargin):
-    
+
     register = len(trailStopMargin) - 1
 
   return register
 
 def trailParams(reachedTarget, basePrice, register):
-  
+
   newTarget = reachedTarget * (1 + profitMargin)
 
   price = reachedTarget * (1 + 2 * profitMargin)
@@ -115,11 +122,11 @@ def listOfRandomNumbers(size, a, b):
         number = randint(a, b)
 
         if number not in random:
-            
+
             random.append(number)
-        
+
         else: 
-        
+
             n-=1
 
     return random
@@ -151,7 +158,7 @@ def testInstance():
       klines = {}
 
       market = marketFromFolder(folder)
-      
+
       name = market + '.json'
 
       completePath = targetPath + '/' + folder
@@ -224,7 +231,7 @@ def tradePerformance(df, kl, testPoint, allowStopLoss = True, trailing = False):
           target, limitPrice, stopLoss, previousTarget = trailParams(target, price, trail)
 
         else:
-          
+
           target, limitPrice, stopLoss, previousTarget = trailParams(target, previousTarget, trail)
 
         trail += 1
@@ -264,13 +271,13 @@ def tradePerformance(df, kl, testPoint, allowStopLoss = True, trailing = False):
           else:
 
             df.loc[df.shape[0]] = [testPoint, price, idx, sellPrice, trail, 'loss', percent]
-            
+
           break
-        
+
         elif idx == kl.shape[0] - 1:
 
           df.loc[df.shape[0]] = [testPoint, price, idx, sellPrice, trail, 'expired', percent]
-          
+
           break
 
   return df
