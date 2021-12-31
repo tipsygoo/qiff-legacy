@@ -272,13 +272,13 @@ class Trade(object):
 
         Notify.Ticket(sniff.market, Sniff.ReadSummaryPercent(sniff.data), Sniff.ReadSummaryDuration(sniff.data))
 
-      if FileHandling.Relocate(sniff.market, category):
+      if FileHandling.RelocateActiveSniff(sniff.market, category):
 
         print('Sniff wrapped ' + sniff.market)
 
     else:
 
-      if FileHandling.Remove(sniff.market):
+      if FileHandling.RemoveActiveSniff(sniff.market):
 
         print('Sniff eliminated ' + sniff.market)
 

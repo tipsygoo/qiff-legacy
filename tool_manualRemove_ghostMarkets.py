@@ -16,7 +16,7 @@ def main():
 
     if SniffTradeRead.Status(sniffData) == 0:
 
-      FileHandling.Remove(market) and print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
+      FileHandling.RemoveActiveSniff(market) and print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
 
 if __name__ == "__main__":
 

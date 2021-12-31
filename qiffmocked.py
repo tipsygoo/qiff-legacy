@@ -69,7 +69,7 @@ def removeGhostMarkets(markets, nsMain):
 
     if market not in nsMain.topMarkets and SniffTradeRead.Status(sniffData) == 0:
 
-      if FileHandling.Remove(market):
+      if FileHandling.RemoveActiveSniff(market):
 
         removedMarkets.append(market)
 
