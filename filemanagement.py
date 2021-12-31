@@ -28,7 +28,6 @@ def moveFile(sourceFolder, filename, destPath):
   if verifyIfFileExists(filename, sourceFolder):
 
     cmd = ['mv', '-f', filename, destPath]
-    # cmd = ['mv', '-f', filename, '../../' + destPath]
 
     cmdFlag = CMD.Call([cmd], sourceFolder)
 
@@ -66,7 +65,7 @@ class FileHandling(object):
   def __init__(self):
     pass
 
-  def Relocate(market, destFolder):
+  def RelocateActiveSniff(market, destFolder):
 
     structureFlag = verifyIfFileExists(destFolder, wrappedSniffFolder)
 
@@ -81,7 +80,6 @@ class FileHandling(object):
         sniffFile = market + '.json'
 
         if moveFile(activeSniffFolder, sniffFile, destPath):
-        # if relocateSniff(market, destPath):
 
           return True 
 
@@ -96,12 +94,11 @@ class FileHandling(object):
     print(Text.RED + 'error: Location on disk: ' + destFolder + ' does not exist' + Text.END)
     return False
 
-  def Remove(market):
+  def RemoveActiveSniff(market):
 
     fileName = market + '.json'
 
     if removeFile(activeSniffFolder, fileName):
-    # if deleteSniff(market):
 
       return True
 
@@ -140,38 +137,4 @@ class FolderHandling(object):
         return True
 
     return False
-
-# def verifyFile(name, wd = False):
-
-#   cmd = ['ls']
-
-#   response, rtnCode = CMD.Popen(cmd, wd)
-
-#   if rtnCode == 0:
-
-#     fileList = response[0].decode("utf-8").split('\n')
-
-#     for f in fileList:
-
-#         if f == name:
-
-#           return True
-
-#   return False
-
-# def relocateSniff(market, destPath):
-
-#   sniffFile = market + '.json' 
-
-#   mvFlag = moveFile(activeSniffFolder, sniffFile, destPath)
-
-#   return mvFlag
-
-# def deleteSniff(market):
-
-#   fileName = market + '.json'
-
-#   removeFlag = removeFile(activeSniffFolder, fileName)
-
-#   return removeFlag
 
