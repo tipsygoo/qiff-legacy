@@ -26,40 +26,15 @@ from connectiontest import reConnectionAttempts, ConnTest
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
-from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
-
 from validations import Validate
 
-from config import topFinderWaitTime
-# from config import expireByKlCount
-# from config import tradeMode, bMODE, sMODE
-from config import swipingActive #, simultaneousSniffers
-# from config import targetExitMode, stopLossExitMode, dragBackExitMode
-# from config import targetExitAllowedMode, stopLossExitAllowedMode, dragBackExitAllowedMode
+from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
+from config import swipingActive
+from config import topFinderWaitTime
 
 from sniffClassmocked import SniffClass
 
-
-# def configValidation():
-
-#   if bMODE not in tradeMode['BUY'] : sys.exit('bMODE not allowed')
-
-#   if sMODE not in tradeMode['SELL'] : sys.exit('sMODE not allowed')
-
-#   if targetExitMode not in targetExitAllowedMode : sys.exit('targetExitMode not allowed')
-
-#   if stopLossExitMode not in stopLossExitAllowedMode : sys.exit('stopLossExitMode not allowed')
-
-#   if dragBackExitMode not in dragBackExitAllowedMode : sys.exit('dragBackExitMode not allowed')
-
-#   if stopLossExitMode == 'WHEN_EXPIRE' and not expireByKlCount : sys.exit('Expired by Kl count is off for stopLossExitMode')
-
-#   if dragBackExitMode == 'HOLD_WHEN_EXPIRE' and not expireByKlCount : sys.exit('Expired by Kl count is off for dragBackExitMode')
-
-#   if dragBackExitMode == 'MITIGATE_WHEN_EXPIRE' and not expireByKlCount : sys.exit('Expired by Kl count is off for dragBackExitMode')
-
-#   if swipingActive and simultaneousSniffers <= 1 : sys.exit('simultaneousSniffers has to be greater than 1')
 
 def removeGhostMarkets(markets, nsMain):
 
@@ -281,7 +256,6 @@ class Qiff(object):
 
 def main(arg):
 
-  # configValidation()
   Validate.Config()
 
   nsMain = Manager().Namespace()
