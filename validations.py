@@ -6,6 +6,7 @@ from config import swipingActive, simultaneousSniffers
 from config import targetExitMode, stopLossExitMode, dragBackExitMode
 from config import targetExitAllowedMode, stopLossExitAllowedMode, dragBackExitAllowedMode
 
+
 class Validate(object):
 
   def Config():
