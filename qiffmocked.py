@@ -24,6 +24,7 @@ from connectiontest import reConnectionAttempts, ConnTest
 from sniffFunctions import Sniff
 
 from validations import Validate
+from restore import CleanUp
 
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
@@ -226,6 +227,8 @@ class Qiff(object):
 def main(arg):
 
   Validate.Config()
+
+  CleanUp.TempSniffData()
 
   nsMain = Manager().Namespace()
 
