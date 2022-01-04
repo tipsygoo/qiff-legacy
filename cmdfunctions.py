@@ -31,11 +31,11 @@ class CMD(object):
         if error[1] :
 
           print(Text.RED + 'error: Command: ' + ''.join(error[0]) + 'returned an error' + Text.END) 
-
           return False
 
       return True
 
+    print(Text.RED + 'error: No commands to execute' + Text.END)
     return False
 
   def Popen(commands, wd = False):
@@ -58,4 +58,6 @@ class CMD(object):
 
       return response, returncode
 
+    print(Text.RED + 'error: No commands to execute' + Text.END)
     return False
+
