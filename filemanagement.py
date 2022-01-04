@@ -5,49 +5,75 @@ from cmdfunctions import CMD
 from config import activeSniffFolder, wrappedSniffFolder
 
 
-def verifyIfFileExists(filename, wd = False):
+def getListOfFilesInDirectory(wd):
 
   cmd = ['ls']
 
-  response, returnCode = CMD.Popen(cmd, wd)
+  try:
 
-  if returnCode == 0:
+    response, returnCode = CMD.Popen(cmd, wd)
 
-    fileList = response[0].decode("utf-8").split('\n')
+    if returnCode == 0:
 
-    for f in fileList:
+      fileList = response[0].decode("utf-8").split('\n')
 
-      if f == filename:
+      return fileList
 
-        return True
+  except Exception as e:
 
-  return False
+    print(e)
 
-def moveFile(sourceFolder, filename, destPath):
+def verifyIfFileExists(fileName, wd = False):
 
-  if verifyIfFileExists(filename, sourceFolder):
+  # cmd = ['ls']
 
-    cmd = ['mv', '-f', filename, destPath]
+  # response, returnCode = CMD.Popen(cmd, wd)
 
-    cmdFlag = CMD.Call([cmd], sourceFolder)
+  # if returnCode == 0:
 
-    return cmdFlag
+  #   fileList = response[0].decode("utf-8").split('\n')
 
-  return False
+  fileList = getListOfFilesInDirectory(wd)
 
-def removeFile(sourceFolder, filename):
+  if fileList:
 
-  if verifyIfFileExists(filename, sourceFolder):
-
-    cmd = ['rm', filename]
-
-    cmdFlag = CMD.Call([cmd], sourceFolder)
-
-    return cmdFlag
+    return fileName in fileList
 
   return False
 
-def createNewRelocationFolder(market, destFolder):
+  # for f in fileList:
+
+  #   if f == filename:
+
+  #     return True
+
+  # return False
+
+def moveFile(filename, sourceFolder, destPath):
+
+  # if verifyIfFileExists(filename, sourceFolder):
+
+  cmd = ['mv', '-f', filename, destPath]
+
+  cmdFlag = CMD.Call([cmd], sourceFolder)
+
+  return cmdFlag
+
+  # return False
+
+def removeFile(filename, sourceFolder):
+
+  # if verifyIfFileExists(filename, sourceFolder):
+
+  cmd = ['rm', filename]
+
+  cmdFlag = CMD.Call([cmd], sourceFolder)
+
+  return cmdFlag
+
+  # return False
+
+def createRelocationFolder(market, destFolder):
 
   relocTimeStamp = Stamp.CurrentISO()
 
@@ -71,7 +97,7 @@ class FileHandling(object):
 
     if structureFlag:
 
-      createdFlag, newFolder = createNewRelocationFolder(market, destFolder)
+      createdFlag, newFolder = createRelocationFolder(market, destFolder)
 
       if createdFlag:
 
@@ -79,7 +105,7 @@ class FileHandling(object):
 
         sniffFile = market + '.json'
 
-        if moveFile(activeSniffFolder, sniffFile, destPath):
+        if moveFile(sniffFile, activeSniffFolder, destPath):
 
           return True 
 
@@ -98,12 +124,16 @@ class FileHandling(object):
 
     fileName = market + '.json'
 
-    if removeFile(activeSniffFolder, fileName):
+    if verifyIfFileExists(fileName, activeSniffFolder):
 
-      return True
+      if removeFile(fileName, activeSniffFolder):
 
-    print(Text.RED + 'error: Sniff file not deleted ' + market + Text.END)
+        return True
+
+      print(Text.RED + 'error: Sniff file not deleted ' + market + Text.END)
+
     return False
+
 
 class FolderHandling(object):
 
