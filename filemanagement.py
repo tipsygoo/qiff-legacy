@@ -102,13 +102,29 @@ class FileHandling(object):
 
       return True
 
-    print(Text.RED + 'error: Sniff file not deleted correctly ' + market + Text.END)
+    print(Text.RED + 'error: Sniff file not deleted ' + market + Text.END)
     return False
 
 class FolderHandling(object):
 
   def __init__():
     pass
+
+  def CreateNewFolder(folderName, destPath):
+
+    cmd = ['mkdir', folderName]
+
+    cmdFlag = CMD.Call([cmd], destPath)
+
+    return cmdFlag
+
+  def RemoveFolderRecursively(folderName, pathToFolder):
+
+    cmd = ['rm', '-r', folderName]
+
+    cmdFlag = CMD.Call([cmd], pathToFolder)
+
+    return cmdFlag
 
   def CreateCSniffFolder(market):
 
