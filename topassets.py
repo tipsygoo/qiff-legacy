@@ -3,14 +3,21 @@ from datetime import datetime as dt
 from labels import LBL
 from notify import Notify
 
+from text import Text
 from helpers import Stamp
 from binance import Binance
 
 from jsonobjects import JsonObjects
 
-from blacklisting import daysThreshold, BlackList, WhiteList, Listings
+from blacklisting import daysThreshold, BlackList, WhiteList
+
+from filemanagement import verifyIfFileExists, FileHandling, FolderHandling
+
+from sniffFunctions import Sniff
+from snifftradeFunctions import SniffTradeRead
 
 from config import assetPriceThreshold
+from config import tempBinSniffDataFolder
 
 
 class TopObject(object):
@@ -226,6 +233,16 @@ class Tops(object):
 
     return elapsedTime.seconds
 
+  def RemainingMarkets(markets, removedMarkets):
+
+    if removedMarkets:
+
+      for market in removedMarkets:
+
+        markets.remove(market)
+
+    return markets
+
 
 class Filter(object):
 
@@ -305,11 +322,11 @@ class Filter(object):
 
       quoteAssetDF = df[df[LBL.symbol].str[-idx:] == quoteAsset]
 
-      baseVolLowTh = quoteAssetDF[LBL.baV].quantile(0.5)    # 0.5
+      baseVolLowTh = quoteAssetDF[LBL.baV].quantile(0.5)
 
       quoteVolHighTh = quoteAssetDF[LBL.qaV].quantile(0.5)   # 0.35 # 0.5
 
-      quoteVolLowTh = quoteAssetDF[LBL.qaV].quantile(0.35)   # 0.1  # 0.2
+      quoteVolLowTh = quoteAssetDF[LBL.qaV].quantile(0.2)   # 0.1  # 0.2
 
       countLowTh = quoteAssetDF[LBL.cnt].quantile(0.5)
 
@@ -342,4 +359,31 @@ class Filter(object):
       topArray = [symbol, currentPrice, percentChanged]
 
     return topArray
+
+
+class GhostMarkets(object):
+
+  def Remove(markets, ns):
+
+    removedMarkets = []
+
+    for market in markets:
+
+      sniffData = Sniff.Load(market)
+
+      if market not in ns.topMarkets and SniffTradeRead.Status(sniffData) == 0:
+
+        if FileHandling.RemoveActiveSniff(market):
+
+          removedMarkets.append(market)
+
+          print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
+
+        if verifyIfFileExists(market, tempBinSniffDataFolder):
+
+          if FolderHandling.RemoveFolderRecursively(market, tempBinSniffDataFolder):
+
+            print(Text.CYAN + 'Temporary data removed ' + market + Text.END)
+
+    return removedMarkets
 
