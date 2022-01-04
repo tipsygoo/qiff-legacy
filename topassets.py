@@ -171,7 +171,7 @@ class Tops(object):
 
             newObject = BlackList.AddNewMarket(market, age, blkObject)
 
-            savedFlag = JsonObjects.Save(newObject, 'blk')
+            JsonObjects.Save(newObject, 'blk')
 
             newBlkItemFlag = True
 
@@ -179,7 +179,7 @@ class Tops(object):
 
             newObject = WhiteList.AddNewMarket(market, whtPairs)
 
-            savedFlag = JsonObjects.Save(newObject, 'wht')
+            JsonObjects.Save(newObject, 'wht')
 
         else:
 
