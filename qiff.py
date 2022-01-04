@@ -10,7 +10,7 @@ from text import Text
 from helpers import Stamp
 
 from topfinder import TopFinder
-from topassets import TopObject, Tops
+from topassets import TopObject, Tops, GhostMarkets
 
 from notify import Notify
 
@@ -18,13 +18,13 @@ from wsfunctions import WSFunction
 
 from swipingtechnic import Swiping
 
-from filemanagement import FileHandling
+# from filemanagement import FileHandling
 
 from subprocesses import SubProcess
 from connectiontest import reConnectionAttempts, ConnTest
 
 from sniffFunctions import Sniff
-from snifftradeFunctions import SniffTradeRead
+# from snifftradeFunctions import SniffTradeRead
 
 from validations import Validate
 
@@ -36,37 +36,37 @@ from config import topFinderWaitTime
 from sniffClass import SniffClass
 
 
-def removeGhostMarkets(markets, nsMain):
+# def removeGhostMarkets(markets, nsMain):
 
-  removedMarkets = []
+#   removedMarkets = []
 
-  for market in markets:
+#   for market in markets:
 
-    sniffData = Sniff.Load(market)
+#     sniffData = Sniff.Load(market)
 
-    if market not in nsMain.topMarkets and SniffTradeRead.Status(sniffData) == 0:
+#     if market not in nsMain.topMarkets and SniffTradeRead.Status(sniffData) == 0:
 
-      if FileHandling.RemoveActiveSniff(market):
+#       if FileHandling.RemoveActiveSniff(market):
 
-        removedMarkets.append(market)
+#         removedMarkets.append(market)
 
-        print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
+#         print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
 
-  return removedMarkets
+#   return removedMarkets
 
-def remainingTopMarkets(nsMain):
+# def remainingTopMarkets(nsMain):
 
-  markets = Sniff.GetList()
+#   markets = Sniff.GetList()
 
-  removedMarkets = removeGhostMarkets(markets, nsMain)
+#   removedMarkets = removeGhostMarkets(markets, nsMain)
 
-  if removedMarkets:
+#   if removedMarkets:
 
-    for market in removedMarkets:
+#     for market in removedMarkets:
 
-      markets.remove(market)
+#       markets.remove(market)
 
-  return markets
+#   return markets
 
 def createSniffObjects(markets, nsMain):
 
@@ -96,7 +96,12 @@ def strategyBootstrap(nsMain):
 
   nsMain.runningSniffers = []
 
-  markets = remainingTopMarkets(nsMain)
+  previousMarkets = Sniff.GetList()
+
+  removedMarkets = GhostMarkets.Remove(previousMarkets, nsMain)
+
+  markets = Tops.RemainingMarkets(previousMarkets, removedMarkets)
+  # markets = remainingTopMarkets(nsMain)
 
   swipingActive and Swiping.AssignSwipingPositions(markets, nsMain)
 
