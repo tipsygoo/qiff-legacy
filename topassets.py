@@ -1,4 +1,5 @@
 from datetime import datetime as dt
+from os import remove
 
 from labels import LBL
 from notify import Notify
@@ -190,11 +191,11 @@ class Tops(object):
           message = Notify.SetMessage(['Age verification failed @TopMarkets'])
 
           Notify.Send(message)
-                 
+
     return newBlkItemFlag, ageVerification
 
   def RemoveBlkPairsFromDF(df, blkMarkets):
-  
+
     sub_df = df.copy()
 
     for market in blkMarkets: 
@@ -232,6 +233,34 @@ class Tops(object):
     elapsedTime = dt.now() - dt.fromtimestamp(timeStamp/1000)
 
     return elapsedTime.seconds
+
+  def RemoveGhostMarkets(markets, ns):
+
+    removedMarkets = []
+
+    for market in markets:
+
+      sniffData = Sniff.Load(market)
+
+      if market not in ns.topMarkets and SniffTradeRead.Status(sniffData) == 0:
+
+        message = ''
+
+        if FileHandling.RemoveActiveSniff(market):
+
+          removedMarkets.append(market)
+
+          message = Text.CYAN + 'Ghost market eliminated ' + market + Text.END
+
+        if verifyIfFileExists(market, tempBinSniffDataFolder):
+
+          FolderHandling.RemoveFolderRecursively(market, tempBinSniffDataFolder)
+
+          message = Text.CYAN + 'Ghost market and temp data eliminated ' + market + Text.END
+
+        message and print(message)
+
+    return removedMarkets
 
   def RemainingMarkets(markets, removedMarkets):
 
@@ -359,31 +388,4 @@ class Filter(object):
       topArray = [symbol, currentPrice, percentChanged]
 
     return topArray
-
-
-class GhostMarkets(object):
-
-  def Remove(markets, ns):
-
-    removedMarkets = []
-
-    for market in markets:
-
-      sniffData = Sniff.Load(market)
-
-      if market not in ns.topMarkets and SniffTradeRead.Status(sniffData) == 0:
-
-        if FileHandling.RemoveActiveSniff(market):
-
-          removedMarkets.append(market)
-
-          print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
-
-        if verifyIfFileExists(market, tempBinSniffDataFolder):
-
-          if FolderHandling.RemoveFolderRecursively(market, tempBinSniffDataFolder):
-
-            print(Text.CYAN + 'Temporary data removed ' + market + Text.END)
-
-    return removedMarkets
 

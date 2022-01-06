@@ -10,7 +10,7 @@ from text import Text
 from helpers import Stamp
 
 from topfinder import TopFinder
-from topassets import TopObject, Tops, GhostMarkets
+from topassets import TopObject, Tops
 
 from notify import Notify
 
@@ -64,7 +64,7 @@ def strategyBootstrap(nsMain):
 
   previousMarkets = Sniff.GetList()
 
-  removedMarkets = GhostMarkets.Remove(previousMarkets, nsMain)
+  removedMarkets = Tops.RemoveGhostMarkets(previousMarkets, nsMain)
 
   markets = Tops.RemainingMarkets(previousMarkets, removedMarkets)
 
