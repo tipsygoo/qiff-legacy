@@ -141,7 +141,9 @@ class TopFinder(object):
 
         if ageVerification:
 
-          if newBlkItemFlag : blkMarkets = BlackList.Read()
+          if newBlkItemFlag:
+
+            blkMarkets = BlackList.Read()
 
           blkMarkets = BlackList.IncludePermanentBlkMarkets(blkMarkets)
 
@@ -152,7 +154,9 @@ class TopFinder(object):
 
           TopObject.Dump(topData, currentAssets)
 
-          if saveNewSniffers : consolidateInformationAndSaveNewSniffers(avgChange)
+          if saveNewSniffers:
+
+            consolidateInformationAndSaveNewSniffers(avgChange)
 
       else:
 
