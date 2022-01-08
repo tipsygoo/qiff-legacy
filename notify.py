@@ -14,6 +14,23 @@ from providers import TICKETS_BOT_TOKEN, TICKETS_CHAT_ID
 from connections import telegramAPI, parseMode, readTimeOut, connectTimeOut
 
 
+def setTicketMessage(market, percent, duration):
+
+  # header = '<b>TICKET</b>' + Text.NEWLINE + \
+  #           Text.NEWLINE 
+
+  footer =  Text.NEWLINE + \
+            Text.NEWLINE + '<i>' + 'v' + VERSION + '</i>' + \
+            Text.NEWLINE + '<i>' + Stamp.ToNotify() + '</i>'
+
+  message = 'Market: ' + market + Text.NEWLINE + \
+            'Percent: ' + percent + '%' + Text.NEWLINE + \
+            'Duration: ' + duration + \
+            footer
+
+  return message
+
+
 class Notify(object):
 
   def __init__(self):
@@ -74,7 +91,7 @@ class Notify(object):
       print(message)
 
   def SetMessage(lines): 
-      
+
     # header = '<b>{} v{}</b>'.format(NAME, VERSION) + Text.NEWLINE + \
     #          '<b>' + Stamp.ToNotify() + '</b>' + Text.NEWLINE
 
@@ -95,23 +112,8 @@ class Notify(object):
         else:
 
           message = message + lines[n]
-  
+
     message = message + footer
 
     return message
 
-def setTicketMessage(market, percent, duration):
-
-  # header = '<b>TICKET</b>' + Text.NEWLINE + \
-  #           Text.NEWLINE 
-
-  footer =  Text.NEWLINE + \
-            Text.NEWLINE + '<i>' + 'v' + VERSION + '</i>' + \
-            Text.NEWLINE + '<i>' + Stamp.ToNotify() + '</i>'
-
-  message = 'Market: ' + market + Text.NEWLINE + \
-            'Percent: ' + percent + '%' + Text.NEWLINE + \
-            'Duration: ' + duration + \
-            footer
-
-  return message
