@@ -124,11 +124,10 @@ class SniffFrames(object):
 
       Kl = sniff.jsonQ.get()
 
-      n = df.shape[0] #; m = n - 1
+      n = df.shape[0]
 
       m = n - 1 if n > 0 else 0
 
-      # if df.iloc[m][LBL.kclose]:
       if not df.empty and df.iloc[m][LBL.kclose]:
 
         ##  Add new row to dataframe then add Kline values in Q into the new row

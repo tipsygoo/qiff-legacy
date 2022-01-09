@@ -69,10 +69,6 @@ class SniffClass:
 
     if SniffTradeRead.Status(self.data) == 0 and not self.Initialize(ns):
 
-      # print('Initialized => ' + self.market)
-
-    # else:
-
       print('Could not initialized sniff: ' + self.market)
 
       Trade.WrapUp(self, ns, 'initerror')
@@ -160,17 +156,6 @@ class SniffClass:
 
       print('Loaded => ' + self.market)
 
-    # df = SniffFrames.ConstructWithKlines(self.market, tradeInterval, ns.df)
-    # ns.df, ns.rt_df = SniffFrames.UpdateKlines(self, df, ns.rt_df)
-
-    # ns.u_df = SniffFrames.ConstructWithKlines(self.market, upperInterval, ns.u_df)
-
-    # SubProcess.ComputeIndicators(self.market, ns)
-    # Indicators.Update(ns)
-
-    # SubProcess.ComputeIndicators(self.market, ns, upperIndicators = True)
-    # Indicators.Update(ns, upperIndicators = True)
-
     return all([not ns.df.empty, not ns.u_df.empty])
 
   def InitializeData(self, ns):
@@ -190,8 +175,8 @@ class SniffClass:
 
     path = tempBinSniffDataFolder + '/' + self.market
 
-    ns.df = readBinary(path, 'ns-df')     #[-500:].reset_index(drop=True)
-    ns.u_df = readBinary(path, 'ns-u_df') #[-500:].reset_index(drop=True)
+    ns.df = readBinary(path, 'ns-df')
+    ns.u_df = readBinary(path, 'ns-u_df')
 
   def EraseData(self):
 
