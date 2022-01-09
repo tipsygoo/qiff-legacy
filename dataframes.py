@@ -1,16 +1,11 @@
 import numpy as np
 import pandas as pd
 
-#from text import Text
 from labels import LBL
 
 from binance import Binance
 
-#from indicators import Indicators
-
 from ktheaders import klinesOriginalHeaders
-
-#from klineconversionClass import KlineConvertion
 
 
 def assignKlineToRow(Kl, df, index):    
