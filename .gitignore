@@ -2,9 +2,13 @@ node_modules/
 .env
 
 bin/temp/
+bin/models/
+
+jsonobjects/
 sniffers/
 tools/
 training/
+
 *cache*
 
 credentials.py
