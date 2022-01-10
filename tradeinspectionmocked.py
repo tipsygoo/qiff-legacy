@@ -1,4 +1,4 @@
-from helpers import Stamp
+from helpers import Stamp, FormatString
 
 from digestindicators import Digest
 
@@ -270,8 +270,6 @@ def sellOrder(sniff, ns):
 
 def sniffLogging(sniff, ns):
 
-  print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sniffLogging')
-
   totalClosedKl, sniff.lastKl = Klines.TotalClosed(
                                                     sniff.market,
                                                     sniff.data,
@@ -283,6 +281,10 @@ def sniffLogging(sniff, ns):
   target, stopLoss, dragBack = SniffTradeRead.Thresholds(sniff.data)
 
   price = Digest.LastPrice(ns.df)
+
+  deltaPercent = FormatString.DeltaPercent((price/SniffOrderRead.BuyOrderPrice(sniff.data) - 1) * 100)
+
+  print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sniffLogging' + ' ' + deltaPercent)
 
   if price >= target:
 
@@ -331,6 +333,8 @@ def sniffLogging(sniff, ns):
     elif SniffTradeRead.DragBackReached(sniff.data) and price < SniffTradeRead.DragBackValue(sniff.data):
 
       sniff.data = SniffTradeUpdate.DragBackValue(sniff.data, price)
+
+      Sniff.SaveData(sniff.data, sniff.market)
 
     if expireByKlCount and not totalClosedKl < klTh:
 
@@ -825,11 +829,13 @@ def sellOrderWatcher(sniff, ns):
 
   currentPrice = Digest.LastPrice(ns.df)
 
+  deltaPercent = FormatString.DeltaPercent((currentPrice/SniffOrderRead.BuyOrderPrice(sniff.data) - 1) * 100)
+
   if sellOrderType == 'OCO':
 
     if not SniffOrderRead.SellOrderTrailing(sniff.data):
 
-      print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sellOrderWatcher OCO StopLoss')
+      print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sellOrderWatcher OCO StopLoss' + ' ' + deltaPercent)
 
       if currentPrice >= sellTarget:
 
@@ -845,7 +851,7 @@ def sellOrderWatcher(sniff, ns):
 
     else:
 
-      print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sellOrderWatcher OCO Trailing')
+      print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sellOrderWatcher OCO Trailing' + ' ' + deltaPercent)
 
       if sellTarget <= currentPrice < price:
 
@@ -865,7 +871,7 @@ def sellOrderWatcher(sniff, ns):
 
   else:
 
-    print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sellOrderWatcher Limit')
+    print(sniff.sniffer_p.name + ' ' + str(sniff.sniffer_p.pid) + ' ' + '@sellOrderWatcher Limit' + ' ' + deltaPercent)
 
     if currentPrice >= sellTarget:
 
