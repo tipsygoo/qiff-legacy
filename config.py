@@ -16,7 +16,7 @@ wrappedSniffFolder = 'sniffers/wrapped'
 # Directory to store models 
 # @var=string
 ##
-modelsFolder = 'models'
+modelsFolder = 'bin/models'
 
 ##
 # Directory to store base indicator information
