@@ -25,10 +25,23 @@ modelsFolder = 'models'
 baseIndicatorsFolder = 'bindicator'
 
 ##
-# Dicretory to store usefull json objects
+# Directory to store usefull json objects
 # @var=string
 ##
 jsonObjectsFolder = 'jsonobjects'
+
+##
+# Directory to store DFs for future analysis or statistics
+# @var=string
+##
+analysisDfsFolder = 'tools/dfs/analysis'
+
+##
+# Directory to store temporary sniff data (ns) while app is automatically restarting (Top Finding)
+# @var=string
+##
+tempBinSniffDataFolder = 'bin/temp/sniff/data'
+
 
 ## __INDICATORS__
 
@@ -55,10 +68,10 @@ baseMarket = 'BTCUSDT'
 ## __ASSETS__
 
 ##
-# Quote assets to include during trading
+# Quote assets to include for trading
 # @var=list
 ##
-quoteAssets = ['BNB', 'USDT']
+quoteAssets = ['BTC', 'BNB', 'ETH'] #, 'BUSD'] #, 'USDT']
 
 ##
 # Price threshold for a asset per quoteAsset
@@ -66,10 +79,11 @@ quoteAssets = ['BNB', 'USDT']
 # @var=dict
 ##
 assetPriceThreshold = {
-                        'BTC' : 0.00000099,
-                        'USDT': 0.0009,
-                        'BNB' : 0.000009,
-                        'ETH' : 0.000009
+                        'BTC' : 0.00000079,
+                        'BNB' : 0.000007,
+                        'ETH' : 0.000001, # 0.0000007
+                        'USDT': 0.009,    # 0.0007
+                        'BUSD': 0.0004    # 0.0007
                       }
 
 ## __TRADE__
@@ -79,10 +93,11 @@ assetPriceThreshold = {
 # @var=dict
 ##
 tradeAmount = {
-               'BTC' : 0.00099,
-               'USDT': 25,
-               'BNB' : 0.72,
-               'ETH' : 0.02
+               'BTC' : 0.00393, #0.00370  0.00339  0.00329  0.00301  0.00284
+               'BNB' : 1.29450, #1.25679  1.22019  1.18465  1.15015  1.11665
+               'ETH' : 0.11274, #0.10946  0.10627  0.10317  0.10017  0.09725
+               'USDT': 156,     #152  143  139  135
+               'BUSD': 215      #209  203  197  175  164
               }
 
 ##
@@ -121,11 +136,14 @@ baseIntervals = ['1w']
 tradingFee = 0.00075
 
 ##
-# Minimun margin to consider taking a profit during a trade
+# Minimun margin to consider taking a profit
 # @3.5%
 # @var=float
+# 0.028 works great for fast trading, holding up to 3 days in average -> keep this as the default
+# 0.030 testing 3% to increase profit, holding time still unkown
+# 0.035 -> 0.038 took too much time to complete, also test was during bearish market
 ##
-profitMargin = 0.025 # 0.038 # 0.035  # test increment to  => 0.038
+profitMargin = 0.03
 
 ##
 # Increment during recursive target calculation in orderparams
@@ -140,17 +158,17 @@ stdProfitInc = 0.002
 # Originally fixed margin @3.0%, @var=int, 0.03
 # @var=list
 ##
-trailStopMargin = [0, 0.018,0.025,0.03,0.035] # [0, 0.02,0.025,0.03,0.035]
+trailStopMargin = [0, 0.018, 0.025, 0.03, 0.035] # [0, 0.02,0.025,0.03,0.035]
 
 ##
-# Percent to set a stop loss for the trade, bought price as reference
+# Percent to set a stoploss for the trade, bought price as reference
 # @3.0%
 # @var=int
 ##
 stopLossMargin = 0.03
 
 ##
-# Percent to set the drab back limit for the trade, stop loss as reference
+# Percent to set dragback limit for the trade, stoploss as reference
 # @3.0%
 # @var=int
 ##
@@ -211,9 +229,9 @@ tradeMode = {
 # Exit mode for each threshold
 # @var=string
 ##
-targetExitMode = 'IMMEDIATE'
+targetExitMode = 'PREDICT_TRAIL' #'IMMEDIATE'
 stopLossExitMode = 'NEVER'
-dragBackExitMode = 'HOLD_IMMEDIATELY'
+dragBackExitMode = 'WAIT_FOR_TARGET' #'HOLD_IMMEDIATELY'
 
 ##
 # Allowed take profit modes
@@ -229,14 +247,19 @@ stopLossExitAllowedMode = ('WHEN_EXPIRE', 'NEVER')
 
 ##
 # Allowed drag back modes
+# LIQUIDATE sells at market price onces drag back is reached
+# WAIT_FOR_TARGET does nothing when drag back is reached
+# HOLD opens a limit order to sell at target price when it is reached
+# MITIGATE opens an OCO order to try to sell at a higher pricer but could sell at lower price if price is dropping
 # @var=tuple
 ##
 dragBackExitAllowedMode = (
                             'LIQUIDATE',
-                            'MITIGATE_IMMEDIATELY',
-                            'MITIGATE_WHEN_EXPIRE',
+                            'WAIT_FOR_TARGET',
                             'HOLD_IMMEDIATELY',
-                            'HOLD_WHEN_EXPIRE'
+                            'HOLD_WHEN_EXPIRE',
+                            'MITIGATE_IMMEDIATELY',
+                            'MITIGATE_WHEN_EXPIRE'
                           )
 
 ##
