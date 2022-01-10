@@ -2,8 +2,10 @@ import time
 
 from random import randint
 
-from datetime import datetime as dt
+from text import Text
+
 from datetime import timedelta
+from datetime import datetime as dt
 
 from config import trailStopMargin
 from config import quoteAssets, tradeInterval, allIntervals
@@ -62,6 +64,7 @@ class Time(object):
     
     return False
 
+
 class DateTime():
 
   def DeltaDaysFromNowISO(date):
@@ -69,6 +72,7 @@ class DateTime():
     days = (dt.strptime(date, '%Y%m%d') - dt.now()).days
 
     return days
+
 
 class Helper(object):
 
@@ -217,4 +221,15 @@ class Helper(object):
       return errorsString.split(', ')[-1]
 
     return ''
+
+
+class FormatString():
+
+  def DeltaPercent(deltaPercent):
+
+    color = Text.GREEN if deltaPercent > 0 else Text.RED
+
+    formatedString = color + '{:.2f}%'.format(deltaPercent) + Text.END
+
+    return formatedString
 
