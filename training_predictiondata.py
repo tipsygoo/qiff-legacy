@@ -4,7 +4,8 @@ from fileexplorer import Load
 from unpackfunctions import Unpack
 from normalization import Normalize
 from ktheaders import klinesCustomHeaders
-from trainingmarketindicators import MarketIndicators
+
+from training_marketindicators import MarketIndicators
 
 from config import macdFlagLevels, rsiFlagLevels
 
