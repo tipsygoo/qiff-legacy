@@ -7,7 +7,7 @@ from sniffFunctions import Sniff
 
 from config import simultaneousSniffers
 
-from text import Text
+from formatting import Text
 
 
 class Swiping(object):

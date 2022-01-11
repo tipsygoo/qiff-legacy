@@ -5,7 +5,7 @@ import urllib3, certifi
 from time import sleep
 from multiprocessing import Process, Queue, Manager
 
-from text import Text
+from formatting import Text
 from helpers import Stamp, Time
 
 from strategy import Strategy

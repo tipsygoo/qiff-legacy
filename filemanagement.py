@@ -1,6 +1,6 @@
 import os
 
-from text import Text
+from formatting import Text
 from helpers import Stamp
 from cmdfunctions import CMD
 

@@ -2,7 +2,7 @@ import time
 
 from random import randint
 
-from text import Text
+from formatting import Text
 
 from datetime import timedelta
 from datetime import datetime as dt

@@ -1,6 +1,6 @@
 import subprocess
 
-from text import Text
+from formatting import Text
 
 
 class CMD(object):

@@ -1,7 +1,7 @@
 import os
 import json
 
-from text import Text
+from formatting import Text
 from helpers import Stamp
 # from unpackfunctions import Unpack
 

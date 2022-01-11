@@ -3,7 +3,7 @@ import urllib3, certifi
 
 from urllib.parse import urlencode
 
-from text import Text
+from formatting import Text
 from helpers import Stamp
 
 from system import NAME, VERSION

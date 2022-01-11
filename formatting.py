@@ -12,4 +12,3 @@ class Text(object):
   UNDERLINE = '\033[4m'
   END = '\033[0m'
   NEWLINE = '&#10;'
-

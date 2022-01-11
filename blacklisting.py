@@ -1,6 +1,6 @@
 from datetime import datetime as dt
 
-from text import Text
+from formatting import Text
 from helpers import Stamp
 from jsonobjects import JsonObjects
 

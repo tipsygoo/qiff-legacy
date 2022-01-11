@@ -2,7 +2,7 @@ import os
 import sys
 import json
 
-from text import Text
+from formatting import Text
 
 import pandas as pd
 

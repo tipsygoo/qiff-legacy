@@ -5,7 +5,7 @@ import pandas as pd
 
 from helpers import Helper, Stamp
 
-from text import Text
+from formatting import Text
 
 from exchangeinfo import Exchange
 from unpackfunctions import Unpack

@@ -6,7 +6,7 @@ from time import sleep
 
 from multiprocessing import Process, Manager
 
-from text import Text
+from formatting import Text
 from helpers import Stamp
 
 from topfinder import TopFinder

@@ -4,7 +4,7 @@ from os import remove
 from labels import LBL
 from notify import Notify
 
-from text import Text
+from formatting import Text
 from helpers import Stamp
 from binance import Binance
 

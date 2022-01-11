@@ -1,4 +1,4 @@
-from text import Text
+from formatting import Text
 from notify import Notify
 from helpers import Helper
 

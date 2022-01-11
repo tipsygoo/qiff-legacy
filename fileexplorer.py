@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from text import Text
+from formatting import Text
 
 class ExploreDirectory(object):
 
