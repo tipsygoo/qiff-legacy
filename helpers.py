@@ -2,8 +2,6 @@ import time
 
 from random import randint
 
-from formatting import Text
-
 from datetime import timedelta
 from datetime import datetime as dt
 
@@ -221,15 +219,4 @@ class Helper(object):
       return errorsString.split(', ')[-1]
 
     return ''
-
-
-class FormatString():
-
-  def DeltaPercent(deltaPercent):
-
-    color = Text.GREEN if deltaPercent > 0 else Text.RED
-
-    formatedString = color + '{:.2f}%'.format(deltaPercent) + Text.END
-
-    return formatedString
 

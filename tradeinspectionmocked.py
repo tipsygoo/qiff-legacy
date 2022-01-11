@@ -1,4 +1,5 @@
-from helpers import Stamp, FormatString
+from helpers import Stamp
+from formatting import FormatString
 
 from digestindicators import Digest
 

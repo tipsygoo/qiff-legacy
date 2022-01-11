@@ -12,3 +12,15 @@ class Text(object):
   UNDERLINE = '\033[4m'
   END = '\033[0m'
   NEWLINE = '&#10;'
+
+
+class FormatString():
+
+  def DeltaPercent(deltaPercent):
+
+    color = Text.GREEN if deltaPercent > 0 else Text.RED
+
+    formatedString = color + '{:.2f}%'.format(deltaPercent) + Text.END
+
+    return formatedString
+
