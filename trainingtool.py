@@ -8,7 +8,6 @@ from multiprocessing import Process, Queue, Manager
 from text import Text
 from helpers import Stamp, Time
 
-from klines import Klines
 from strategy import Strategy
 
 from topassets import TopObject
@@ -32,6 +31,7 @@ from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
 from connectiontest import reConnectionAttempts
 
+from training_klines import TrainingKlines
 from training_filemanagement import TrainingFolderHandling
 
 from configfortraining import klTh, trainingIntervals
@@ -113,12 +113,12 @@ def inspection(self, ns):
 
 def sniffLogging(self, ns):
 
-  totalClosedKl, self.lastKl = Klines.TotalClosedCSniff(
-                                                        self.market,
-                                                        self.data,
-                                                        self.lastKl,
-                                                        ns.rt_df
-                                                       )
+  totalClosedKl, self.lastKl = TrainingKlines.TotalClosedCSniff(
+                                                                self.market,
+                                                                self.data,
+                                                                self.lastKl,
+                                                                ns.rt_df
+                                                               )
 
   print('Sniffing... ' + self.market, totalClosedKl)
 
@@ -210,7 +210,7 @@ def logKlines(self, ns):
 
   for interval in trainingIntervals:
 
-    if not Klines.SaveDf(self.market, interval):
+    if not TrainingKlines.SaveToDF(self.market, interval):
 
       print('error: Kline ' + interval + ' not saved')
 
