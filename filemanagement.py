@@ -50,9 +50,7 @@ class FileHandling(object):
 
   def RelocateActiveSniff(market, destFolder):
 
-    structureFlag = verifyIfFileExists(destFolder, wrappedSniffFolder)
-
-    if structureFlag:
+    if verifyIfFileExists(destFolder, wrappedSniffFolder):
 
       createdFlag, newFolder = createRelocationFolder(market, destFolder)
 
