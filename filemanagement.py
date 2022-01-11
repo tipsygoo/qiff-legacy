@@ -1,3 +1,5 @@
+import os
+
 from text import Text
 from helpers import Stamp
 from cmdfunctions import CMD
@@ -5,25 +7,25 @@ from cmdfunctions import CMD
 from config import activeSniffFolder, wrappedSniffFolder
 
 
-def getListOfFilesInDirectory(wd):
+# def getListOfFilesInDirectory(wd):
 
-  cmd = ['ls']
+#   cmd = ['ls']
 
-  try:
+#   try:
 
-    response, returnCode = CMD.Popen(cmd, wd)
+#     response, returnCode = CMD.Popen(cmd, wd)
 
-    if returnCode == 0:
+#     if returnCode == 0:
 
-      fileList = response[0].decode("utf-8").split('\n')
+#       fileList = response[0].decode("utf-8").split('\n')
 
-      return fileList
+#       return fileList
 
-  except Exception as e:
+#   except Exception as e:
 
-    print(e)
+#     print(e)
 
-def verifyIfFileExists(fileName, wd = False):
+def verifyIfFileExists(fileName, directory):
 
   # cmd = ['ls']
 
@@ -33,7 +35,8 @@ def verifyIfFileExists(fileName, wd = False):
 
   #   fileList = response[0].decode("utf-8").split('\n')
 
-  fileList = getListOfFilesInDirectory(wd)
+  # fileList = getListOfFilesInDirectory(wd)
+  fileList = os.listdir(directory)
 
   if fileList:
 
@@ -156,31 +159,31 @@ class FolderHandling(object):
 
     return cmdFlag
 
-  def CreateCSniffFolder(market):
+  # def CreateCSniffFolder(market):
 
-    cmd = ['mkdir', market]
+  #   cmd = ['mkdir', market]
 
-    if not CMD.Call([cmd], 'training/csniffers'):
+  #   if not CMD.Call([cmd], 'training/csniffers'):
 
-      return False
+  #     return False
 
-    return market
+  #   return market
 
-  def RelocateCSniffFolder(market, dest):
+  # def RelocateCSniffFolder(market, dest):
 
-    if verifyIfFileExists(market, 'training/csniffers'):
+  #   if verifyIfFileExists(market, 'training/csniffers'):
 
-      sourceDir = 'training/csniffers/' + market
+  #     sourceDir = 'training/csniffers/' + market
 
-      newName = newName = str(Stamp.CurrentISO()) + ' ' + market
+  #     newName = newName = str(Stamp.CurrentISO()) + ' ' + market
 
-      destDir = 'training/' + dest + '/' + newName
+  #     destDir = 'training/' + dest + '/' + newName
 
-      cmd = ['mv', sourceDir, destDir]
+  #     cmd = ['mv', sourceDir, destDir]
 
-      if CMD.Call([cmd]):
+  #     if CMD.Call([cmd]):
 
-        return True
+  #       return True
 
-    return False
+  #   return False
 
