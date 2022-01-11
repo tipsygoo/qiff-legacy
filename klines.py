@@ -1,14 +1,14 @@
 from labels import Indi, LBL
 
-from binance import Binance
-from dataframes import Frames
+# from binance import Binance
+# from dataframes import Frames
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
+# from csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
 
-from ktheaders import klinesOriginalHeaders
+# from ktheaders import klinesOriginalHeaders
 
 
 def countClosed(df, startingIndex):
@@ -77,43 +77,43 @@ class GetValue(object):
 
 class Klines(object):
 
-  def CountClosedFromRTDf(rt_df):
+  # def CountClosedFromRTDf(rt_df):
 
-    options = rt_df[LBL.kclose].value_counts().shape[0]
+  #   options = rt_df[LBL.kclose].value_counts().shape[0]
 
-    for i in range(0, options):
+  #   for i in range(0, options):
 
-      value = rt_df[LBL.kclose].value_counts().index[i]
+  #     value = rt_df[LBL.kclose].value_counts().index[i]
 
-      if value == 1:
+  #     if value == 1:
 
-        return rt_df[LBL.kclose].value_counts()[1]
+  #       return rt_df[LBL.kclose].value_counts()[1]
 
-    return 0
+  #   return 0
 
-  def UpdateCSniff(market, csniff, currentKlines, logedKlines, lastKline):
+  # def UpdateCSniff(market, csniff, currentKlines, logedKlines, lastKline):
 
-    if int(currentKlines) > int(logedKlines):
+  #   if int(currentKlines) > int(logedKlines):
 
-      totalKls = int(currentKlines)
+  #     totalKls = int(currentKlines)
 
-      csniff = CompactSniffUpdate.Klines(csniff, int(totalKls))
+  #     csniff = CompactSniffUpdate.Klines(csniff, int(totalKls))
 
-      CompactSniff.SaveUpdate(market, csniff)
+  #     CompactSniff.SaveUpdate(market, csniff)
 
-    elif lastKline < currentKlines:
+  #   elif lastKline < currentKlines:
 
-      totalKls = int(logedKlines) + 1 
+  #     totalKls = int(logedKlines) + 1 
 
-      csniff = CompactSniffUpdate.Klines(csniff, int(totalKls))
+  #     csniff = CompactSniffUpdate.Klines(csniff, int(totalKls))
 
-      CompactSniff.SaveUpdate(market, csniff)
+  #     CompactSniff.SaveUpdate(market, csniff)
 
-    else:
+  #   else:
 
-      totalKls = int(logedKlines)
+  #     totalKls = int(logedKlines)
 
-    return totalKls
+  #   return totalKls
 
   def TotalClosed(market, sniffData, lastKline, df):
 
@@ -125,37 +125,37 @@ class Klines(object):
 
     return totalClosedKlines, currentKlines
 
-  def TotalClosedCSniff(market, csniff, lastKline, rt_df):
+  # def TotalClosedCSniff(market, csniff, lastKline, rt_df):
 
-    currentKlines = Klines.CountClosedFromRTDf(rt_df)
+  #   currentKlines = Klines.CountClosedFromRTDf(rt_df)
 
-    logedKlines = CompactSniffRead.Klines(csniff)
+  #   logedKlines = CompactSniffRead.Klines(csniff)
 
-    totalClosedKlines = Klines.UpdateCSniff(market, csniff, currentKlines, logedKlines, lastKline)
+  #   totalClosedKlines = Klines.UpdateCSniff(market, csniff, currentKlines, logedKlines, lastKline)
 
-    return totalClosedKlines, currentKlines
+  #   return totalClosedKlines, currentKlines
 
-  def SaveDf(market, interval):
+  # def SaveDf(market, interval):
 
-    if interval != '3m':
+  #   if interval != '3m':
 
-      response, submited = Binance.GetKlines(market, interval)
+  #     response, submited = Binance.GetKlines(market, interval)
 
-    else:
+  #   else:
 
-      response, submited = Binance.GetKlines(market, interval, 600)
+  #     response, submited = Binance.GetKlines(market, interval, 600)
 
-    if submited:
+  #   if submited:
 
-      df = Frames.Construct(response, klinesOriginalHeaders)
+  #     df = Frames.Construct(response, klinesOriginalHeaders)
 
-      path = 'training/csniffers/' + market + '/'
+  #     path = 'training/csniffers/' + market + '/'
 
-      dfName = 'kl' + interval
+  #     dfName = 'kl' + interval
 
-      df.to_csv(path + dfName)
+  #     df.to_csv(path + dfName)
 
-      return True
+  #     return True
 
-    return False
+  #   return False
 
