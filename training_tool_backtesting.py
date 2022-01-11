@@ -9,10 +9,11 @@ from binaryfiles import readBinary
 
 from helpers import Helper
 from unpackfunctions import Unpack
-from backtestingClass import BacktestData
 from fileexplorer import ExploreDirectory, Load
 
 from ktheaders import tradePointsHeaders
+
+from training_backtestingClass import BacktestData
 
 from training_config import trainingIntervals
 from training_config import targetPath, modelPath
