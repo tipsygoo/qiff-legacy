@@ -9,7 +9,7 @@ from ktheaders import predictionHeaders
 from trainingpredictiondata import Append
 from klineconversionClass import KlineConvertion
 
-from configfortraining import targetPath, amountOfTestPoints, randomTestPointLowerIndex
+from training_config import targetPath, amountOfTestPoints, randomTestPointLowerIndex
 
 
 def listOfRandomNumbers(size, a, b):

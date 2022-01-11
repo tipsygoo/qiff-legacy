@@ -5,9 +5,10 @@ import pandas as pd
 
 from trainingpredictiondata import Append
 
-from configfortraining import targetPath
-
 from ktheaders import trainingDataHeaders
+
+from training_config import targetPath
+
 
 def lossPoints(digest):
     

@@ -7,7 +7,7 @@ from csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
 
 from ktheaders import klinesOriginalHeaders
 
-from configfortraining import activeCSniffPath
+from training_config import activeCSniffPath
 
 
 def countClosedWithRtDF(rt_df):

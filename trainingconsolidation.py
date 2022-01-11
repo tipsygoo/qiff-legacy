@@ -9,7 +9,7 @@ from fileexplorer import ExploreDirectory
 
 from ktheaders import trainingDataHeaders
 
-from configfortraining import targetPath, savePath
+from training_config import targetPath, savePath
 
 def extractArguments(argv):
 

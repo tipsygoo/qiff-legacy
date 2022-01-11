@@ -10,10 +10,11 @@ from fileexplorer import ExploreDirectory, Load
 
 from ktheaders import tradePointsHeaders
 
-from configfortraining import targetPath, trainingIntervals
-
 from config import tradingFee, profitMargin
 from config import stopLossMargin, dragBackMargin  # , trailStopMargin
+
+from training_config import targetPath, trainingIntervals
+
 trailStopMargin = 0.03
 
 

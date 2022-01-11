@@ -9,10 +9,10 @@ from fileexplorer import ExploreDirectory, Load
 
 from ktheaders import tradePointsHeaders
 
-from configfortraining import targetPath, trainingIntervals
-
 from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin
+
+from training_config import targetPath, trainingIntervals
 
 
 def sellParams(price):

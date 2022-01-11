@@ -14,10 +14,10 @@ from fileexplorer import ExploreDirectory, Load
 
 from ktheaders import tradePointsHeaders
 
-from configfortraining import trainingIntervals
-from configfortraining import targetPath, modelPath
-from configfortraining import modelName, trailModelName
-from configfortraining import amountOfTestFolders, randomFolderLowerIndex
+from training_config import trainingIntervals
+from training_config import targetPath, modelPath
+from training_config import modelName, trailModelName
+from training_config import amountOfTestFolders, randomFolderLowerIndex
 
 from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin

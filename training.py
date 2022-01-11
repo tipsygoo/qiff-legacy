@@ -34,7 +34,7 @@ from connectiontest import reConnectionAttempts
 from training_klines import TrainingKlines
 from training_filemanagement import TrainingFolderHandling
 
-from configfortraining import klTh, trainingIntervals
+from training_config import klTh, trainingIntervals
 
 
 class csniff(object):

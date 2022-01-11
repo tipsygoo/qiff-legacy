@@ -13,7 +13,7 @@ from config import stopLossMargin, dragBackMargin
 
 from training_filemanagement import TrainingFolderHandling
 
-from configfortraining import activeCSniffPath
+from training_config import activeCSniffPath
 
 
 class CompactSniff(object):

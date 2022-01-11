@@ -1,7 +1,7 @@
 from helpers import Stamp
 from cmdfunctions import CMD
 
-from configfortraining import csniffersPath, activeCSniffPath
+from training_config import csniffersPath, activeCSniffPath
 
 
 class TrainingFolderHandling(object):
