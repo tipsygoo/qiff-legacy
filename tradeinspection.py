@@ -241,8 +241,8 @@ def sniffLogging(sniff, ns):
                                                     sniff.market,
                                                     sniff.data,
                                                     sniff.lastKl,
-                                                    ns.df,
-                                                    ns.rt_df
+                                                    ns.df #,
+                                                    #ns.rt_df
                                                   )
 
   target, stopLoss, dragBack = SniffTradeRead.Thresholds(sniff.data)

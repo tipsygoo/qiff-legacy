@@ -114,7 +114,8 @@ class Klines(object):
 
     return totalKls
 
-  def TotalClosed(market, sniffData, lastKline, df, rt_df):
+  def TotalClosed(market, sniffData, lastKline, df):
+  # def TotalClosed(market, sniffData, lastKline, df, rt_df):
 
     startingIndex = SniffTradeRead.StartingIndex(sniffData)
 
