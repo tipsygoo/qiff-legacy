@@ -1,6 +1,8 @@
-from text import Text
+import os
 
-from filemanagement import getListOfFilesInDirectory, FolderHandling
+from text import Text
+from filemanagement import FolderHandling
+#from filemanagement import getListOfFilesInDirectory, FolderHandling
 
 from config import tempBinSniffDataFolder
 
@@ -9,11 +11,12 @@ class CleanUp(object):
 
   def TempSniffData():
 
-    folderList = getListOfFilesInDirectory(tempBinSniffDataFolder)
+    folderList = os.listdir(tempBinSniffDataFolder)
+    # folderList = getListOfFilesInDirectory(tempBinSniffDataFolder)
 
-    while '' in folderList:
+    # while '' in folderList:
 
-      folderList.remove('')
+    #   folderList.remove('')
 
     if folderList:
 
