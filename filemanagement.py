@@ -7,35 +7,8 @@ from cmdfunctions import CMD
 from config import activeSniffFolder, wrappedSniffFolder
 
 
-# def getListOfFilesInDirectory(wd):
-
-#   cmd = ['ls']
-
-#   try:
-
-#     response, returnCode = CMD.Popen(cmd, wd)
-
-#     if returnCode == 0:
-
-#       fileList = response[0].decode("utf-8").split('\n')
-
-#       return fileList
-
-#   except Exception as e:
-
-#     print(e)
-
 def verifyIfFileExists(fileName, directory):
 
-  # cmd = ['ls']
-
-  # response, returnCode = CMD.Popen(cmd, wd)
-
-  # if returnCode == 0:
-
-  #   fileList = response[0].decode("utf-8").split('\n')
-
-  # fileList = getListOfFilesInDirectory(wd)
   fileList = os.listdir(directory)
 
   if fileList:
@@ -44,17 +17,7 @@ def verifyIfFileExists(fileName, directory):
 
   return False
 
-  # for f in fileList:
-
-  #   if f == filename:
-
-  #     return True
-
-  # return False
-
 def moveFile(filename, sourceFolder, destPath):
-
-  # if verifyIfFileExists(filename, sourceFolder):
 
   cmd = ['mv', '-f', filename, destPath]
 
@@ -62,19 +25,13 @@ def moveFile(filename, sourceFolder, destPath):
 
   return cmdFlag
 
-  # return False
-
 def removeFile(filename, sourceFolder):
-
-  # if verifyIfFileExists(filename, sourceFolder):
 
   cmd = ['rm', filename]
 
   cmdFlag = CMD.Call([cmd], sourceFolder)
 
   return cmdFlag
-
-  # return False
 
 def createRelocationFolder(market, destFolder):
 
@@ -90,9 +47,6 @@ def createRelocationFolder(market, destFolder):
 
 
 class FileHandling(object):
-
-  def __init__(self):
-    pass
 
   def RelocateActiveSniff(market, destFolder):
 
@@ -140,9 +94,6 @@ class FileHandling(object):
 
 class FolderHandling(object):
 
-  def __init__():
-    pass
-
   def CreateNewFolder(folderName, destPath):
 
     cmd = ['mkdir', folderName]
@@ -158,32 +109,4 @@ class FolderHandling(object):
     cmdFlag = CMD.Call([cmd], pathToFolder)
 
     return cmdFlag
-
-  # def CreateCSniffFolder(market):
-
-  #   cmd = ['mkdir', market]
-
-  #   if not CMD.Call([cmd], 'training/csniffers'):
-
-  #     return False
-
-  #   return market
-
-  # def RelocateCSniffFolder(market, dest):
-
-  #   if verifyIfFileExists(market, 'training/csniffers'):
-
-  #     sourceDir = 'training/csniffers/' + market
-
-  #     newName = newName = str(Stamp.CurrentISO()) + ' ' + market
-
-  #     destDir = 'training/' + dest + '/' + newName
-
-  #     cmd = ['mv', sourceDir, destDir]
-
-  #     if CMD.Call([cmd]):
-
-  #       return True
-
-  #   return False
 
