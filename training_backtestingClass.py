@@ -6,8 +6,9 @@ import pandas as pd
 from random import randint
 
 from ktheaders import predictionHeaders
-from trainingpredictiondata import Append
 from klineconversionClass import KlineConvertion
+
+from training_predictiondata import Append
 
 from training_config import targetPath, amountOfTestPoints, randomTestPointLowerIndex
 

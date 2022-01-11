@@ -3,7 +3,7 @@ import json
 
 import pandas as pd
 
-from trainingpredictiondata import Append
+from training_predictiondata import Append
 
 from training_config import targetPath
 
