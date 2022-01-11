@@ -77,20 +77,6 @@ class GetValue(object):
 
 class Klines(object):
 
-  # def CountClosed(df, startingIndex):
-
-  #   options = df.iloc[startingIndex:][LBL.kclose].value_counts().shape[0]
-
-  #   for i in range(0, options):
-
-  #     value = df.iloc[startingIndex:][LBL.kclose].value_counts().index[i]
-
-  #     if value == 1:
-
-  #       return df.iloc[startingIndex:][LBL.kclose].value_counts()[1]
-
-  #   return 0
-
   def CountClosedFromRTDf(rt_df):
 
     options = rt_df[LBL.kclose].value_counts().shape[0]
@@ -104,32 +90,6 @@ class Klines(object):
         return rt_df[LBL.kclose].value_counts()[1]
 
     return 0
-
-  # def Updater(market, sniffData, currentKls, lastKl):
-
-  #   logedKls = SniffTradeRead.KlinesClosed(sniffData)
-
-  #   if int(currentKls) > int(logedKls):
-
-  #     totalKls = int(currentKls)
-
-  #     sniffData = SniffTradeUpdate.KlinesClosed(sniffData, int(totalKls))
-
-  #     Sniff.SaveData(sniffData, market)
-
-  #   elif int(lastKl) < int(currentKls):
-
-  #     totalKls = int(logedKls) + 1
-
-  #     sniffData = SniffTradeUpdate.KlinesClosed(sniffData, int(totalKls))
-
-  #     Sniff.SaveData(sniffData, market)
-
-  #   else:
-
-  #     totalKls = int(logedKls)
-
-  #   return totalKls
 
   def UpdateCSniff(market, csniff, currentKlines, logedKlines, lastKline):
 
@@ -159,10 +119,8 @@ class Klines(object):
 
     startingIndex = SniffTradeRead.StartingIndex(sniffData)
 
-    # currentKls = Klines.CountClosed(df, startingIndex)
     currentKlines = countClosed(df, startingIndex)
 
-    # totalClosedKl = Klines.Updater(market, sniffData, currentKls, lastKline)
     totalClosedKlines = updater(market, sniffData, currentKlines, lastKline)
 
     return totalClosedKlines, currentKlines
