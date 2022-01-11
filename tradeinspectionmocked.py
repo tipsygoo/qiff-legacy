@@ -266,7 +266,7 @@ def sellOrder(sniff, ns):
 
     Handle.SubmitFailure(sniff, ns)
 
-    sniff.data = SniffOrderUpdate.OrderStatus(sniff.data, -1)  ##  BACK TO NOT SET (0)
+    sniff.data = SniffOrderUpdate.OrderStatus(sniff.data, -1)  ## BACK TO NOT SET (0)
 
 def sniffLogging(sniff, ns):
 
@@ -274,8 +274,7 @@ def sniffLogging(sniff, ns):
                                                     sniff.market,
                                                     sniff.data,
                                                     sniff.lastKl,
-                                                    ns.df #,
-                                                    #ns.rt_df
+                                                    ns.df
                                                   )
 
   target, stopLoss, dragBack = SniffTradeRead.Thresholds(sniff.data)
