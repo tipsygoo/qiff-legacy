@@ -2,9 +2,11 @@ import sys
 
 import pandas as pd
 
-from helpers import Helper
-from trainingdataClass import TrainingData
-from trainingtrailClass import TrainingTrail
+# from helpers import Helper
+
+from training_dataClass import TrainingData
+from training_datatrailClass import TrainingTrail
+
 from fileexplorer import ExploreDirectory, Load
 
 from ktheaders import tradePointsHeaders
@@ -73,7 +75,7 @@ def marketInfoFromFolder(folder):
 
   market = marketFromFolder(folder)
 
-  quoteAsset = Helper.GetQuoteAsset(market)
+  # quoteAsset = Helper.GetQuoteAsset(market)
 
   # if quoteAsset == 'BTC' or quoteAsset == 'USDT':
   #   baseMarket = 'BTCUSDT'

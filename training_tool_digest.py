@@ -2,10 +2,11 @@ import sys
 
 import pandas as pd
 
-from helpers import Helper
+# from helpers import Helper
 
-from trainingdataClass import TrainingData
-from trainingtrailClass import TrainingTrail
+from training_dataClass import TrainingData
+from training_datatrailClass import TrainingTrail
+
 from fileexplorer import ExploreDirectory, Load
 
 from ktheaders import tradePointsHeaders
