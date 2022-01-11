@@ -3,14 +3,17 @@ import json
 
 from text import Text
 from helpers import Stamp
-from unpackfunctions import Unpack
-from filemanagement import FolderHandling
+# from unpackfunctions import Unpack
 
 from baseindicator import BaseIndicator
 
-from config import allIntervals
+# from config import allIntervals
 from config import tradingFee, profitMargin
 from config import stopLossMargin, dragBackMargin
+
+from training_filemanagement import TrainingFolderHandling
+
+from configfortraining import activeCSniffPath
 
 
 class CompactSniff(object):
@@ -52,9 +55,10 @@ class CompactSniff(object):
 
   def SaveNew(market, csniff):
 
-    FolderHandling.CreateCSniffFolder(market)
+    TrainingFolderHandling.CreateCSniffFolder(market)
 
-    path = os.getcwd() + '/training/csniffers/' + market + '/'
+    path = activeCSniffPath + '/' + market + '/'
+    # path = os.getcwd() + '/training/csniffers/' + market + '/'
 
     filename = market + '.json'
 
@@ -62,7 +66,7 @@ class CompactSniff(object):
 
       dump = json.dumps(csniff)
 
-      with open( path + filename, 'w' ) as f:
+      with open(path + filename, 'w') as f:
 
         f.write(dump)
 
@@ -77,7 +81,8 @@ class CompactSniff(object):
 
   def SaveUpdate(market, csniff):
 
-    path = os.getcwd() + '/training/csniffers/' + market + '/'
+    path = activeCSniffPath + '/' + market + '/'
+    # path = os.getcwd() + '/training/csniffers/' + market + '/'
 
     filename = market + '.json'
 
@@ -100,9 +105,10 @@ class CompactSniff(object):
 
   def Read(market):
 
-    fileName = market + '.json'
+    path = activeCSniffPath + '/' + market + '/'
+    # path = os.getcwd() + '/training/csniffers/' + market + '/'
 
-    path = os.getcwd() + '/training/csniffers/' + market + '/'
+    fileName = market + '.json'
 
     try:
 
@@ -121,7 +127,8 @@ class CompactSniff(object):
 
   def ListActive():
 
-    csniffList = os.listdir('training/csniffers')
+    csniffList = os.listdir(activeCSniffPath)
+    # csniffList = os.listdir('training/csniffers')
 
     return csniffList
 
