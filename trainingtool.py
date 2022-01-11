@@ -1,7 +1,3 @@
-##
-# Trainning tool only v1.01
-##
-
 import sys
 import pandas as pd
 import urllib3, certifi
@@ -16,7 +12,6 @@ from klines import Klines
 from strategy import Strategy
 
 from topassets import TopObject
-from filemanagement import FolderHandling
 
 from notify import Notify
 
@@ -33,12 +28,13 @@ from connectiontest import ConnTest
 
 from sniffFunctions import Sniff
 
-
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
-from configfortraining import klTh, trainingIntervals
-
 from connectiontest import reConnectionAttempts
+
+from training_filemanagement import TrainingFolderHandling
+
+from configfortraining import klTh, trainingIntervals
 
 
 class csniff(object):
@@ -172,7 +168,7 @@ def sniffLogging(self, ns):
 
       CompactSniff.SaveUpdate(self.market, self.data)
 
-      FolderHandling.RelocateCSniffFolder(self.market, 'stoploss')
+      TrainingFolderHandling.RelocateCSniffFolder(self.market, 'stoploss')
 
       print(self.market + ' reached to drag back threshold')
 
@@ -188,7 +184,7 @@ def sniffLogging(self, ns):
 
     CompactSniff.SaveUpdate(self.market, self.data)
 
-    FolderHandling.RelocateCSniffFolder(self.market, 'expired')
+    TrainingFolderHandling.RelocateCSniffFolder(self.market, 'expired')
 
     print(self.market + ' expired')
 
@@ -230,7 +226,7 @@ def logKlines(self, ns):
 
     print(self.market + ' target')
 
-    FolderHandling.RelocateCSniffFolder(self.market, 'target')
+    TrainingFolderHandling.RelocateCSniffFolder(self.market, 'target')
 
     self.imAlive = False
 
