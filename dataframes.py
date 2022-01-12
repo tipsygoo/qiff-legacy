@@ -144,18 +144,6 @@ class SniffFrames(object):
 
     return df, rt_df
 
-  # def UpdateRtDfOnly(sniff, rt_df):
-
-  #   Kl = sniff.jsonQ.get()
-
-  #   k = rt_df.shape[0]
-
-  #   rt_df.loc[k] = np.nan
-
-  #   rt_df = assignKlineToRow(Kl, rt_df, k)
-
-  #   return rt_df
-
   def UpdateUpperKlines(df, u_df):
 
     n = df.shape[0] - 1
