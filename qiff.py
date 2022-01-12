@@ -175,6 +175,10 @@ class Qiff(object):
 
       if nsMain.wsConnErr:
 
+        startTime = Stamp.ToNotify()
+
+        faultyLayer = ''
+
         print(Text.PURPLE + 'Inside disconnection cycle...' + Text.END)
 
         while retries <= reConnectionAttempts:
@@ -183,7 +187,15 @@ class Qiff(object):
 
           print(Text.RED + 'Connection test #%a' %attempt + Text.END)
 
-          if ConnTest.Sequence():
+          connTestFlag, layer = ConnTest.Sequence()
+
+          if connTestFlag:
+
+            connMsg = Notify.SetMessage(['Disconnection Cycle Ended',
+                                         'Start: ' + startTime,
+                                         'Layer: ' + faultyLayer])
+
+            Notify.Send(connMsg)
 
             stream = WSFunction.CreateStream(markets)
 
@@ -208,6 +220,8 @@ class Qiff(object):
           else:
 
             sleep(300 + 300 * retries)
+
+            faultyLayer = layer
 
             retries += 1
 

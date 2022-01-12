@@ -18,15 +18,21 @@ class ConnTest(object):
 
   def Sequence():
 
+    layer = 'Physical Adapters'
+
     if ConnTest.PhysicalAdapters():
+
+      layer = 'Network'
 
       if ConnTest.Internet():
 
+        layer = 'Binance API'
+
         if ConnTest.BinanceApi():
 
-          return True
+          return True, ''
 
-    return False
+    return False, layer
 
   def PhysicalAdapters():
 
@@ -108,7 +114,7 @@ def verifyAdapterState(adapter):
 
     response = cmdResponse[1].decode("utf-8")
 
-    print(Text.RED + 'error: {}'.format(response))
+    print(Text.RED + str(response) + Text.END)
 
     return False
 
@@ -128,7 +134,7 @@ def disconnectAdapter(adapter):
 
     response = cmdResponse[1].decode("utf-8")
 
-    print(Text.RED + 'error: {}'.format(response) + Text.END)
+    print(Text.RED + str(response) + Text.END)
 
     return False
 
