@@ -1,7 +1,5 @@
-import os
-
 from formatting import Text
-from filemanagement import FolderHandling
+from filemanagement import listDir, FolderHandling
 
 from config import tempBinSniffDataFolder
 
@@ -10,7 +8,7 @@ class CleanUp(object):
 
   def TempSniffData():
 
-    folderList = os.listdir(tempBinSniffDataFolder)
+    folderList = listDir(tempBinSniffDataFolder)
 
     if folderList:
 

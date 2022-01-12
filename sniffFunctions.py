@@ -3,9 +3,10 @@ import json
 
 from formatting import Text
 
-from helpers import Helper, Stamp
+from helpers import Stamp #, Helper
 
-from unpackfunctions import Unpack
+# from unpackfunctions import Unpack
+from filemanagement import listDir
 
 from sniffbasedataprocessing import BaseData
 
@@ -19,7 +20,7 @@ class Sniff(object):
     pass
 
   def Construct(market):
-    
+
     baseData = BaseData.Get()
 
     intervalDict = {}
@@ -159,35 +160,36 @@ class Sniff(object):
     return sniff
 
   def RemoveExtension(sniffers):
-    
+
     newSniffer = []
-    
+
     for sniff in sniffers:
-      
+
       newSniffer.append("".join(list(sniff)[:-5]))
-  
+
     return newSniffer
 
   def GetList(removeExtension = True):
-    
-    sniffList = os.listdir(activeSniffFolder)
 
-    if removeExtension:
-      
+    # sniffList = os.listdir(activeSniffFolder)
+    sniffList = listDir(activeSniffFolder)
+
+    if removeExtension and sniffList:
+
       sniffList = Sniff.RemoveExtension(sniffList)
-    
+
     return sniffList
-    
+
   def Save(sniff, market):
-    
+
     path = os.getcwd() + '/' + activeSniffFolder + '/'
 
     filename = market + '.json'
-    
+
     try:
 
       dump = json.dumps(sniff)
-    
+
       with open( path + filename, 'w' ) as f:
 
         f.write(dump)
@@ -202,23 +204,23 @@ class Sniff(object):
       return False
 
   def SaveData(sniffData, market):
-    
+
     path = os.getcwd() + '/' + activeSniffFolder + '/'
-    
+
     filename = market + '.json'
-    
+
     jsonSniffer = { market : sniffData }
-    
+
     try:
 
       dump = json.dumps(jsonSniffer)
-    
+
       with open(path + filename, 'w') as f:
 
         f.write(dump)
-            
+
     except Exception as e:
-        
+
       print(Text.RED + 'error: Sniff data not saved: ' + market + Text.END)
       print(str(e))
 
@@ -348,7 +350,6 @@ class Sniff(object):
     position = sniffData['swiping_position']
 
     return position
-
 
   def ReadSummaryDuration(sniffData):
 
