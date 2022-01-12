@@ -1,15 +1,30 @@
 import os
+import json
 
-from formatting import Text
 from helpers import Stamp
+from formatting import Text
 from cmdfunctions import CMD
 
 from config import activeSniffFolder, wrappedSniffFolder
 
 
+def listDir(directoryPath):
+
+  try:
+  
+    files = os.listdir(directoryPath)
+
+    return files
+
+  except Exception as e:
+
+    print(Text.RED + str(e) + Text.END)
+
+    return []
+
 def verifyIfFileExists(fileName, directory):
 
-  fileList = os.listdir(directory)
+  fileList = listDir(directory)
 
   if fileList:
 
@@ -107,4 +122,23 @@ class FolderHandling(object):
     cmdFlag = CMD.Call([cmd], pathToFolder)
 
     return cmdFlag
+
+
+class JsonFile(object):
+
+  def Load(fileName, pathToFile):
+
+    completePath = pathToFile + '/' + fileName
+
+    try:
+
+      with open(completePath) as f:
+
+        jsonData = json.load(f)
+
+      return jsonData
+
+    except Exception as e:
+
+      print(Text.RED + str(e) + Text.END)
 
