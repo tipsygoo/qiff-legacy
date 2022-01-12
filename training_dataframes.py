@@ -5,7 +5,7 @@ from dataframes import assignKlineToRow
 
 class TrainingDataFrames:
 
-  def UpdateRtDf(sniff, rt_df):
+  def UpdateRtDfKlines(sniff, rt_df):
 
     Kl = sniff.jsonQ.get()
 
