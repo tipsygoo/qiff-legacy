@@ -14,7 +14,7 @@ from config import trailStopMargin, stopLossMargin, dragBackMargin
 from training_dataClass import TrainingData
 from training_datatrailClass import TrainingTrail
 
-from training_config import targetPath, trainingIntervals
+from training_config import csniffTargetFolder, trainingIntervals
 
 
 def sellParams(price):
@@ -90,11 +90,11 @@ def initData():
 
   targets = {}
 
-  folders = listDir(targetPath)
+  folders = listDir(csniffTargetFolder)
 
   for folder in folders:
 
-    if digestDoesntExist(targetPath, folder):
+    if digestDoesntExist(csniffTargetFolder, folder):
 
       klines = {}
 
@@ -102,7 +102,7 @@ def initData():
 
       fileName = market + '.json'
 
-      completePath = targetPath + '/' + folder
+      completePath = csniffTargetFolder + '/' + folder
 
       jsonData = JsonFile.Load(fileName, completePath)
 
@@ -117,7 +117,7 @@ def initData():
         'klines' : klines
       }
 
-    elif tdataDoesntExist(targetPath, folder):
+    elif tdataDoesntExist(csniffTargetFolder, folder):
 
       market, baseMarket = marketInfoFromFolder(folder)
 
@@ -127,7 +127,7 @@ def initData():
 
       print('tdata saved ' + folder)
 
-    elif ttrailDoesntExist(targetPath, folder):
+    elif ttrailDoesntExist(csniffTargetFolder, folder):
 
       market, baseMarket = marketInfoFromFolder(folder)
 
@@ -225,7 +225,7 @@ def main(arg):
 
     PPdf = discoverPPs(targets[folder]['klines'])
 
-    PPdf.to_csv(targetPath + '/' + folder + '/' + 'digest')
+    PPdf.to_csv(csniffTargetFolder + '/' + folder + '/' + 'digest')
 
     print('digest save ' + folder)
 

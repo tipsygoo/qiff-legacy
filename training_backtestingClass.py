@@ -10,7 +10,7 @@ from klineconversionClass import KlineConvertion
 
 from training_predictiondata import Append
 
-from training_config import targetPath, amountOfTestPoints, randomTestPointLowerIndex
+from training_config import csniffTargetFolder, amountOfTestPoints, randomTestPointLowerIndex
 
 
 def listOfRandomNumbers(size, a, b):
@@ -47,13 +47,13 @@ class BacktestData(object):
     self.market = market
     self.baseMarket = baseMarket
     
-    self.df3m  = pd.read_csv(targetPath + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
+    self.df3m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
 
     klConverstionObject = KlineConvertion(self.df3m, '15min')
     self.df15m = klConverstionObject.Convert()
 
     ## __ DEBUG __
-    # self.live_df15m = pd.read_csv(targetPath + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
+    # self.live_df15m = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
 
   def PredictionData(self):
       
@@ -94,7 +94,7 @@ class BacktestData(object):
       predictionData += Append.IntervalIndicators(self.market, df, '15m')
 
       ## Base indicator
-      completePath = targetPath + '/' + self.directory
+      completePath = csniffTargetFolder + '/' + self.directory
       predictionData += Append.BaseIndicators(completePath, self.market, self.baseMarket)
 
       ## Test Point

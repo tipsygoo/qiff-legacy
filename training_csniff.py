@@ -12,7 +12,7 @@ from config import stopLossMargin, dragBackMargin
 
 from training_filemanager import TrainingFolderHandling
 
-from training_config import activeCSniffPath
+from training_config import csniffActiveFolder
 
 
 class CompactSniff(object):
@@ -56,7 +56,7 @@ class CompactSniff(object):
 
     TrainingFolderHandling.CreateCSniffFolder(market)
 
-    path = activeCSniffPath + '/' + market + '/'
+    path = csniffActiveFolder + '/' + market + '/'
     # path = os.getcwd() + '/training/csniffers/' + market + '/'
 
     filename = market + '.json'
@@ -80,7 +80,7 @@ class CompactSniff(object):
 
   def SaveUpdate(market, csniff):
 
-    path = activeCSniffPath + '/' + market + '/'
+    path = csniffActiveFolder + '/' + market + '/'
     # path = os.getcwd() + '/training/csniffers/' + market + '/'
 
     filename = market + '.json'
@@ -104,7 +104,7 @@ class CompactSniff(object):
 
   def Read(market):
 
-    path = activeCSniffPath + '/' + market + '/'
+    path = csniffActiveFolder + '/' + market + '/'
     # path = os.getcwd() + '/training/csniffers/' + market + '/'
 
     fileName = market + '.json'
@@ -126,7 +126,7 @@ class CompactSniff(object):
 
   def ListActive():
 
-    csniffList = listDir(activeCSniffPath)
+    csniffList = listDir(csniffActiveFolder)
 
     return csniffList
 

@@ -1,7 +1,7 @@
 from helpers import Stamp
 from cmdfunctions import CMD
 
-from training_config import csniffersPath, activeCSniffPath
+from training_config import csniffersFolder, csniffActiveFolder
 
 
 class TrainingFolderHandling(object):
@@ -10,7 +10,7 @@ class TrainingFolderHandling(object):
 
     cmd = ['mkdir', market]
 
-    if not CMD.Call([cmd], activeCSniffPath):
+    if not CMD.Call([cmd], csniffActiveFolder):
 
       return False
 
@@ -18,11 +18,11 @@ class TrainingFolderHandling(object):
 
   def RelocateCSniffFolder(market, dest):
 
-    sourceDir = activeCSniffPath + '/' + market
+    sourceDir = csniffActiveFolder + '/' + market
 
     newName = newName = str(Stamp.CurrentISO()) + ' ' + market
 
-    destDir = csniffersPath + '/' + dest + '/' + newName
+    destDir = csniffersFolder + '/' + dest + '/' + newName
 
     cmd = ['mv', sourceDir, destDir]
 

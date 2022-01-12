@@ -16,7 +16,7 @@ from ktheaders import tradePointsHeaders
 from training_backtestingClass import BacktestData
 
 from training_config import trainingIntervals
-from training_config import targetPath, modelPath
+from training_config import csniffTargetFolder, backtestModelFolder
 from training_config import modelName, trailModelName
 from training_config import amountOfTestFolders, randomFolderLowerIndex
 
@@ -24,9 +24,9 @@ from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin
 
 
-model = readBinary(modelPath, modelName)
+model = readBinary(backtestModelFolder, modelName)
 
-trailModel = readBinary(modelPath, trailModelName)
+trailModel = readBinary(backtestModelFolder, trailModelName)
 
 
 def extractArguments(argv):
@@ -140,8 +140,8 @@ def testInstance():
 
   instances = {}
 
-  # folders = ExploreDirectory.GetFiles(targetPath)
-  folders = listDir(targetPath)
+  # folders = ExploreDirectory.GetFiles(csniffTargetFolder)
+  folders = listDir(csniffTargetFolder)
 
   if folders:
 
@@ -161,7 +161,7 @@ def testInstance():
 
       fileName = market + '.json'
 
-      completePath = targetPath + '/' + folder
+      completePath = csniffTargetFolder + '/' + folder
 
       jsonData = JsonFile.Load(fileName, completePath)
 

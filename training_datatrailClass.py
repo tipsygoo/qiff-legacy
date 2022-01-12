@@ -7,7 +7,7 @@ from training_predictiondata import Append
 
 from ktheaders import trainingDataHeaders
 
-from training_config import targetPath
+from training_config import csniffTargetFolder
 
 
 def lossPoints(digest):
@@ -38,11 +38,11 @@ class TrainingTrail(object):
     self.market = market
     self.baseMarket = baseMarket
     
-    self.df3m  = pd.read_csv(targetPath + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
-    self.df5m  = pd.read_csv(targetPath + '/' + directory + '/' + 'kl5m').drop('Unnamed: 0', axis=1)
-    self.df15m = pd.read_csv(targetPath + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
+    self.df3m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
+    self.df5m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl5m').drop('Unnamed: 0', axis=1)
+    self.df15m = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
 
-    digest = pd.read_csv(targetPath + '/' + directory + '/' + 'digest').drop('Unnamed: 0', axis=1)
+    digest = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'digest').drop('Unnamed: 0', axis=1)
 
     self.TPs = tradingPoints(digest)
       
@@ -78,7 +78,7 @@ class TrainingTrail(object):
         trainingData += Append.IntervalIndicators(self.market, df, '15m')
 
         ## Base indicator
-        completePath = targetPath + '/' + self.directory
+        completePath = csniffTargetFolder + '/' + self.directory
         trainingData += Append.BaseIndicators(completePath, self.market, self.baseMarket)
 
         if self.TPs.iloc[n]['Percent'] > 3.5:           # 3.5 ttrail   #4.2 ttrail2 [dynamic trail]
@@ -95,4 +95,4 @@ class TrainingTrail(object):
 
         trainingData = []
 
-    trainingDF.to_csv(targetPath + '/' + self.directory + '/' + 'ttrail')
+    trainingDF.to_csv(csniffTargetFolder + '/' + self.directory + '/' + 'ttrail')

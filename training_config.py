@@ -2,31 +2,31 @@
 # Compact sniff directory
 # @var=string
 ##
-csniffersPath = 'training/csniffers'
+csniffersFolder = 'training/csniffers'
 
 ##
 # Active sniff directory
 # @var=string
 ##
-activeCSniffPath = 'training/csniffers/active'
+csniffActiveFolder = 'training/csniffers/active'
 
 ##
 # Training csniff target directory
 # @var=string
 ##
-targetPath = 'training/csniffers/target'
+csniffTargetFolder = 'training/csniffers/target'
 
 ##
 # Path to save dataframes during data consolidation 
 # @var=string
 ##
-savePath = 'training/data/consolidation/dfs'
+dataConsolidationFolder = 'training/data/consolidation/dfs'
 
 ##
 # Models directory path to use during backtesting data
 # @var=string
 ##
-modelPath = 'training/modeling/backtest/model'
+backtestModelFolder = 'training/modeling/backtest/model'
 
 ##
 # Trade model to use during backtesting data
