@@ -3,9 +3,9 @@ from labels import LBL
 from binance import Binance
 from dataframes import Frames
 
-from csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
-
 from ktheaders import klinesOriginalHeaders
+
+from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
 
 from training_config import activeCSniffPath
 

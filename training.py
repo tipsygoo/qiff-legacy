@@ -21,8 +21,6 @@ from digestindicators import Digest
 
 from dataframes import SniffFrames
 
-from csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
-
 from connectiontest import ConnTest
 
 from sniffFunctions import Sniff
@@ -33,6 +31,7 @@ from connectiontest import reConnectionAttempts
 
 from training_klines import TrainingKlines
 from training_filemanager import TrainingFolderHandling
+from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
 
 from training_config import klTh, trainingIntervals
 
