@@ -10,7 +10,7 @@ from baseindicator import BaseIndicator
 from config import tradingFee, profitMargin
 from config import stopLossMargin, dragBackMargin
 
-from training_filemanagement import TrainingFolderHandling
+from training_filemanager import TrainingFolderHandling
 
 from training_config import activeCSniffPath
 

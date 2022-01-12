@@ -32,7 +32,7 @@ from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 from connectiontest import reConnectionAttempts
 
 from training_klines import TrainingKlines
-from training_filemanagement import TrainingFolderHandling
+from training_filemanager import TrainingFolderHandling
 
 from training_config import klTh, trainingIntervals
 
