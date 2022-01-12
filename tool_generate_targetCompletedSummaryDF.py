@@ -28,7 +28,6 @@ def listFoldersWithTargetCategory():
 
   directory = wrappedSniffFolder + '/' + 'target'
 
-  # foldersWithTargetCategory = os.listdir(wrappedSniffFolder + '/' + 'target')
   foldersWithTargetCategory = listDir(directory)
 
   return foldersWithTargetCategory
