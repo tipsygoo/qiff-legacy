@@ -1,14 +1,12 @@
-# import os
 import json
 
-from formatting import Text
 from helpers import Stamp
-# from unpackfunctions import Unpack
+from formatting import Text
+
 from filemanagement import listDir
 
 from baseindicator import BaseIndicator
 
-# from config import allIntervals
 from config import tradingFee, profitMargin
 from config import stopLossMargin, dragBackMargin
 
@@ -129,7 +127,6 @@ class CompactSniff(object):
   def ListActive():
 
     csniffList = listDir(activeCSniffPath)
-    # csniffList = os.listdir('training/csniffers')
 
     return csniffList
 
