@@ -1,13 +1,9 @@
 import os
 import sys
+
 import json
 
 from formatting import Text
-
-# import pandas as pd
-
-# import time
-# from datetime import datetime as dt
 
 from filemanagement import listDir
 
@@ -24,26 +20,24 @@ classes = {
 
 def getFiles(cl):
 
-  # completedFiles = os.listdir(wrappedSniffFolder + '/' + classes[cl][0])
   completedFiles = listDir(wrappedSniffFolder + '/' + classes[cl][0])
 
-  # expiredFiles = os.listdir(wrappedSniffFolder + '/' + classes[cl][1])
   expiredFiles = listDir(wrappedSniffFolder + '/' + classes[cl][1])
 
   return completedFiles, expiredFiles
 
 def getMarkets(files):
-    
+
   markets = []
-  
+
   for file in files:
-      
+
     markets.append(file.split(' ')[2])
-      
+
   return markets
 
 def readFile(folder, fileName, classs):
-      
+
   location = classs + '/' + folder + '/'
 
   path = os.getcwd() + '/' + wrappedSniffFolder + '/' + location
@@ -51,9 +45,9 @@ def readFile(folder, fileName, classs):
   try:
 
     with open(path + fileName) as f:  
-      
+
       jsonData = json.load(f)
-  
+
     return jsonData
 
   except Exception as e:
@@ -88,9 +82,9 @@ def countFlags(files, markets, classs):
              }
 
   for f, market in zip(files, markets):
-    
+
     jsonLog = loadLog(f, market, classs)
-    
+
     if jsonLog:
       if jsonLog['label'] == 'Target':
         counter['Target'] += 1
@@ -133,7 +127,7 @@ if __name__ == '__main__':
   if len(sys.argv[1:]) == 0:
 
     main('default')  
-  
+
   elif len(sys.argv[1:]) > 1:
 
     print('Error: Only one argument is allowed')
