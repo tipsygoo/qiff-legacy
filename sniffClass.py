@@ -22,7 +22,7 @@ from snifftradeFunctions import SniffTradeRead, SniffTradeUpdate
 
 from filemanager import verifyIfFileExists, FolderHandling
 
-from config import swipingActive #, simultaneousSniffers
+from config import swipingActive
 from config import tradeInterval, upperInterval
 from config import tempBinSniffDataFolder
 
