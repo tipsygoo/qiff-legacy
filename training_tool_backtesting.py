@@ -9,7 +9,9 @@ from binaryfiles import readBinary
 
 from helpers import Helper
 from unpackfunctions import Unpack
-from fileexplorer import ExploreDirectory, Load
+
+# from fileexplorer import ExploreDirectory, Load
+from filemanagement import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
 
@@ -144,13 +146,16 @@ def testInstance():
 
   instances = {}
 
-  folders = ExploreDirectory.GetFiles(targetPath)
-
-  size = checkAmountOfFoldersSize(amountOfTestFolders, folders)
-
-  testFoldersIdxs = listOfRandomNumbers(size, randomFolderLowerIndex, len(folders) - 1)
+  # folders = ExploreDirectory.GetFiles(targetPath)
+  folders = listDir(targetPath)
 
   if folders:
+
+    size = checkAmountOfFoldersSize(amountOfTestFolders, folders)
+
+    testFoldersIdxs = listOfRandomNumbers(size, randomFolderLowerIndex, len(folders) - 1)
+
+  # if folders:
 
     for idx in testFoldersIdxs:
 
@@ -160,11 +165,11 @@ def testInstance():
 
       market = marketFromFolder(folder)
 
-      name = market + '.json'
+      fileName = market + '.json'
 
       completePath = targetPath + '/' + folder
 
-      jsonData = Load.JsonFile(completePath, name)
+      jsonData = JsonFile.Load(fileName, completePath)
 
       for interval in trainingIntervals:
 

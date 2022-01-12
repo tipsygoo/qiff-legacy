@@ -5,7 +5,8 @@ import pandas as pd
 from getopt import getopt
 
 from helpers import Helper, Stamp
-from fileexplorer import ExploreDirectory
+# from fileexplorer import ExploreDirectory
+from filemanagement import listDir
 
 from ktheaders import trainingDataHeaders
 
@@ -49,7 +50,8 @@ def ttrailDoesntExist(path, folder):
 
   completePath = path + '/' + folder
 
-  files = ExploreDirectory.GetFiles(completePath)
+  # files = ExploreDirectory.GetFiles(completePath)
+  files = listDir(completePath)
 
   return not 'ttrail' in files
 
@@ -57,7 +59,8 @@ def tdataDoesntExist(path, folder):
 
   completePath = path + '/' + folder
 
-  files = ExploreDirectory.GetFiles(completePath)
+  # files = ExploreDirectory.GetFiles(completePath)
+  files = listDir(completePath)
 
   return not 'tdata' in files
 
@@ -85,11 +88,14 @@ def main(argv):
 
   split = validateScriptArguments(opts, args)
 
-  folders = ExploreDirectory.GetFiles(targetPath)
-
-  quoteAssets = exractQuoteAssets(folders) if split else list()
+  # folders = ExploreDirectory.GetFiles(targetPath)
+  folders = listDir(targetPath)
 
   if folders:
+
+    quoteAssets = exractQuoteAssets(folders) if split else list()
+
+  # if folders:
 
     if quoteAssets:
 

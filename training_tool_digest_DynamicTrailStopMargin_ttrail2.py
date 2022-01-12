@@ -7,7 +7,8 @@ import pandas as pd
 from training_dataClass import TrainingData
 from training_datatrailClass import TrainingTrail
 
-from fileexplorer import ExploreDirectory, Load
+# from fileexplorer import ExploreDirectory #, Load
+from filemanagement import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
 
@@ -47,7 +48,8 @@ def ttrailDoesntExist(path, folder):
 
   completePath = path + '/' + folder
 
-  files = ExploreDirectory.GetFiles(completePath)
+  # files = ExploreDirectory.GetFiles(completePath)
+  files = listDir(completePath)
 
   return not 'ttrail2' in files
 
@@ -55,7 +57,8 @@ def tdataDoesntExist(path, folder):
 
   completePath = path + '/' + folder
 
-  files = ExploreDirectory.GetFiles(completePath)
+  # files = ExploreDirectory.GetFiles(completePath)
+  files = listDir(completePath)
 
   return not 'tdata' in files
 
@@ -63,7 +66,8 @@ def digestDoesntExist(path, folder):
 
   completePath = path + '/' + folder
 
-  files = ExploreDirectory.GetFiles(completePath)
+  # files = ExploreDirectory.GetFiles(completePath)
+  files = listDir(completePath)
 
   return not 'digest' in files
 
@@ -90,7 +94,8 @@ def initData():
 
   targets = {}
 
-  folders = ExploreDirectory.GetFiles(targetPath)
+  # folders = ExploreDirectory.GetFiles(targetPath)
+  folders = listDir(targetPath)
 
   for folder in folders:
 
@@ -100,11 +105,11 @@ def initData():
 
       market = marketFromFolder(folder)
       
-      name = market + '.json'
+      fileName = market + '.json'
 
       completePath = targetPath + '/' + folder
 
-      jsonData = Load.JsonFile(completePath, name)
+      jsonData = JsonFile.Load(fileName, completePath)
 
       for interval in trainingIntervals:
 

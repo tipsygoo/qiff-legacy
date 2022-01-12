@@ -1,6 +1,8 @@
 import pandas as pd
 
-from fileexplorer import Load
+# from fileexplorer import Load
+from filemanagement import JsonFile
+
 from unpackfunctions import Unpack
 from normalization import Normalize
 from ktheaders import klinesCustomHeaders
@@ -138,9 +140,9 @@ class Append(object):
   def BaseIndicators(directory, market, baseMarket):
       
     predictionData = []
-    name = market + '.json'
+    fileName = market + '.json'
 
-    jsonData = Load.JsonFile(directory, name)
+    jsonData = JsonFile.Load(fileName, directory)
 
     baseData = jsonData['base_data'][baseMarket]
 

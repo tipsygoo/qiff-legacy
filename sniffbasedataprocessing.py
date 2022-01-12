@@ -1,4 +1,5 @@
-from fileexplorer import Load
+# from fileexplorer import Load
+from filemanagement import JsonFile
 
 from config import baseIndicatorsFolder, baseMarket, baseIntervals
 
@@ -45,8 +46,10 @@ class BaseData(object):
 
   def Get():
 
-    baseDict = Load.JsonFile(baseIndicatorsFolder + '/', baseMarket + '.json')
-    
+    fileName = baseMarket + '.json'
+
+    baseDict = JsonFile.Load(fileName, baseIndicatorsFolder)
+
     baseData = arrangeBaseData(baseDict[baseMarket])
 
     return baseData
