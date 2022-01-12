@@ -1,12 +1,14 @@
 import sys
 import pandas as pd
-import urllib3, certifi
+# import urllib3, certifi
 
 from time import sleep
-from multiprocessing import Process, Queue, Manager
+# from multiprocessing import Process, Queue, Manager
+from multiprocessing import Process, Manager
 
 from formatting import Text
-from helpers import Stamp, Time
+# from helpers import Stamp, Time
+from helpers import Stamp
 
 from strategy import Strategy
 
@@ -17,9 +19,9 @@ from notify import Notify
 from wsfunctions import WSFunction
 from subprocesses import SubProcess
 
-from digestindicators import Digest
+# from digestindicators import Digest
 
-from dataframes import SniffFrames
+# from dataframes import SniffFrames
 
 from connectiontest import ConnTest
 
@@ -29,205 +31,210 @@ from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
 from connectiontest import reConnectionAttempts
 
-from training_klines import TrainingKlines
-from training_filemanager import TrainingFolderHandling
-from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
+# from training_klines import TrainingKlines
+# from training_filemanager import TrainingFolderHandling
+# from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
 
-from training_config import klTh, trainingIntervals
+# from training_config import klTh, trainingIntervals
+
+from training_csniff import CompactSniff
+
+from trainingCSniffClass import CSniff
 
 
-class csniff(object):
 
-  def __init__(self, market, csniffData, df, rt_df):  ## rt_df -> RealTime_DataFrame
+# class csniff(object):
 
-    self.market = market
+#   def __init__(self, market, csniffData, df, rt_df):  ## rt_df -> RealTime_DataFrame
 
-    self.data = csniffData
+#     self.market = market
 
-    self.rt_df = rt_df
+#     self.data = csniffData
 
-    self.jsonQ = Queue()
+#     self.rt_df = rt_df
 
-    self.imAlive = True
+#     self.jsonQ = Queue()
 
-    self.lastKl = 0
+#     self.imAlive = True
 
-    self.http = urllib3.PoolManager(cert_reqs='CERT_REQUIRED', ca_certs = certifi.where()) 
+#     self.lastKl = 0
 
-    self.sniffing_p = Process(name= 'p[' + self.market + '@sniffing]' , target = self.sniffing)
+#     self.http = urllib3.PoolManager(cert_reqs='CERT_REQUIRED', ca_certs = certifi.where()) 
 
-  def sniffing(self):
+#     self.sniffing_p = Process(name= 'p[' + self.market + '@sniffing]' , target = self.sniffing)
 
-    ns = Manager().Namespace()
+#   def sniffing(self):
 
-    ns.rt_df = self.rt_df
+#     ns = Manager().Namespace()
 
-    initCounter = 0
+#     ns.rt_df = self.rt_df
 
-    while self.imAlive:  
+#     initCounter = 0
 
-      if not self.jsonQ.empty():
+#     while self.imAlive:  
 
-        Klines = self.jsonQ.get()
+#       if not self.jsonQ.empty():
 
-        ns.rt_df = SniffFrames.UpdateRtDfOnly(self, ns.rt_df)
+#         Klines = self.jsonQ.get()
 
-        status = CompactSniffRead.Status(self.data)
+#         ns.rt_df = SniffFrames.UpdateRtDfOnly(self, ns.rt_df)
 
-        if status == 0:
+#         status = CompactSniffRead.Status(self.data)
 
-          CompactSniffUpdate.Price(self.data, Digest.RealTimeDFLastPrice(ns.rt_df))
+#         if status == 0:
 
-          target, stopLoss, limit, dragBack = CompactSniff.ComputeThresholds(self.data)
+#           CompactSniffUpdate.Price(self.data, Digest.RealTimeDFLastPrice(ns.rt_df))
 
-          CompactSniffUpdate.Thresholds(self.data, target, stopLoss, limit, dragBack)
+#           target, stopLoss, limit, dragBack = CompactSniff.ComputeThresholds(self.data)
 
-          CompactSniffUpdate.Status(self.data)
+#           CompactSniffUpdate.Thresholds(self.data, target, stopLoss, limit, dragBack)
 
-          CompactSniff.SaveUpdate(self.market, self.data)
+#           CompactSniffUpdate.Status(self.data)
 
-        inspection(self, ns)
+#           CompactSniff.SaveUpdate(self.market, self.data)
 
-      else:
+#         inspection(self, ns)
 
-        sleep(0.005)
+#       else:
 
-    self.jsonQ.close()
+#         sleep(0.005)
 
-def inspection(self, ns): 
+#     self.jsonQ.close()
 
-  status = CompactSniffRead.Status(self.data)
+# def inspection(self, ns): 
 
-  if status == 1:
+#   status = CompactSniffRead.Status(self.data)
 
-    sniffLogging(self, ns)
+#   if status == 1:
 
-  elif status == 2:
+#     sniffLogging(self, ns)
 
-    countdown(self, ns)
+#   elif status == 2:
 
-  elif status == 3:
+#     countdown(self, ns)
 
-    logKlines(self, ns)
+#   elif status == 3:
 
-def sniffLogging(self, ns):
+#     logKlines(self, ns)
 
-  totalClosedKl, self.lastKl = TrainingKlines.TotalClosedCSniff(
-                                                                self.market,
-                                                                self.data,
-                                                                self.lastKl,
-                                                                ns.rt_df
-                                                               )
+# def sniffLogging(self, ns):
 
-  print('Sniffing... ' + self.market, totalClosedKl)
+#   totalClosedKl, self.lastKl = TrainingKlines.TotalClosedCSniff(
+#                                                                 self.market,
+#                                                                 self.data,
+#                                                                 self.lastKl,
+#                                                                 ns.rt_df
+#                                                                )
 
-  if totalClosedKl < klTh:
+#   print('Sniffing... ' + self.market, totalClosedKl)
 
-    target, stopLoss, dragBack = CompactSniffRead.Thresholds(self.data)
+#   if totalClosedKl < klTh:
 
-    price = Digest.RealTimeDFLastPrice(ns.rt_df)
+#     target, stopLoss, dragBack = CompactSniffRead.Thresholds(self.data)
 
-    if price >= target:
+#     price = Digest.RealTimeDFLastPrice(ns.rt_df)
 
-      CompactSniffSet.TargetFlag(self.data)
+#     if price >= target:
 
-      CompactSniffUpdate.Status(self.data)
+#       CompactSniffSet.TargetFlag(self.data)
 
-      if not CompactSniffRead.StopLossFlag(self.data):
+#       CompactSniffUpdate.Status(self.data)
 
-        CompactSniffUpdate.Label(self.data, 'Target')
+#       if not CompactSniffRead.StopLossFlag(self.data):
 
-      else:
+#         CompactSniffUpdate.Label(self.data, 'Target')
 
-        CompactSniffUpdate.Label(self.data, 'SL Target')
+#       else:
 
-      CompactSniff.SaveUpdate(self.market, self.data)
+#         CompactSniffUpdate.Label(self.data, 'SL Target')
 
-      print(self.market + ' target reached')
+#       CompactSniff.SaveUpdate(self.market, self.data)
 
-      inspection(self, ns)
+#       print(self.market + ' target reached')
+
+#       inspection(self, ns)
    
-    elif dragBack < price <= stopLoss:
+#     elif dragBack < price <= stopLoss:
 
-      if not CompactSniffRead.StopLossFlag(self.data):
+#       if not CompactSniffRead.StopLossFlag(self.data):
 
-        CompactSniffSet.StopLossFlag(self.data)
+#         CompactSniffSet.StopLossFlag(self.data)
 
-        CompactSniff.SaveUpdate(self.market, self.data)
+#         CompactSniff.SaveUpdate(self.market, self.data)
 
-    elif price <= dragBack:
+#     elif price <= dragBack:
 
-      CompactSniffSet.DragBackFlag(self.data)
+#       CompactSniffSet.DragBackFlag(self.data)
 
-      CompactSniffUpdate.Label(self.data, 'Drag Back')
+#       CompactSniffUpdate.Label(self.data, 'Drag Back')
 
-      CompactSniffSet.BaseData(self.data)
+#       CompactSniffSet.BaseData(self.data)
 
-      CompactSniffSet.EndTime(self.data)
+#       CompactSniffSet.EndTime(self.data)
 
-      CompactSniff.SaveUpdate(self.market, self.data)
+#       CompactSniff.SaveUpdate(self.market, self.data)
 
-      TrainingFolderHandling.RelocateCSniffFolder(self.market, 'stoploss')
+#       TrainingFolderHandling.RelocateCSniffFolder(self.market, 'stoploss')
 
-      print(self.market + ' reached to drag back threshold')
+#       print(self.market + ' reached to drag back threshold')
 
-      self.imAlive = False
+#       self.imAlive = False
 
-  else: 
+#   else: 
 
-    CompactSniffUpdate.Label(self.data, 'Expired')
+#     CompactSniffUpdate.Label(self.data, 'Expired')
 
-    CompactSniffSet.BaseData(self.data)
+#     CompactSniffSet.BaseData(self.data)
 
-    CompactSniffSet.EndTime(self.data)
+#     CompactSniffSet.EndTime(self.data)
 
-    CompactSniff.SaveUpdate(self.market, self.data)
+#     CompactSniff.SaveUpdate(self.market, self.data)
 
-    TrainingFolderHandling.RelocateCSniffFolder(self.market, 'expired')
+#     TrainingFolderHandling.RelocateCSniffFolder(self.market, 'expired')
 
-    print(self.market + ' expired')
+#     print(self.market + ' expired')
 
-    self.imAlive = False
+#     self.imAlive = False
 
-def countdown(self, ns):
+# def countdown(self, ns):
 
-  print(self.market + ' in standby')
+#   print(self.market + ' in standby')
 
-  startTimeStamp = CompactSniffRead.TargetTime(self.data)
+#   startTimeStamp = CompactSniffRead.TargetTime(self.data)
 
-  if Time.CountDown(startTimeStamp, 1800):
+#   if Time.CountDown(startTimeStamp, 1800):
 
-    CompactSniffUpdate.Status(self.data)
+#     CompactSniffUpdate.Status(self.data)
 
-    CompactSniff.SaveUpdate(self.market, self.data)
+#     CompactSniff.SaveUpdate(self.market, self.data)
 
-    inspection(self, ns)
+#     inspection(self, ns)
 
-def logKlines(self, ns):
+# def logKlines(self, ns):
 
-  Err = False
+#   Err = False
 
-  for interval in trainingIntervals:
+#   for interval in trainingIntervals:
 
-    if not TrainingKlines.SaveToDF(self.market, interval):
+#     if not TrainingKlines.SaveToDF(self.market, interval):
 
-      print('error: Kline ' + interval + ' not saved')
+#       print('error: Kline ' + interval + ' not saved')
 
-      Err = True
+#       Err = True
 
-  if not Err:
+#   if not Err:
 
-    CompactSniffSet.BaseData(self.data)
+#     CompactSniffSet.BaseData(self.data)
 
-    CompactSniffSet.EndTime(self.data)
+#     CompactSniffSet.EndTime(self.data)
 
-    CompactSniff.SaveUpdate(self.market, self.data)
+#     CompactSniff.SaveUpdate(self.market, self.data)
 
-    print(self.market + ' target')
+#     print(self.market + ' target')
 
-    TrainingFolderHandling.RelocateCSniffFolder(self.market, 'target')
+#     TrainingFolderHandling.RelocateCSniffFolder(self.market, 'target')
 
-    self.imAlive = False
+#     self.imAlive = False
 
 def createCSniffObjects(markets):
 
@@ -239,7 +246,7 @@ def createCSniffObjects(markets):
 
     if csniffData:
 
-      objDict[market] = csniff(
+      objDict[market] = CSniff(
                                market,
                                csniffData,
                                pd.DataFrame(columns = klinesWSCustomHeaders), 
@@ -267,6 +274,7 @@ def saveCSniffers(market, percent):
   csniff = CompactSniff.Construct(market, percent)
 
   CompactSniff.SaveNew(market, csniff)
+
 
 class TradeBotSubProcess(object):
 
@@ -333,29 +341,26 @@ class TradeBotSubProcess(object):
     sniffsDict = createCSniffObjects(markets)
 
     stream = WSFunction.CreateStream(markets)
-    
-    ##
-    # This process doesn't run properly as a deamon
-    ##
-    ws_p = SubProcess.GetStream([stream, sniffsDict, nsMain])
-    
+
+    ws_p = SubProcess.GetStream([stream, sniffsDict, nsMain])  # Don't run as deamon
+
     print(Text.BLUE + 'debug: Strategy executing' + Text.END)
     print(Text.BLUE + 'debug: Sniff Dict len => ' + str(len(sniffsDict)) + Text.END)
-    
+
     ## Strategy Start
     for market in markets:
-        
+
       sniffsDict[market].sniffing_p.start()
 
     if markets:
 
       ws_p.start()
-    
+
     nsMain.strategyMonitor = True
-    
+
     print(Text.BLUE + 'debug: ws_p PID =>' + Text.END, ws_p.pid)
     print(Text.BLUE + 'debug: Setting Strategy Monitor to TRUE' + Text.END)
-    
+
     ## Strategy Monitor
     while nsMain.strategyMonitor:
 
@@ -392,44 +397,44 @@ class TradeBotSubProcess(object):
         strategyRestart = True
 
       if strategyRestart:
-                  
+
         markets = Sniff.GetList()
         sniffsDict = createCSniffObjects(markets)
-        
+
         stream = WSFunction.CreateStream(markets)
         ws_p = SubProcess.GetStream([stream, sniffsDict, nsMain])
-        
+
         print(Text.BLUE + 'debug: ' + Text.BOLD + str(Stamp.ToISO(current=True)) + Text.END)
         print(Text.BLUE + 'debug: Strategy executing' + Text.END)
         print(Text.BLUE + 'debug: Sniff Dict len => ' + str(len(sniffsDict)) + Text.END)
-        
+
         for market in markets:
-    
+
           sniffsDict[market].sniffing_p.start()
 
         ws_p.start()
         print(Text.BLUE + 'debug: ws_p PID =>' + Text.END, ws_p.pid)
-        
+
         strategyRestart = False
-          
+
       if nsMain.wsConnErr:
-          
+
         nsMain.strategyBypassed = False
         print(Text.BLUE + 'debug: Inside disconnection cycle...' + Text.END)
-        
+
         while retries <= reConnectionAttempts:
 
           print(Text.BLUE + 'debug: Retry to test connection => %a' %retries + Text.END)
 
           if ConnTest.Sequence():
-              
+
             sleep(60)
-            
+
             ws_p = SubProcess.GetStream([stream, sniffsDict, nsMain])
             ws_p.start()
             
             print(Text.BLUE + 'debug: ws_p Reconnection PID =>' + Text.END, ws_p.pid)
-            
+
             nsMain.wsConnErr = False
 
             print(Text.BLUE + 'debug: Breaking out retry cycle' + Text.END)
@@ -445,7 +450,7 @@ class TradeBotSubProcess(object):
 
             retries += 1
             sleep(300)
-        
+
       sleep(1)
 
     for market in markets:
