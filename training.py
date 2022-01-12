@@ -20,8 +20,8 @@ from connectiontest import ConnTest
 
 from sniffFunctions import Sniff
 
+from ktheaders import klinesRtDFHeaders
 from connectiontest import reConnectionAttempts
-from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
 from training_csniff import CompactSniff
 from trainingCSniffClass import CSniff
@@ -40,7 +40,6 @@ def createCSniffObjects(markets):
       objDict[market] = CSniff(
                                market,
                                csniffData,
-                               pd.DataFrame(columns = klinesWSCustomHeaders), 
                                pd.DataFrame(columns = klinesRtDFHeaders)
                               )
 
