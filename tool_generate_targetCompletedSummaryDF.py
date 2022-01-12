@@ -7,6 +7,8 @@ from formatting import Text
 
 from helpers import Stamp, DateTime, Helper
 
+from filemanagement import listDir
+
 from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 
@@ -24,7 +26,10 @@ df = pd.DataFrame(columns = headers)
 
 def listFoldersWithTargetCategory():
 
-  foldersWithTargetCategory = os.listdir(wrappedSniffFolder + '/' + 'target')
+  directory = wrappedSniffFolder + '/' + 'target'
+
+  # foldersWithTargetCategory = os.listdir(wrappedSniffFolder + '/' + 'target')
+  foldersWithTargetCategory = listDir(directory)
 
   return foldersWithTargetCategory
 

@@ -4,10 +4,12 @@ import json
 
 from formatting import Text
 
-import pandas as pd
+# import pandas as pd
 
-import time
-from datetime import datetime as dt
+# import time
+# from datetime import datetime as dt
+
+from filemanagement import listDir
 
 from config import wrappedSniffFolder
 
@@ -19,11 +21,14 @@ classes = {
             'training' : ('completed', 'expired')
           }
 
+
 def getFiles(cl):
 
-  completedFiles = os.listdir(wrappedSniffFolder + '/' + classes[cl][0])
-  
-  expiredFiles = os.listdir(wrappedSniffFolder + '/' + classes[cl][1])
+  # completedFiles = os.listdir(wrappedSniffFolder + '/' + classes[cl][0])
+  completedFiles = listDir(wrappedSniffFolder + '/' + classes[cl][0])
+
+  # expiredFiles = os.listdir(wrappedSniffFolder + '/' + classes[cl][1])
+  expiredFiles = listDir(wrappedSniffFolder + '/' + classes[cl][1])
 
   return completedFiles, expiredFiles
 

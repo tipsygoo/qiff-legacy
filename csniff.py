@@ -1,9 +1,10 @@
-import os
+# import os
 import json
 
 from formatting import Text
 from helpers import Stamp
 # from unpackfunctions import Unpack
+from filemanagement import listDir
 
 from baseindicator import BaseIndicator
 
@@ -127,7 +128,7 @@ class CompactSniff(object):
 
   def ListActive():
 
-    csniffList = os.listdir(activeCSniffPath)
+    csniffList = listDir(activeCSniffPath)
     # csniffList = os.listdir('training/csniffers')
 
     return csniffList
