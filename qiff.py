@@ -207,8 +207,9 @@ class Qiff(object):
 
           else:
 
+            sleep(300 + 300 * retries)
+
             retries += 1
-            sleep(300)
 
       sleep(1)
 
@@ -220,9 +221,6 @@ class Qiff(object):
 
     nsMain.exploreNewMarkets = False
 
-    terminatedMessage = Notify.SetMessage(['Qiff Terminated'])
-
-    Notify.Send(terminatedMessage)
 
 def main(arg):
 
