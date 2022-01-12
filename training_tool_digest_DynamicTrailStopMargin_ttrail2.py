@@ -6,13 +6,13 @@ import pandas as pd
 
 from filemanager import listDir, JsonFile
 
-from training_dataClass import TrainingData
-from training_datatrailClass import TrainingTrail
-
 from ktheaders import tradePointsHeaders
 
 from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin
+
+from training_dataClass import TrainingData
+from training_datatrailClass import TrainingTrail
 
 from training_config import targetPath, trainingIntervals
 
@@ -99,7 +99,7 @@ def initData():
       klines = {}
 
       market = marketFromFolder(folder)
-      
+
       fileName = market + '.json'
 
       completePath = targetPath + '/' + folder
@@ -140,7 +140,7 @@ def initData():
   return targets if targets else sys.exit('No targets found')
 
 def discoverPPs(klines):
-  
+
   PPdf = pd.DataFrame(columns = tradePointsHeaders)
 
   interval = '3m'
@@ -168,7 +168,7 @@ def discoverPPs(klines):
             target, limitPrice, stopLoss, previousTarget = trailParams(target, price, trail)
 
           else:
-            
+
             target, limitPrice, stopLoss, previousTarget = trailParams(target, previousTarget, trail)
 
           trail += 1
@@ -206,7 +206,7 @@ def discoverPPs(klines):
           else:
 
             PPdf.loc[PPdf.shape[0]] = [x, price, idx, sellPrice, trail, 'stopLimit', percent]
-            
+
           break
 
   return PPdf

@@ -6,13 +6,13 @@ import pandas as pd
 
 from filemanager import listDir, JsonFile
 
-from training_dataClass import TrainingData
-from training_datatrailClass import TrainingTrail
-
 from ktheaders import tradePointsHeaders
 
 from config import tradingFee, profitMargin
 from config import stopLossMargin, dragBackMargin  # , trailStopMargin
+
+from training_dataClass import TrainingData
+from training_datatrailClass import TrainingTrail
 
 from training_config import targetPath, trainingIntervals
 
@@ -132,7 +132,7 @@ def initData():
   return targets if targets else sys.exit('No targets found')
 
 def discoverPPs(klines):
-  
+
   PPdf = pd.DataFrame(columns = tradePointsHeaders)
 
   interval = '3m'
@@ -160,9 +160,9 @@ def discoverPPs(klines):
             target, limitPrice, stopLoss, previousTarget = trailParams(target, price)
 
             trail = True
-          
+
           else:
-            
+
             target, limitPrice, stopLoss, previousTarget = trailParams(target, previousTarget)
 
           if row['High Price'] >= limitPrice:
@@ -198,7 +198,7 @@ def discoverPPs(klines):
           else:
 
             PPdf.loc[PPdf.shape[0]] = [x, price, idx, sellPrice, trail, 'stopLimit', percent]
-            
+
           break
 
   return PPdf

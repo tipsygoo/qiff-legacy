@@ -20,7 +20,7 @@ def extractArguments(argv):
   except:
 
     print('trainingdataconsolidation.py [-h | --help][-s | --split]')
-    
+
     sys.exit(2)
 
   return opts, args
@@ -36,13 +36,13 @@ def validateScriptArguments(opts, args):
       print('trainingdataconsolidation.py [-h | --help][-s | --split]')
       print('-h Print this help')
       print('-s Split data in dataframes per quote asset. All data in one dataframe otherwise')
-      
+
       sys.exit()
 
     if opt == '-s' or opt == '--split':
 
       split = True
-  
+
   return split
 
 def ttrailDoesntExist(path, folder):
@@ -72,7 +72,7 @@ def exractQuoteAssets(folders):
   for folder in folders:
 
     market = marketFromFolder(folder)
-    
+
     qAsset = Helper.GetQuoteAsset(market)
 
     if qAsset not in assetList: assetList.append(qAsset)
@@ -106,7 +106,7 @@ def main(argv):
           market = marketFromFolder(folder)
 
           path = targetPath + '/' + folder
-    
+
           if Helper.GetQuoteAsset(market) == quoteAsset:
 
             if not tdataDoesntExist(targetPath, folder):
