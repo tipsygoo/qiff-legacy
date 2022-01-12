@@ -1,11 +1,10 @@
 import os
 import json
 
+from helpers import Stamp
+
 from formatting import Text
 
-from helpers import Stamp #, Helper
-
-# from unpackfunctions import Unpack
 from filemanagement import listDir
 
 from sniffbasedataprocessing import BaseData
@@ -171,7 +170,6 @@ class Sniff(object):
 
   def GetList(removeExtension = True):
 
-    # sniffList = os.listdir(activeSniffFolder)
     sniffList = listDir(activeSniffFolder)
 
     if removeExtension and sniffList:
@@ -229,11 +227,11 @@ class Sniff(object):
     path = os.getcwd() + '/' + activeSniffFolder + '/'
 
     try:
-    
+
       with open(path + fileName) as f:
 
         jsonData = json.load(f)
-      
+
       return jsonData
 
     except Exception as e:
@@ -244,21 +242,21 @@ class Sniff(object):
       return False
 
   def Load(market):
-    
+
     sniffersList = Sniff.GetList(False)
 
     fileName = market + '.json'
-    
+
     if fileName in sniffersList:
-        
+
       sniffJson = Sniff.Read(fileName)
 
       if sniffJson:
 
         return sniffJson[market]
-      
+
     return False
-  
+
   # def RemoveFromTopMarkets(activeSniffers, topMarkets, topPercentChange):
 
   #   newMarkets = [] ; newPercentChange = []
@@ -276,19 +274,19 @@ class Sniff(object):
   #   return newMarkets, newPercentChange
 
   def SetSummary(sniffData, condition, duration, comission, investedAmount, returnedAmount, percent):
-    
+
     sniffData['summary']['condition'] = condition
 
     sniffData['summary']['duration'] = duration
 
     sniffData['summary']['total_commission'] = comission
-    
+
     sniffData['summary']['invested_amount'] = investedAmount
-    
+
     sniffData['summary']['returned_amount'] = returnedAmount
-    
+
     sniffData['summary']['percent'] = percent
-    
+
     return sniffData
 
   def SetSummaryCondition(sniffData, condition):
@@ -368,7 +366,7 @@ class Sniff(object):
     investedAmount = sniffData['summary']['invested_amount']
 
     return investedAmount
-  
+
   def ReadSummaryReturnedAmount(sniffData):
 
     returnedAmount = sniffData['summary']['returned_amount']
