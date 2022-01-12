@@ -12,7 +12,7 @@ from jsonobjects import JsonObjects
 
 from blacklisting import daysThreshold, BlackList, WhiteList
 
-from filemanagement import verifyIfFileExists, FileHandling, FolderHandling
+from filemanager import verifyIfFileExists, FileHandling, FolderHandling
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead

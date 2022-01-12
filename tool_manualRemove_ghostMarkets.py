@@ -1,6 +1,6 @@
 from formatting import Text
 
-from filemanagement import FileHandling
+from filemanager import FileHandling
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead

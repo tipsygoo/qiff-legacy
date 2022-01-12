@@ -3,7 +3,7 @@ import json
 from helpers import Stamp
 from formatting import Text
 
-from filemanagement import listDir
+from filemanager import listDir
 
 from baseindicator import BaseIndicator
 

@@ -1,5 +1,5 @@
 from formatting import Text
-from filemanagement import listDir, FolderHandling
+from filemanager import listDir, FolderHandling
 
 from config import tempBinSniffDataFolder
 

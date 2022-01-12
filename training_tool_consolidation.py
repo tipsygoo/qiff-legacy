@@ -4,7 +4,7 @@ import pandas as pd
 from getopt import getopt
 
 from helpers import Helper, Stamp
-from filemanagement import listDir
+from filemanager import listDir
 
 from ktheaders import trainingDataHeaders
 

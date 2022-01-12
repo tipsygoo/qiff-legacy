@@ -20,7 +20,7 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 from snifftradeFunctions import SniffTradeRead, SniffTradeUpdate
 
-from filemanagement import verifyIfFileExists, FolderHandling
+from filemanager import verifyIfFileExists, FolderHandling
 
 from config import swipingActive #, simultaneousSniffers
 from config import tradeInterval, upperInterval

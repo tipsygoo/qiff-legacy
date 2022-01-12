@@ -4,7 +4,7 @@ from klines import GetValue
 
 from helpers import Helper, Stamp
 
-from filemanagement import FileHandling
+from filemanager import FileHandling
 
 from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead

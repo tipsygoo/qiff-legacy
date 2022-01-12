@@ -1,4 +1,4 @@
-from filemanagement import JsonFile
+from filemanager import JsonFile
 
 from config import baseIndicatorsFolder, baseMarket, baseIntervals
 

@@ -9,7 +9,7 @@ from binaryfiles import readBinary
 # from helpers import Helper
 from unpackfunctions import Unpack
 
-from filemanagement import listDir, JsonFile
+from filemanager import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
 

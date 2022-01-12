@@ -5,7 +5,7 @@ import json
 
 from formatting import Text
 
-from filemanagement import listDir
+from filemanager import listDir
 
 from config import wrappedSniffFolder
 

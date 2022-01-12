@@ -4,7 +4,7 @@ import pandas as pd
 
 # from helpers import Helper
 
-from filemanagement import listDir, JsonFile
+from filemanager import listDir, JsonFile
 
 from training_dataClass import TrainingData
 from training_datatrailClass import TrainingTrail

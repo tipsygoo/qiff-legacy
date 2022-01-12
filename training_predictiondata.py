@@ -1,6 +1,6 @@
 import pandas as pd
 
-from filemanagement import JsonFile
+from filemanager import JsonFile
 
 from unpackfunctions import Unpack
 from normalization import Normalize
