@@ -1,4 +1,3 @@
-# from fileexplorer import Load
 from filemanagement import JsonFile
 
 from config import baseIndicatorsFolder, baseMarket, baseIntervals

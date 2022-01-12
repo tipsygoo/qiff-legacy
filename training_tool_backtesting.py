@@ -1,5 +1,4 @@
 import sys
-# import pickle
 import pandas as pd
 
 from getopt import getopt
@@ -7,10 +6,9 @@ from random import randint
 
 from binaryfiles import readBinary
 
-from helpers import Helper
+# from helpers import Helper
 from unpackfunctions import Unpack
 
-# from fileexplorer import ExploreDirectory, Load
 from filemanagement import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
@@ -25,10 +23,6 @@ from training_config import amountOfTestFolders, randomFolderLowerIndex
 from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin
 
-
-# model = pickle.load(open(modelPath + '/' + modelName, 'rb'))
-
-# trailModel = pickle.load(open(modelPath + '/' + trailModelName, 'rb'))
 
 model = readBinary(modelPath, modelName)
 

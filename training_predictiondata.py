@@ -1,6 +1,5 @@
 import pandas as pd
 
-# from fileexplorer import Load
 from filemanagement import JsonFile
 
 from unpackfunctions import Unpack
