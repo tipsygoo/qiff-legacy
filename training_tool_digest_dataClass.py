@@ -1,6 +1,3 @@
-import os
-import json
-
 import pandas as pd
 
 from training_predictiondata import Append
@@ -11,33 +8,33 @@ from ktheaders import trainingDataHeaders
 
 
 def lossPoints(digest):
-    
+
   LPs = digest[digest['Type'] == 'loss']
-  
+
   LPs = LPs[LPs['Percent'] <= -3]
-  
+
   LPs = LPs[LPs['Purchase Point'] >= 100].drop_duplicates('Sell Point')
-  
+
   return LPs
 
 def tradingPoints(digest):
-    
+
   TPs = digest[digest['Percent'] >= digest.quantile(0.98)['Percent']].drop_duplicates('Sell Point')
 
   TPs = TPs[TPs['Purchase Point'] != TPs['Sell Point']]
 
   TPs = TPs[TPs['Purchase Point'] >= 100]
-  
+
   return TPs
 
 class TrainingData(object):
-    
+
   def __init__(self, directory, market, baseMarket):
-      
+
     self.directory = directory
     self.market = market
     self.baseMarket = baseMarket
-    
+
     self.df3m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
     self.df5m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl5m').drop('Unnamed: 0', axis=1)
     self.df15m = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
@@ -49,11 +46,11 @@ class TrainingData(object):
 
     self.points = [TPs, LPs]
     self.category = ['trade', 'reject']
-      
+
   def SaveTrainingData(self):
-      
+
     trainingData = []
-    
+
     trainingDF = pd.DataFrame(columns = trainingDataHeaders) 
 
     for pointsDF, category in zip(self.points, self.category):
@@ -94,5 +91,5 @@ class TrainingData(object):
           trainingDF.loc[idx] = trainingData
 
           trainingData = []
-                
+
     trainingDF.to_csv(csniffTargetFolder + '/' + self.directory + '/' + 'tdata')

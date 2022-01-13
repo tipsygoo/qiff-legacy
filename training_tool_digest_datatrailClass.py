@@ -1,6 +1,3 @@
-import os
-import json
-
 import pandas as pd
 
 from training_predictiondata import Append
@@ -11,33 +8,33 @@ from training_config import csniffTargetFolder
 
 
 def lossPoints(digest):
-    
+
   LPs = digest[digest['Type'] == 'loss']
-  
+
   LPs = LPs[LPs['Percent'] <= -3]
-  
+
   LPs = LPs[LPs['Purchase Point'] >= 100].drop_duplicates('Sell Point')
-  
+
   return LPs
 
 def tradingPoints(digest):
-    
+
   TPs = digest[digest['Percent'] >= digest.quantile(0.98)['Percent']].drop_duplicates('Sell Point')
 
   TPs = TPs[TPs['Purchase Point'] != TPs['Sell Point']]
 
   TPs = TPs[TPs['Purchase Point'] >= 100]
-  
+
   return TPs
 
 class TrainingTrail(object):
-    
+
   def __init__(self, directory, market, baseMarket):
-      
+
     self.directory = directory
     self.market = market
     self.baseMarket = baseMarket
-    
+
     self.df3m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
     self.df5m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl5m').drop('Unnamed: 0', axis=1)
     self.df15m = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
@@ -45,11 +42,11 @@ class TrainingTrail(object):
     digest = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'digest').drop('Unnamed: 0', axis=1)
 
     self.TPs = tradingPoints(digest)
-      
+
   def SaveTrainingData(self):
-      
+
     trainingData = []
-    
+
     trainingDF = pd.DataFrame(columns = trainingDataHeaders)
 
     if not self.TPs.empty:
