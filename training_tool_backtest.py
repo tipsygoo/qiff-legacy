@@ -13,15 +13,15 @@ from filemanager import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
 
-from training_backtestingClass import BacktestData
+from config import tradingFee, profitMargin
+from config import trailStopMargin, stopLossMargin, dragBackMargin
+
+from training_tool_backtest_backtestClass import BacktestData
 
 from training_config import trainingIntervals
 from training_config import csniffTargetFolder, backtestModelFolder
 from training_config import modelName, trailModelName
 from training_config import amountOfTestFolders, randomFolderLowerIndex
-
-from config import tradingFee, profitMargin
-from config import trailStopMargin, stopLossMargin, dragBackMargin
 
 
 model = readBinary(backtestModelFolder, modelName)
