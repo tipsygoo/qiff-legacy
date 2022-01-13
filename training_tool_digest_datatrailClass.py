@@ -2,7 +2,7 @@ import pandas as pd
 
 from training_predictiondata import Append
 
-from ktheaders import trainingDataHeaders
+from training_ktheaders import trainingDataHeaders
 
 from training_config import csniffTargetFolder
 

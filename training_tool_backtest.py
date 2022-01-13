@@ -11,9 +11,9 @@ from unpackfunctions import Unpack
 
 from filemanager import listDir, JsonFile
 
-from ktheaders import tradePointsHeaders
-
 from training_tool_backtest_backtestClass import BacktestData
+
+from training_ktheaders import tradePointsHeaders
 
 from training_config import trainingIntervals
 

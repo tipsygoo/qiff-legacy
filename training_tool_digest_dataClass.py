@@ -2,9 +2,9 @@ import pandas as pd
 
 from training_predictiondata import Append
 
-from training_config import csniffTargetFolder
+from training_ktheaders import trainingDataHeaders
 
-from ktheaders import trainingDataHeaders
+from training_config import csniffTargetFolder
 
 
 def lossPoints(digest):

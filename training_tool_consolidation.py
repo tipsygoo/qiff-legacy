@@ -6,7 +6,7 @@ from getopt import getopt
 from helpers import Helper, Stamp
 from filemanager import listDir
 
-from ktheaders import trainingDataHeaders
+from training_ktheaders import trainingDataHeaders
 
 from training_config import csniffTargetFolder, dataConsolidationFolder
 
