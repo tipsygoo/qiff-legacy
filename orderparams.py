@@ -8,7 +8,7 @@ from snifforderFunctions import SniffOrderRead
 
 from config import tradeAmount, tradingFee
 from config import profitMargin, stdProfitInc
-from config import trailStopMargin, stopLossMargin, dragBackMargin
+from config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
 
 
 class BuyOrderParams(object):
@@ -78,7 +78,7 @@ class TrailingParams(object):
     limitPrice = reachedTarget * (1 + 2 * profitMargin)
     limitPrice = Trade.ApplyPriceFilter(sniffData, limitPrice)
 
-    stopLimit = basePrice * (1 + trailStopMargin[Helper.ReSizeSellRegistries(registries)])
+    stopLimit = basePrice * (1 + dynamicTrailStopMargin[Helper.ReSizeSellRegistries(registries)])
     stopLimit = Trade.ApplyPriceFilter(sniffData, stopLimit)
 
     return newTarget, limitPrice, stopLimit

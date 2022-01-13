@@ -5,7 +5,7 @@ from random import randint
 from datetime import timedelta
 from datetime import datetime as dt
 
-from config import trailStopMargin
+from config import dynamicTrailStopMargin
 from config import quoteAssets, tradeInterval, allIntervals
 
 
@@ -206,9 +206,9 @@ class Helper(object):
 
   def ReSizeSellRegistries(registries):
 
-    if registries >= len(trailStopMargin) - 1:
+    if registries >= len(dynamicTrailStopMargin) - 1:
 
-      registries = len(trailStopMargin) - 1
+      registries = len(dynamicTrailStopMargin) - 1
 
     return registries
 
