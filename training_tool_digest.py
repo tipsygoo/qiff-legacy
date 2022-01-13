@@ -8,15 +8,12 @@ from filemanager import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
 
-from config import tradingFee, profitMargin
-from config import stopLossMargin, dragBackMargin  # , trailStopMargin
-
 from training_tool_digest_dataClass import TrainingData
 from training_tool_digest_datatrailClass import TrainingTrail
 
+from training_config import tradingFee, profitMargin
 from training_config import csniffTargetFolder, trainingIntervals
-
-trailStopMargin = 0.03
+from training_config import stopLossMargin, dragBackMargin, fixedTrailStopMargin
 
 
 def sellParams(price):
@@ -31,7 +28,7 @@ def trailParams(reachedTarget, basePrice):
   
   newTarget = reachedTarget * (1 + profitMargin)
   price = reachedTarget * (1 + 2 * profitMargin)
-  stopLimit = basePrice * (1 + trailStopMargin)
+  stopLimit = basePrice * (1 + fixedTrailStopMargin)
 
   return newTarget, price, stopLimit, reachedTarget
 

@@ -13,14 +13,15 @@ from filemanager import listDir, JsonFile
 
 from ktheaders import tradePointsHeaders
 
-from config import tradingFee, profitMargin
-from config import trailStopMargin, stopLossMargin, dragBackMargin
-
 from training_tool_backtest_backtestClass import BacktestData
 
 from training_config import trainingIntervals
-from training_config import csniffTargetFolder, backtestModelFolder
+
+from training_config import tradingFee, profitMargin
+from training_config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
+
 from training_config import modelName, trailModelName
+from training_config import csniffTargetFolder, backtestModelFolder
 from training_config import amountOfTestFolders, randomFolderLowerIndex
 
 
@@ -80,9 +81,9 @@ def sellParams(price):
 
 def reSizeRegister(register):
 
-  if register >= len(trailStopMargin):
+  if register >= len(dynamicTrailStopMargin):
 
-    register = len(trailStopMargin) - 1
+    register = len(dynamicTrailStopMargin) - 1
 
   return register
 
@@ -92,7 +93,7 @@ def trailParams(reachedTarget, basePrice, register):
 
   price = reachedTarget * (1 + 2 * profitMargin)
 
-  stopLimit = basePrice * (1 + trailStopMargin[reSizeRegister(register)])
+  stopLimit = basePrice * (1 + dynamicTrailStopMargin[reSizeRegister(register)])
 
   return newTarget, price, stopLimit, reachedTarget
 
