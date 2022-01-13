@@ -137,7 +137,7 @@ tradingFee = 0.00075
 
 ##
 # Minimun margin to consider taking a profit
-# @3.5%
+# @2.8%
 # @var=float
 # 0.028 works great for fast trading, holding up to 3 days in average -> keep this as the default
 # 0.030 testing 3% to increase profit, holding time still unkown
