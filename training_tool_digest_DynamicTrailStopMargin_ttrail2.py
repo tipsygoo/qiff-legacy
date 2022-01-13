@@ -11,8 +11,8 @@ from ktheaders import tradePointsHeaders
 from config import tradingFee, profitMargin
 from config import trailStopMargin, stopLossMargin, dragBackMargin
 
-from training_dataClass import TrainingData
-from training_datatrailClass import TrainingTrail
+from training_tool_digest_dataClass import TrainingData
+from training_tool_digest_datatrailClass import TrainingTrail
 
 from training_config import csniffTargetFolder, trainingIntervals
 
