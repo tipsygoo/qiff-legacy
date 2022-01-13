@@ -36,9 +36,7 @@ def reSizeRegister(register):
 def trailParams(reachedTarget, basePrice, register):
   
   newTarget = reachedTarget * (1 + profitMargin)
-
   price = reachedTarget * (1 + 2 * profitMargin)
-
   stopLimit = basePrice * (1 + trailStopMargin[reSizeRegister(register)])
 
   return newTarget, price, stopLimit, reachedTarget
