@@ -5,10 +5,11 @@ import pandas as pd
 
 from random import randint
 
-from ktheaders import predictionHeaders
 from klineconversionClass import KlineConvertion
 
 from training_predictiondata import Append
+
+from training_ktheaders import predictionHeaders
 
 from training_config import csniffTargetFolder, amountOfTestPoints, randomTestPointLowerIndex
 
