@@ -10,7 +10,7 @@ trainingDataHeaders = (
 
 ## __TRADE POINTS__
 
-tradePointsHeaders = ('Purchase Point', 'Purchase Price', 'Sell Point','Sell Price', 'Trailing', 'Type', 'Percent')
+tradePointsHeaders = ('Purchase Point', 'Purchase Price', 'Sell Point','Sell Price', 'Trail StopMargin Idx', 'Trigger', 'Percent')
 
 ## __BACKTEST__
 
