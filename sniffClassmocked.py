@@ -99,11 +99,11 @@ class SniffClass:
 
               if swipingPosition == Sniff.ReadSwipingPosition(self.data):
 
-                self.Process(ns) ; inspectMarket = True
+                self.ProcessIndicators(ns) ; inspectMarket = True
 
             else:
 
-              self.Process(ns)
+              self.ProcessIndicators(ns)
 
           else:
 
@@ -122,7 +122,7 @@ class SniffClass:
             Sniff.SaveData(self.data, self.market)
 
         if self.imAlive and inspectMarket:
-          
+
           marketInspection(self, ns)
 
         elif self.imAlive and not inspectMarket:
@@ -189,7 +189,7 @@ class SniffClass:
       saveBinary(ns.df, tempBinSniffDataFolder + '/' + self.market, 'ns-df')
       saveBinary(ns.u_df, tempBinSniffDataFolder + '/' + self.market, 'ns-u_df')
 
-  def Process(self, ns):
+  def ProcessIndicators(self, ns):
 
     self.ProcessTradeIndicators(ns)
 
