@@ -8,7 +8,7 @@ from trade import Trade
 from swipingtechnic import Swiping
 
 from targets import SellTargets
-from dataframes import SniffFrames
+from dataframes import DataFrame
 
 from indicators import Indicators
 from subprocesses import SubProcess
@@ -83,7 +83,7 @@ class SniffClass:
 
         inspectMarket = True
 
-        ns.df, ns.rt_df = SniffFrames.UpdateKlines(self, ns.df, ns.rt_df)
+        ns.df, ns.rt_df = DataFrame.UpdateKlines(self, ns.df, ns.rt_df)
 
         tradeStatus = SniffTradeRead.Status(self.data)
 
@@ -160,10 +160,10 @@ class SniffClass:
 
   def InitializeData(self, ns):
 
-    df = SniffFrames.ConstructWithKlines(self.market, tradeInterval, ns.df)
-    ns.df, ns.rt_df = SniffFrames.UpdateKlines(self, df, ns.rt_df)
+    df = DataFrame.ConstructWithKlines(self.market, tradeInterval, ns.df)
+    ns.df, ns.rt_df = DataFrame.UpdateKlines(self, df, ns.rt_df)
 
-    ns.u_df = SniffFrames.ConstructWithKlines(self.market, upperInterval, ns.u_df)
+    ns.u_df = DataFrame.ConstructWithKlines(self.market, upperInterval, ns.u_df)
 
     SubProcess.ComputeIndicators(self.market, ns)
     Indicators.Update(ns)
@@ -207,7 +207,7 @@ class SniffClass:
 
     df = KlineConvertion.ConvertTo15M(ns.df)
 
-    ns.u_df = SniffFrames.UpdateUpperKlines(df, ns.u_df)
+    ns.u_df = DataFrame.UpdateUpperKlines(df, ns.u_df)
 
     SubProcess.ComputeIndicators(self.market, ns, upperIndicators = True, isPartial = True)
 
