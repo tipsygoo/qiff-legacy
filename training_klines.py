@@ -1,7 +1,7 @@
 from labels import LBL
 
 from binance import Binance
-from dataframes import Frames
+from dataframes import DataFrame
 
 from ktheaders import klinesOriginalHeaders
 
@@ -73,7 +73,7 @@ class TrainingKlines(object):
 
     if submited:
 
-      df = Frames.Construct(response, klinesOriginalHeaders)
+      df = DataFrame.Construct(response, klinesOriginalHeaders)
 
       path = csniffActiveFolder + '/' + market + '/'
 
