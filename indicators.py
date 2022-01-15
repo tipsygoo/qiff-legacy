@@ -6,21 +6,21 @@ from labels import Indi, LBL
 class Compute(object):
 
   def RelativeStrengthIndex(df , n, price):
-    
+
     delta = df[price].diff()
-    
+
     dUp, dDown = delta.copy(), delta.copy()
-    
+
     dUp[dUp < 0] = 0
-    
+
     dDown[dDown > 0] = 0
 
     rolUp = dUp.ewm(com = n - 1, adjust=False).mean()
-    
+
     rolDown = dDown.ewm(com = n - 1, adjust=False).mean().abs()
 
     rs = rolUp/rolDown 
-    
+
     return 100.00 - ( 100.00 / (1.00 + rs) ) 
 
   def MovingAverage(df, n, price, matype):
@@ -176,26 +176,26 @@ class Indicators(object):
       ns.u_df = df
 
 
-class Klines(object):
+# class Klines(object):
 
-  def AssignKlDfToNsDf(market, interval, klineDF, ns):
+#   def AssignKlDfToNsDf(market, interval, klineDF, ns):
 
-    df = ns.df
+#     df = ns.df
 
-    df[LBL.symbol]   = market
-    df[LBL.interval] = interval
+#     df[LBL.symbol]   = market
+#     df[LBL.interval] = interval
 
-    df[LBL.Otime] = klineDF[LBL.Otime]
-    df[LBL.Ctime] = klineDF[LBL.Ctime]
-    df[LBL.opP]   = pd.to_numeric(klineDF[LBL.opP])
-    df[LBL.hgP]   = pd.to_numeric(klineDF[LBL.hgP])
-    df[LBL.lwP]   = pd.to_numeric(klineDF[LBL.lwP])
-    df[LBL.clP]   = pd.to_numeric(klineDF[LBL.clP])
-    df[LBL.baV]   = pd.to_numeric(klineDF[LBL.baV])
-    df[LBL.qaV]   = pd.to_numeric(klineDF[LBL.qaV])
-    df[LBL.NoT]   = pd.to_numeric(klineDF[LBL.NoT])
-    df[LBL.tbV]   = pd.to_numeric(klineDF[LBL.tbV])
-    df[LBL.tqV]   = pd.to_numeric(klineDF[LBL.tqV])
+#     df[LBL.Otime] = klineDF[LBL.Otime]
+#     df[LBL.Ctime] = klineDF[LBL.Ctime]
+#     df[LBL.opP]   = pd.to_numeric(klineDF[LBL.opP])
+#     df[LBL.hgP]   = pd.to_numeric(klineDF[LBL.hgP])
+#     df[LBL.lwP]   = pd.to_numeric(klineDF[LBL.lwP])
+#     df[LBL.clP]   = pd.to_numeric(klineDF[LBL.clP])
+#     df[LBL.baV]   = pd.to_numeric(klineDF[LBL.baV])
+#     df[LBL.qaV]   = pd.to_numeric(klineDF[LBL.qaV])
+#     df[LBL.NoT]   = pd.to_numeric(klineDF[LBL.NoT])
+#     df[LBL.tbV]   = pd.to_numeric(klineDF[LBL.tbV])
+#     df[LBL.tqV]   = pd.to_numeric(klineDF[LBL.tqV])
 
-    ns.df = df
+#     ns.df = df
 

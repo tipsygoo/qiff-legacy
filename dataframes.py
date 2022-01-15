@@ -45,8 +45,36 @@ def assignUpperKlineToRow(df, u_df, index):
 
   return u_df
 
+def assignKlineDfToNSdf(klDf, nsDf):
 
-class Frames(object):
+    nsDf[LBL.etime] = klDf[LBL.Otime]
+
+    nsDf[LBL.opP] = pd.to_numeric(klDf[LBL.opP])
+    nsDf[LBL.clP] = pd.to_numeric(klDf[LBL.clP])
+    nsDf[LBL.hgP] = pd.to_numeric(klDf[LBL.hgP])
+    nsDf[LBL.lwP] = pd.to_numeric(klDf[LBL.lwP])
+    nsDf[LBL.NoT] = pd.to_numeric(klDf[LBL.NoT])
+    nsDf[LBL.baV] = pd.to_numeric(klDf[LBL.baV])
+    nsDf[LBL.qaV] = pd.to_numeric(klDf[LBL.qaV])
+    nsDf[LBL.tbV] = pd.to_numeric(klDf[LBL.tbV])
+    nsDf[LBL.tqV] = pd.to_numeric(klDf[LBL.tqV])
+
+    nsDf[LBL.kOtime] = klDf[LBL.Otime]
+    nsDf[LBL.kCtime] = klDf[LBL.Ctime]
+    nsDf[LBL.kclose] = int(True)
+
+    return nsDf
+
+
+class DataFrame(object):
+
+  def NormPrices(df):
+
+    df[LBL.nmP] = ( df[LBL.lastP] - df[LBL.lwP] ) / ( df[LBL.hgP] - df[LBL.lwP] )
+
+    df = df[np.isnan(df[LBL.nmP]) == False]
+
+    return df
 
   def ColumnsToNumeric(df, headers):
 
@@ -66,40 +94,31 @@ class Frames(object):
 
     if numericHeaders:
 
-      df = Frames.ColumnsToNumeric(df, numericHeaders)
+      df = DataFrame.ColumnsToNumeric(df, numericHeaders)
 
     return df
 
-  def NormPrices(df):
+# class SniffFrame(object):
 
-    df[LBL.nmP] = ( df[LBL.lastP] - df[LBL.lwP] ) / ( df[LBL.hgP] - df[LBL.lwP] )
+#   def AssignKlDfToNsDf(klDf, nsDf):
 
-    df = df[np.isnan(df[LBL.nmP]) == False]
+#     nsDf[LBL.etime] = klDf[LBL.Otime]
 
-    return df
+#     nsDf[LBL.opP] = pd.to_numeric(klDf[LBL.opP])
+#     nsDf[LBL.clP] = pd.to_numeric(klDf[LBL.clP])
+#     nsDf[LBL.hgP] = pd.to_numeric(klDf[LBL.hgP])
+#     nsDf[LBL.lwP] = pd.to_numeric(klDf[LBL.lwP])
+#     nsDf[LBL.NoT] = pd.to_numeric(klDf[LBL.NoT])
+#     nsDf[LBL.baV] = pd.to_numeric(klDf[LBL.baV])
+#     nsDf[LBL.qaV] = pd.to_numeric(klDf[LBL.qaV])
+#     nsDf[LBL.tbV] = pd.to_numeric(klDf[LBL.tbV])
+#     nsDf[LBL.tqV] = pd.to_numeric(klDf[LBL.tqV])
 
+#     nsDf[LBL.kOtime] = klDf[LBL.Otime]
+#     nsDf[LBL.kCtime] = klDf[LBL.Ctime]
+#     nsDf[LBL.kclose] = int(True)
 
-class SniffFrames(object):
-
-  def AssignKlDfToNsDf(df_temp, nsDf):
-
-    nsDf[LBL.etime] = df_temp[LBL.Otime]
-
-    nsDf[LBL.opP] = pd.to_numeric(df_temp[LBL.opP])
-    nsDf[LBL.clP] = pd.to_numeric(df_temp[LBL.clP])
-    nsDf[LBL.hgP] = pd.to_numeric(df_temp[LBL.hgP])
-    nsDf[LBL.lwP] = pd.to_numeric(df_temp[LBL.lwP])
-    nsDf[LBL.NoT] = pd.to_numeric(df_temp[LBL.NoT])
-    nsDf[LBL.baV] = pd.to_numeric(df_temp[LBL.baV])
-    nsDf[LBL.qaV] = pd.to_numeric(df_temp[LBL.qaV])
-    nsDf[LBL.tbV] = pd.to_numeric(df_temp[LBL.tbV])
-    nsDf[LBL.tqV] = pd.to_numeric(df_temp[LBL.tqV])
-
-    nsDf[LBL.kOtime] = df_temp[LBL.Otime]
-    nsDf[LBL.kCtime] = df_temp[LBL.Ctime]
-    nsDf[LBL.kclose] = int(True)
-
-    return nsDf
+#     return nsDf
 
   def ConstructWithKlines(market, interval, nsDf):
 
@@ -109,7 +128,7 @@ class SniffFrames(object):
 
       klDf = pd.DataFrame(response, columns = klinesOriginalHeaders)
 
-      return SniffFrames.AssignKlDfToNsDf(klDf, nsDf)
+      return assignKlineDfToNSdf(klDf, nsDf)
 
     return pd.DataFrame(columns = klinesOriginalHeaders)
 
