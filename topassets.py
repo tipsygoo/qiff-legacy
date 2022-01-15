@@ -1,5 +1,4 @@
 from datetime import datetime as dt
-from os import remove
 
 from labels import LBL
 from notify import Notify
@@ -51,7 +50,7 @@ class TopObject(object):
         topDict["Percent Changed"] = topArray[2][i]    
 
         topDictArray.append(topDict)
-            
+
     return topDictArray
 
   def Dump(jsonObject, topArray):
@@ -69,11 +68,11 @@ class TopObject(object):
     return jsonObject
 
   def GetAllInfo():
-    
+
     jsonObject = JsonObjects.Load('top')
 
     topSymbols = [] ; topPercentChange = []
-    
+
     if jsonObject['top_assets']:
 
       timestamp = jsonObject['top_assets'][-1]['timestamp']
@@ -89,13 +88,13 @@ class TopObject(object):
     return timestamp, topSymbols, topPercentChange
 
   def GetMarketsList():
-    
+
     jsonObject = JsonObjects.Load('top')
 
     markets = []
 
     if jsonObject['top_assets']:
-        
+
       assets = jsonObject['top_assets'][-1]['assets']
 
       for asset in assets:
@@ -103,7 +102,7 @@ class TopObject(object):
         markets.append(asset['Symbol'])
 
     return markets
-  
+
   def GetMarketsPercentChange():
 
     jsonObject = JsonObjects.Load('top')
@@ -314,15 +313,15 @@ class Filter(object):
           timeDiffFlag = TimeDiff.Evaluate(quoteAssetDF.iloc[n][LBL.Ctime])
 
           if timeDiffFlag:
-            
+
             symbol.append(quoteAssetDF.iloc[n][LBL.symbol])
 
             currentPrice.append(quoteAssetDF.iloc[n][LBL.lastP])
-              
+
             percentChanged.append(quoteAssetDF.iloc[n][LBL.pChP])
 
           else:
-            
+
             print('log: Ticker out of time range' + ' ' + quoteAssetDF.iloc[n][LBL.symbol])
 
     if symbol:
