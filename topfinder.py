@@ -4,7 +4,7 @@ from labels import LBL
 from notify import Notify
 from helpers import Stamp
 
-from dataframes import Frames
+from dataframes import DataFrame
 from jsonobjects import JsonObjects
 
 from exchangeinfo import Exchange
@@ -115,14 +115,14 @@ class TopFinder(object):
 
     if submitFlag:
 
-      df = Frames.Construct(
+      df = DataFrame.Construct(
                             response,
                             tickersOriginalHeaders, 
                             tickersCustomHeaders,
                             tickerNumericHeaders
                             )
 
-      df = Frames.NormPrices(df)
+      df = DataFrame.NormPrices(df)
 
       avgChange = df[LBL.pChP].mean()
 

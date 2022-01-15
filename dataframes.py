@@ -47,23 +47,23 @@ def assignUpperKlineToRow(df, u_df, index):
 
 def assignKlineDfToNSdf(klDf, nsDf):
 
-    nsDf[LBL.etime] = klDf[LBL.Otime]
+  nsDf[LBL.etime] = klDf[LBL.Otime]
 
-    nsDf[LBL.opP] = pd.to_numeric(klDf[LBL.opP])
-    nsDf[LBL.clP] = pd.to_numeric(klDf[LBL.clP])
-    nsDf[LBL.hgP] = pd.to_numeric(klDf[LBL.hgP])
-    nsDf[LBL.lwP] = pd.to_numeric(klDf[LBL.lwP])
-    nsDf[LBL.NoT] = pd.to_numeric(klDf[LBL.NoT])
-    nsDf[LBL.baV] = pd.to_numeric(klDf[LBL.baV])
-    nsDf[LBL.qaV] = pd.to_numeric(klDf[LBL.qaV])
-    nsDf[LBL.tbV] = pd.to_numeric(klDf[LBL.tbV])
-    nsDf[LBL.tqV] = pd.to_numeric(klDf[LBL.tqV])
+  nsDf[LBL.opP] = pd.to_numeric(klDf[LBL.opP])
+  nsDf[LBL.clP] = pd.to_numeric(klDf[LBL.clP])
+  nsDf[LBL.hgP] = pd.to_numeric(klDf[LBL.hgP])
+  nsDf[LBL.lwP] = pd.to_numeric(klDf[LBL.lwP])
+  nsDf[LBL.NoT] = pd.to_numeric(klDf[LBL.NoT])
+  nsDf[LBL.baV] = pd.to_numeric(klDf[LBL.baV])
+  nsDf[LBL.qaV] = pd.to_numeric(klDf[LBL.qaV])
+  nsDf[LBL.tbV] = pd.to_numeric(klDf[LBL.tbV])
+  nsDf[LBL.tqV] = pd.to_numeric(klDf[LBL.tqV])
 
-    nsDf[LBL.kOtime] = klDf[LBL.Otime]
-    nsDf[LBL.kCtime] = klDf[LBL.Ctime]
-    nsDf[LBL.kclose] = int(True)
+  nsDf[LBL.kOtime] = klDf[LBL.Otime]
+  nsDf[LBL.kCtime] = klDf[LBL.Ctime]
+  nsDf[LBL.kclose] = int(True)
 
-    return nsDf
+  return nsDf
 
 
 class DataFrame(object):
