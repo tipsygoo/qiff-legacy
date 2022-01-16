@@ -1,193 +1,194 @@
 from unpackfunctions import Unpack
-from normalization import Normalize
+from normalization import NormalizeIndicator
 
-from marketindicators import MarketIndicators
+from indicatorsdigest import Digest
+
+from market import AnalyzeMarket
+from indicatorsanalyze import AnalyzeIndicator
 
 from sniffintervalFunctions import SniffIntervalUpdate
 
-from config import macdFlagLevels, rsiFlagLevels
-from config import tradeInterval, upperInterval, baseInterval
-
-
-class Retrieve(object):
-
-  def MacdIndicator(indicators):
-
-    cicle = Unpack.IntervalData(indicators, 'cicle')
-    crossLevel = Unpack.IntervalData(indicators, 'crossLevel')
-    macdFlag = Unpack.IntervalData(indicators, 'macdFlag')
-    macdLevel = Unpack.IntervalData(indicators, 'macdLevel')
-
-    return cicle, crossLevel, macdFlag, macdLevel
-
-  def RSIIndicator(indicators):
-
-    lastRSI = Unpack.IntervalData(indicators, 'lastRSI')
-    rsiFlag = Unpack.IntervalData(indicators, 'rsiFlag')
-    rsiLevel = Unpack.IntervalData(indicators, 'rsiLevel')
-
-    return lastRSI, rsiFlag, rsiLevel
-
-  def TradeInfo(marketSentiment):
-
-    movement, level = Unpack.Tuple(marketSentiment)
-
-    return movement, level
-
-  def MaxMin(MaxMin):
-
-    Max, Min = Unpack.Tuple(MaxMin)
-
-    return Max, Min
-
-
-class Normalization(object):
-
-  def Trade(movement, level):
-
-    movement = Normalize.Sentiment(movement)
-    level = Normalize.FeatureScaling(level, 0, 5)
-
-    return movement, level
-
-  def RSI(rsi, rsiFlag, rsiLevel):
-
-    rsi = rsi/100
-    rsiFlag = int(rsiFlag)
-    rsiLevel = Normalize.FeatureScaling(rsiLevel, 0, len(rsiFlagLevels))
-
-    return rsi, rsiFlag, rsiLevel
-
-  def MACD(cicle, crossLevel, macdFlag, macdLevel):
-      
-    cicle = Normalize.Cicle(cicle)
-    crossLevel = crossLevel
-    macdFlag = int(macdFlag)
-    macdLevel = Normalize.FeatureScaling(macdLevel, 0, len(macdFlagLevels))
-
-    return cicle, crossLevel, macdFlag, macdLevel
-
-  def Price(price, Max, Min):
-
-    price = Normalize.FeatureScaling(price, Min, Max)
-
-    return price
-
-
-class Indicator(object):
-
-  def Macd(indicators):
-
-    cicle, crossLevel, macdFlag, macdLevel = Retrieve.MacdIndicator(indicators)
-
-    normCicle, normCrossLevel, normMacdFlag, normMacdLevel = Normalization.MACD(cicle, crossLevel, macdFlag, macdLevel)
-
-    return cicle, crossLevel, macdFlag, macdLevel, normCicle, normCrossLevel, normMacdFlag, normMacdLevel
-
-  def Rsi(indicators):
-
-    rsi, rsiFlag, rsiLevel = Retrieve.RSIIndicator(indicators)
-
-    normRSI, normRSIFlag, normRSILevel = Normalization.RSI(rsi, rsiFlag, rsiLevel)
-
-    return rsi, rsiFlag, rsiLevel, normRSI, normRSIFlag, normRSILevel
-
-  def TradeSentiment(sentiment):
-
-    movement, level = Retrieve.TradeInfo(sentiment)
-
-    normMovement, normLevel = Normalization.Trade(movement, level)
-
-    return movement, level, normMovement, normLevel
-
-  def TradePrice(price, MaxMin):
-
-    Max, Min = Retrieve.MaxMin(MaxMin)
-
-    price = Normalization.Price(price, Max, Min)
-
-    return price
+#from config import baseInterval
+from config import tradeInterval, upperInterval 
 
 
 class Append(object):
 
-  def IntervalIndicators(market, sniffData, df, interval):
+  def PriceData(market, sniffData, df, interval, predictionData):
 
-    predictionData = []
-
-    price, MaxMin, indicators, marketSentiment, emaRefResults, emaSupportResults = MarketIndicators.Results(df)
+    price = Digest.LastPrice(df)
+    MaxMin = Digest.MaxMin(df)
 
     ## Max Min
     sniffData = SniffIntervalUpdate.MaxMin(sniffData, interval, MaxMin)
 
     ## Price
-    normPrice = Indicator.TradePrice(price, MaxMin)
+    Max, Min = Unpack.Tuple(MaxMin)
+    normPrice = NormalizeIndicator.Price(price, Max, Min)
     sniffData = SniffIntervalUpdate.NormalizedPrice(sniffData, interval, normPrice)
-    predictionData.append(normPrice)
+
+    predictionData += [normPrice]
+
+    return sniffData, predictionData
+
+  def EMAsAndSentimentData(market, sniffData, df, interval, predictionData, macdDataAll):
+
+    emaRefResults = AnalyzeIndicator.EMAReference(df)
+    emaSupportResults = AnalyzeIndicator.EMASupport(df, emaRefResults[0], macdDataAll)
+
+    marketSentiment = AnalyzeMarket.Sentiment(df, emaRefResults, emaSupportResults)
 
     ## EMAs
     sniffData = SniffIntervalUpdate.EMAReference(sniffData, interval, emaRefResults)
     sniffData = SniffIntervalUpdate.EMASupport(sniffData, interval, emaSupportResults)
 
     ## Market Sentiment
-    movement, level, normMovement, normLevel = Indicator.TradeSentiment(marketSentiment)
+    movement, level = Unpack.Tuple(marketSentiment)
+    normMovement, normLevel = NormalizeIndicator.TradeSentiment(movement, level)
     sniffData = SniffIntervalUpdate.Sentiment(sniffData, interval, marketSentiment, [normMovement, normLevel])
-    predictionData.append(normMovement)
-    predictionData.append(normLevel)
 
-    ## RSI
-    rsi, rsiFlag, rsiLevel, normRSI, normRSIFlag, normRSILevel = Indicator.Rsi(indicators)
-    sniffData = SniffIntervalUpdate.RSI(sniffData, interval, [rsi, rsiLevel], [normRSI, normRSILevel])
-    predictionData.append(normRSI)
-    predictionData.append(normRSILevel)
-
-    ## MACD
-    cicle, crossLevel, macdFlag, macdLevel, normCicle, normCrossLevel, normMacdFlag, normMacdLevel = Indicator.Macd(indicators)
-    sniffData = SniffIntervalUpdate.MACD(sniffData, interval, [cicle, crossLevel, macdLevel], [normCicle, normCrossLevel, normMacdLevel])
-    predictionData.append(normCicle)
-    predictionData.append(normCrossLevel)
-    predictionData.append(normMacdLevel)
+    predictionData += [normMovement, normLevel]
 
     return sniffData, predictionData
 
-  def BaseIndicators(market, sniffData, interval):
+  def RSIData(market, sniffData, df, interval, predictionData):
 
-    predictionData = []
+    rsi = Digest.LastRSI(df)
+    rsiFlag, rsiLevel  = AnalyzeIndicator.RSI(df)
 
-    normalizedBaseData = sniffData['intervals'][interval]['normalization']
+    normRSI, normRSILevel = NormalizeIndicator.RSI(rsi, rsiLevel)
+    sniffData = SniffIntervalUpdate.RSI(sniffData, interval, [rsi, rsiLevel], [normRSI, normRSILevel])
 
-    predictionData.append(normalizedBaseData['price'])
+    predictionData += [normRSI, normRSILevel]
 
-    predictionData.append(normalizedBaseData['sentiment']['movement'])
-    predictionData.append(normalizedBaseData['sentiment']['level'])
+    return sniffData, predictionData
 
-    predictionData.append(normalizedBaseData['indicators']['rsi']['last_value'])
-    predictionData.append(normalizedBaseData['indicators']['rsi']['direction'])
+  def MACDData(market, sniffData, interval, predictionData, macdDataAll):
 
-    predictionData.append(normalizedBaseData['indicators']['macd']['cicle'])
-    predictionData.append(normalizedBaseData['indicators']['macd']['cross_level'])
-    predictionData.append(normalizedBaseData['indicators']['macd']['direction'])
+    macdData, macdFlagLevel = AnalyzeIndicator.MACD(macdDataAll) 
 
-    return predictionData
+    macdFlag, macdLevel = Unpack.Tuple(macdFlagLevel)
+    cicle = Unpack.MACDData(macdData, opt = 'cicle')
+    crossLevel = Unpack.MACDData(macdData, opt = 'crossLevel')
 
+    normCicle, normCrossLevel, normMacdLevel = NormalizeIndicator.MACD(cicle, crossLevel, macdLevel)
+    sniffData = SniffIntervalUpdate.MACD(sniffData, interval, [cicle, crossLevel, macdLevel], [normCicle, normCrossLevel, normMacdLevel])
+
+    predictionData += [normCicle, normCrossLevel, normMacdLevel]
+
+    return sniffData, predictionData
+
+  # def IntervalIndicators(market, sniffData, df, interval):
+
+  #   price = Digest.LastPrice(df)
+  #   MaxMin = Digest.MaxMin(df)
+  #   macdDataAll = Digest.MACD(df)
+
+  #   emaRefResults = AnalyzeIndicator.EMAReference(df)
+  #   emaSupportResults = AnalyzeIndicator.EMASupport(df, emaRefResults[0], macdDataAll)
+
+  #   marketSentiment = AnalyzeMarket.Sentiment(df, emaRefResults, emaSupportResults)
+
+  #   predictionData = []
+
+  #   ## Max Min
+  #   sniffData = SniffIntervalUpdate.MaxMin(sniffData, interval, MaxMin)
+
+  #   ## Price
+  #   Max, Min = Unpack.Tuple(MaxMin)
+  #   normPrice = NormalizeIndicator.Price(price, Max, Min)
+  #   sniffData = SniffIntervalUpdate.NormalizedPrice(sniffData, interval, normPrice)
+  #   predictionData.append(normPrice)
+
+  #   ## EMAs
+  #   sniffData = SniffIntervalUpdate.EMAReference(sniffData, interval, emaRefResults)
+  #   sniffData = SniffIntervalUpdate.EMASupport(sniffData, interval, emaSupportResults)
+
+  #   ## Market Sentiment
+  #   movement, level = Unpack.Tuple(marketSentiment)
+  #   normMovement, normLevel = NormalizeIndicator.TradeSentiment(movement, level)
+  #   sniffData = SniffIntervalUpdate.Sentiment(sniffData, interval, marketSentiment, [normMovement, normLevel])
+  #   predictionData.append(normMovement)
+  #   predictionData.append(normLevel)
+
+
+  #   ## INDICATORS
+  #   rsi = Digest.LastRSI(df)
+  #   rsiFlag, rsiLevel  = AnalyzeIndicator.RSI(df)
+  #   macdData, macdFlagLevel = AnalyzeIndicator.MACD(macdDataAll) 
+  #   macdFlag, macdLevel = Unpack.Tuple(macdFlagLevel)
+  #   cicle = Unpack.MACDData(macdData, opt = 'cicle')
+  #   crossLevel = Unpack.MACDData(macdData, opt = 'crossLevel')
+
+  #   ## RSI
+  #   normRSI, normRSILevel = NormalizeIndicator.RSI(rsi, rsiLevel)
+  #   sniffData = SniffIntervalUpdate.RSI(sniffData, interval, [rsi, rsiLevel], [normRSI, normRSILevel])
+  #   predictionData.append(normRSI)
+  #   predictionData.append(normRSILevel)
+
+  #   ## MACD
+  #   normCicle, normCrossLevel, normMacdLevel = NormalizeIndicator.MACD(cicle, crossLevel, macdLevel)
+  #   sniffData = SniffIntervalUpdate.MACD(sniffData, interval, [cicle, crossLevel, macdLevel], [normCicle, normCrossLevel, normMacdLevel])
+  #   predictionData.append(normCicle)
+  #   predictionData.append(normCrossLevel)
+  #   predictionData.append(normMacdLevel)
+
+  #   return sniffData, predictionData
+
+  # def BaseIndicators(market, sniffData, interval):
+
+  #   predictionData = []
+
+  #   normalizedBaseData = sniffData['intervals'][interval]['normalization']
+
+  #   predictionData.append(normalizedBaseData['price'])
+
+  #   predictionData.append(normalizedBaseData['sentiment']['movement'])
+  #   predictionData.append(normalizedBaseData['sentiment']['level'])
+
+  #   predictionData.append(normalizedBaseData['indicators']['rsi']['last_value'])
+  #   predictionData.append(normalizedBaseData['indicators']['rsi']['direction'])
+
+  #   predictionData.append(normalizedBaseData['indicators']['macd']['cicle'])
+  #   predictionData.append(normalizedBaseData['indicators']['macd']['cross_level'])
+  #   predictionData.append(normalizedBaseData['indicators']['macd']['direction'])
+
+  #   return predictionData
+
+  def Sequence(market, sniffData, df, interval, predictionData):
+
+    macdDataAll = Digest.MACD(df)
+
+    sniffData, predictionData = Append.PriceData(market, sniffData, df, interval, predictionData)
+    sniffData, predictionData = Append.EMAsAndSentimentData(market, sniffData, df, interval, predictionData, macdDataAll)
+    sniffData, predictionData = Append.RSIData(market, sniffData, df, interval, predictionData)
+    sniffData, predictionData = Append.MACDData(market, sniffData, interval, predictionData, macdDataAll)
+
+    return sniffData, predictionData
 
 class PredictionData(object):
 
-  def Process(sniff, df, u_df):
+  def CreateDataList(sniff, df, u_df):
 
     predictionData = []
 
-    sniff.data, pdata = Append.IntervalIndicators(sniff.market, sniff.data, df, tradeInterval)
+    sniff.data, predictionData = Append.Sequence(sniff.market, sniff.data, df, tradeInterval, predictionData)
 
-    predictionData += pdata
+    sniff.data, predictionData = Append.Sequence(sniff.market, sniff.data, u_df, upperInterval, predictionData)
 
-    sniff.data, pdata = Append.IntervalIndicators(sniff.market, sniff.data, u_df, upperInterval)
+    # sniff.data, pdata = Append.IntervalIndicators(sniff.market, sniff.data, df, tradeInterval)
 
-    predictionData += pdata
+    # predictionData += pdata
+
+    # sniff.data, pdata = Append.IntervalIndicators(sniff.market, sniff.data, u_df, upperInterval)
+
+    # predictionData += pdata
 
     # predictionData += Append.BaseIndicators(sniff.market, sniff.data, baseInterval)
 
-    predictionData.append(sniff.data['change'])
+    predictionData += [sniff.data['change']]
 
     return sniff.data, predictionData
+
+# [0.04, 0.11, 0.4, 0.4, 0.29, 0, 0, 0.0, 0.49, 0.66, 0.8, 0.39, 0.43, 1, 0.3, 0.0, 0.304]
 
