@@ -1,6 +1,6 @@
 from indicatorsdigest import Digest
-from indicatorsanalyze import Analyze
 from analyzemarket import AnalyzeMarket
+from indicatorsanalyze import AnalyzeIndicator
 
 
 class MarketIndicators(object):
@@ -15,9 +15,9 @@ class MarketIndicators(object):
 
     indicators = AnalyzeMarket.Data(df, macdDataAll)
 
-    emaRefResults = Analyze.EMAReference(df)
+    emaRefResults = AnalyzeIndicator.EMAReference(df)
 
-    emaSupportResults = Analyze.EMASupport(df, emaRefResults[0], macdDataAll)
+    emaSupportResults = AnalyzeIndicator.EMASupport(df, emaRefResults[0], macdDataAll)
 
     marketSentiment = AnalyzeMarket.Sentiment(df, macdDataAll, emaRefResults, emaSupportResults)
 
