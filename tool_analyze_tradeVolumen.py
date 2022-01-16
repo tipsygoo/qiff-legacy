@@ -10,7 +10,13 @@ from config import analysisDfsFolder
 
 def loadAndFormatDf(fileName):
 
-  df = pd.read_csv(analysisDfsFolder + '/' + fileName).drop('Unnamed: 0', axis=1)
+  try:
+
+    df = pd.read_csv(analysisDfsFolder + '/' + fileName).drop('Unnamed: 0', axis=1)
+
+  except Exception as e:
+
+    sys.exit(e)
 
   df['Start Time'] = pd.to_datetime(df['Start Time'])
   df['Days'] = pd.to_numeric(df['Days'])
@@ -86,44 +92,7 @@ def report(BTC, USD):
 
   print('BTC {:,.2f} '.format(BTC[1]), 'USD {:,.2f}'.format(USD[1]))
 
-def extractArguments(argv):
-
-  try:
-
-    opts, args = getopt(argv, 'hf:v', ['help','file='])
-
-  except Exception as e:
-
-    print('[-h | --help][-f <filename> | --file=<filename>]')
-
-    sys.exit(2)
-
-  return opts
-
-def evaluateOptions(opts):
-
-  if not opts:
-
-    print('File name is missing [-f <filename> | --file=<filename>]')
-
-    sys.exit(2)
-
-  elif opts[0][0] == '-h' or opts[0][0] == '--help':
-
-    print('[-h | --help][-f <filename> | --file=<filename>]')
-
-    sys.exit(2)
-
-  elif opts[0][0] == '-f' or opts[0][0] == '--file':
-
-    return opts[0][1]
-
-
-def main(argv):
-
-  opts = extractArguments(argv)
-
-  fileName = evaluateOptions(opts)
+def main(fileName):
 
   df = loadAndFormatDf(fileName)
 
@@ -134,6 +103,37 @@ def main(argv):
   report(BTC, USD)
 
 
+def extractArguments(argv):
+
+  try:
+
+    opts, args = getopt(argv, 'hf:v', ['help','file='])
+
+  except Exception as e:
+
+    sys.exit('[-h | --help][-f <filename> | --file=<filename>]')
+
+  return opts
+
+def evaluateOptions(opts):
+
+  if not opts:
+
+    sys.exit('File name is missing [-f <filename> | --file=<filename>]')
+
+  elif opts[0][0] == '-h' or opts[0][0] == '--help':
+
+    sys.exit('[-h | --help][-f <filename> | --file=<filename>]')
+
+  elif opts[0][0] == '-f' or opts[0][0] == '--file':
+
+    return opts[0][1]
+
 if __name__ == '__main__':
 
-  main(sys.argv[1:])
+  opts = extractArguments(sys.argv[1:])
+
+  fileName = evaluateOptions(opts)
+
+  main(fileName)
+

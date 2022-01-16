@@ -1,3 +1,6 @@
+import sys
+from getopt import getopt
+
 import os
 import json
 
@@ -15,8 +18,6 @@ from snifforderFunctions import SniffOrderRead
 from config import wrappedSniffFolder, analysisDfsFolder
 
 
-daysToProcess = 30
-
 quoteAssets = ['BTC', 'BNB', 'ETH', 'USDT', 'BUSD']
 
 headers = ('Start Time', 'Base Asset', 'Quote Asset', 'Days', 'Mins', 'Buy Price', 'Invested Amount', 'Sell Price', 'Returned Amount', 'End Time')
@@ -32,7 +33,7 @@ def listFoldersWithTargetCategory():
 
   return foldersWithTargetCategory
 
-def filterByDate(folders):
+def filterByDate(folders, daysToProcess):
 
   filteredFolders = []
 
@@ -114,12 +115,11 @@ def generateDf(folders):
 
   return df
 
-
-def main():
+def main(daysToProcess):
 
   allFolders = listFoldersWithTargetCategory()
 
-  filteredFolders = filterByDate(allFolders)
+  filteredFolders = filterByDate(allFolders, daysToProcess)
 
   summarizedDf = generateDf(filteredFolders)
 
@@ -128,6 +128,46 @@ def main():
   summarizedDf.to_csv(analysisDfsFolder + '/' + fileName + '.csv')
 
 
+def extractArguments(argv):
+
+  try:
+
+    opts, args = getopt(argv, 'hd:v', ['help','days='])
+
+  except Exception as e:
+
+    sys.exit('[-h | --help][-d <days to process> | --days=<days to process>]')
+
+  return opts
+
+def evaluateOptions(opts):
+
+  if not opts:
+
+    sys.exit('Amount of days to process is missing [-d <days to process> | --days=<days to process>]')
+
+  elif opts[0][0] == '-h' or opts[0][0] == '--help':
+
+    sys.exit('[-h | --help][-d <days to process> | --days=<days to process>]')
+
+  elif opts[0][0] == '-d' or opts[0][0] == '--days':
+
+    try:
+
+      days = int(opts[0][1])
+
+      return days
+
+    except:
+
+      sys.exit('Amount of days to process has to be an integer')
+
+
 if __name__ == '__main__':
 
-  main()
+  opts = extractArguments(sys.argv[1:])
+
+  daysToProcess = evaluateOptions(opts)
+
+  main(daysToProcess)
+
