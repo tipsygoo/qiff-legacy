@@ -1,8 +1,8 @@
 
 from trade import Trade
-from binance import Market
+# from binance import Market
 from helpers import Helper
-from digestindicators import Digest
+from indicatorsdigest import Digest
 
 from snifforderFunctions import SniffOrderRead
 
@@ -28,7 +28,7 @@ class BuyOrderParams(object):
 class SellOrderParams(object):
 
   def ComputeThresholds(sniffData):
-    
+
     price = SniffOrderRead.BuyOrderPrice(sniffData)
 
     target = price * (1 + profitMargin + 2 * tradingFee)
@@ -39,30 +39,30 @@ class SellOrderParams(object):
 
     limit = price * (1 - stopLossMargin - 8 * tradingFee)
     limit = Trade.ApplyPriceFilter(sniffData, limit)
-    
+
     dragBack = stopLoss * (1 - dragBackMargin)
     dragBack = Trade.ApplyPriceFilter(sniffData, dragBack)
-    
+
     return target, stopLoss, limit, dragBack
-  
+
   def RecursiveTargetCalculation(sniffData, df, profit = True):
-    
+
     minPriceMove = Trade.TickSizePriceFilter(sniffData)
 
     boughtPrice = SniffOrderRead.BuyOrderPrice(sniffData)
 
     marketPrice = Digest.LastPrice(df)
-         
+
     profitVal = profitMargin if profit else 0
-    
+
     targetPrice = boughtPrice * (1 + profitVal + 2 * tradingFee)
-    
+
     profitInc = stdProfitInc
 
     while not Trade.ValidatePriceMove(marketPrice, targetPrice, minPriceMove):
-        
+
       targetPrice = boughtPrice * (1 + (profitVal + profitInc) + 2 * tradingFee)
-  
+
       profitInc += profitInc
 
     return Trade.ApplyPriceFilter(sniffData, targetPrice)
@@ -71,7 +71,7 @@ class SellOrderParams(object):
 class TrailingParams(object):
 
   def Compute(sniffData, reachedTarget, basePrice, registries):
-    
+
     newTarget = reachedTarget * (1 + profitMargin)
     newTarget = Trade.ApplyPriceFilter(sniffData, newTarget)
 

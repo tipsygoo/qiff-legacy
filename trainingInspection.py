@@ -1,6 +1,6 @@
 from helpers import Time
 
-from digestindicators import Digest
+from indicatorsdigest import Digest
 
 from training_klines import TrainingKlines
 from training_filemanager import TrainingFolderHandling

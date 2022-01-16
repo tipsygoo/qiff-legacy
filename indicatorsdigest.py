@@ -149,7 +149,7 @@ class MACDHelper(object):
 
     endVal, endIdx = Unpack.Tuple(end)
 
-    sectIdxTuple = (startIdx, endIdx)
+    # sectIdxTuple = (startIdx, endIdx)
 
     if cicle == 'positive':
 

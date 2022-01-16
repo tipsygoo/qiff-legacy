@@ -1,7 +1,7 @@
 from helpers import Stamp
 from formatting import FormatString
 
-from digestindicators import Digest
+from indicatorsdigest import Digest
 
 from prediction import Oracle
 from klines import GetValue, Klines

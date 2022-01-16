@@ -3,7 +3,7 @@ import urllib3, certifi
 from time import sleep
 from multiprocessing import Process, Queue, Manager
 
-from digestindicators import Digest
+from indicatorsdigest import Digest
 
 from training_dataframes import TrainingDataFrames
 from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
