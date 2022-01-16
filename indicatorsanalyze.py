@@ -1,10 +1,7 @@
 from indicatorsdigest import Digest, MACDData, IndicatorFlag
 
 
-class Analyze(object):
-
-  def __init__(self):
-    pass
+class AnalyzeIndicator():
 
   def EMAReference(df):
 
