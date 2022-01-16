@@ -2,7 +2,7 @@ from helpers import Helper
 from unpackfunctions import Unpack
 
 from indicatorsdigest import Digest
-from indicatorsanalyze import Analyze
+from analyze import AnalyzeIndicator
 
 from understandrelationships import Relationship
 
@@ -94,9 +94,9 @@ class AnalyzeMarket(object):
 
     lastRSI = Digest.LastRSI(df)
 
-    rsiFlag, rsiLevel  = Analyze.RSI(df)
+    rsiFlag, rsiLevel  = AnalyzeIndicator.RSI(df)
 
-    macdData, macdFlagLevel = Analyze.MACD(macdDataAll) 
+    macdData, macdFlagLevel = AnalyzeIndicator.MACD(macdDataAll) 
 
     macdFlag, macdLevel = Unpack.Tuple(macdFlagLevel)
 
