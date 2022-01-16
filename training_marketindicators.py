@@ -3,8 +3,8 @@ from multiprocessing import Process, Queue, Manager
 
 from labels import LBL
 
-from digestindicators import Digest
-from analyzeindicators import Analyze
+from indicatorsdigest import Digest
+from indicatorsanalyze import Analyze
 from analyzemarket import AnalyzeMarket
 
 from indicators import Indicators, Klines

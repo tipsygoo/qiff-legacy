@@ -1,5 +1,5 @@
-from digestindicators import Digest
-from analyzeindicators import Analyze
+from indicatorsdigest import Digest
+from indicatorsanalyze import Analyze
 from analyzemarket import AnalyzeMarket
 
 

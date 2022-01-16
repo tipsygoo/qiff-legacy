@@ -4,10 +4,10 @@ from multiprocessing import Process, Queue, Manager
 from labels import LBL
 
 from binance import Binance
-from dataframes import Frames
+from dataframes import DataFrame
 
-from digestindicators import Digest
-from analyzeindicators import Analyze
+from indicatorsdigest import Digest
+from indicatorsanalyze import Analyze
 from analyzemarket import AnalyzeMarket
 
 from indicators import Indicators, Klines
@@ -57,7 +57,7 @@ class MarketIndicators(object):
 
     if connFlag:
 
-      klineDF = Frames.Construct(response, klinesOriginalHeaders)
+      klineDF = DataFrame.Construct(response, klinesOriginalHeaders)
 
       Klines.AssignKlDfToNsDf(self.market, interval, klineDF, ns)
 

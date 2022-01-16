@@ -1,12 +1,12 @@
 from helpers import Helper
 from unpackfunctions import Unpack
 
-from digestindicators import Digest
-from analyzeindicators import Analyze
+from indicatorsdigest import Digest
+from indicatorsanalyze import Analyze
 
 from understandrelationships import Relationship
 
-from sniffintervalFunctions import SniffIntervalRead
+# from sniffintervalFunctions import SniffIntervalRead
 
 
 class Price(object):

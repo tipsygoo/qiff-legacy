@@ -1,4 +1,4 @@
-from digestindicators import Digest, MACDData, Check
+from indicatorsdigest import Digest, MACDData, IndicatorFlag
 
 
 class Analyze(object):
@@ -24,7 +24,7 @@ class Analyze(object):
 
     rsiDeltas = Digest.RSIDeltas(df)
 
-    rsiFlag, level = Check.RSIFlagLevel(rsiDeltas)
+    rsiFlag, level = IndicatorFlag.RSI(rsiDeltas)
 
     return  rsiFlag, level 
 
@@ -32,7 +32,7 @@ class Analyze(object):
 
     macdLastData = MACDData.GetLastData(macdDataAll, opt = 'all')
 
-    macdFlagLevel = Digest.MACDFlagLevel(macdDataAll)    
+    macdFlagLevel = Digest.MACDFlag(macdDataAll)    
 
     return macdLastData, macdFlagLevel
 
