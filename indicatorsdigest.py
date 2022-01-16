@@ -227,8 +227,8 @@ class EMAHelper(object):
     return nList
 
 
-class Helper(object):
-    
+class IndicatorHelper(object):
+
   def FindEMAInBand(df, refN, sectionsList):
 
     pointsInsideBand = []
@@ -388,15 +388,15 @@ class Digest(object):
 
     sectionsList = Unpack.PartialMACDData(macdPartial, opt = 'section')
 
-    emaCountInBand = Helper.FindEMAInBand(df, refN, sectionsList)
+    emaCountInBand = IndicatorHelper.FindEMAInBand(df, refN, sectionsList)
 
-    highN, highNVal, lowN, lowNVal = Helper.GetSupportEMAs(df, emaCountInBand)
+    highN, highNVal, lowN, lowNVal = IndicatorHelper.GetSupportEMAs(df, emaCountInBand)
 
     return highN, highNVal, lowN, lowNVal
 
   def EMARef(df, n):
 
-    emaVal = Helper.GetLastEMA(df, n)
+    emaVal = IndicatorHelper.GetLastEMA(df, n)
 
     while np.isnan(emaVal):
 
@@ -404,19 +404,19 @@ class Digest(object):
 
         n -= 100 
 
-        emaVal = Helper.GetLastEMA(df, n)
+        emaVal = IndicatorHelper.GetLastEMA(df, n)
 
       elif n == 100:
 
         n = 50 
 
-        emaVal = Helper.GetLastEMA(df, n)
+        emaVal = IndicatorHelper.GetLastEMA(df, n)
 
       elif n == 50:
 
         n = 20
 
-        emaVal = Helper.GetLastEMA(df, n)
+        emaVal = IndicatorHelper.GetLastEMA(df, n)
 
       else:
 
@@ -440,17 +440,17 @@ class Digest(object):
 
   def MACD(df):
 
-    crossPoints = Helper.GetMACDCrossingPairs(df)
+    crossPoints = IndicatorHelper.GetMACDCrossingPairs(df)
 
-    macdDataAll = Helper.GetMACDSections(df, crossPoints)
+    macdDataAll = IndicatorHelper.GetMACDSections(df, crossPoints)
 
     return macdDataAll
 
-  def MACDFlagLevel(macdDataAll):
+  def MACDFlag(macdDataAll):
 
     macdDirections = MACDData.GetLastData(macdDataAll, opt = 'directions')
 
-    macdFlag, level = Check.MACDFlagLevel(macdDirections)
+    macdFlag, level = IndicatorFlag.MACD(macdDirections)
 
     return macdFlag, level
 
@@ -481,9 +481,9 @@ class Digest(object):
     return lastPrice
 
 
-class Check(object):
+class IndicatorFlag(object):
 
-  def RSIFlagLevel(deltas):
+  def RSI(deltas):
 
     lowestLevel = rsiFlagLevels[-1]
 
@@ -492,7 +492,7 @@ class Check(object):
     while controlLevel != lowestLevel:
 
       for level in rsiFlagLevels:
-  
+
         downIsTrue = deltas < 0 # Downs
 
         options = downIsTrue[-level:].value_counts().shape[0]
@@ -513,7 +513,7 @@ class Check(object):
 
     return False, 0
 
-  def MACDFlagLevel(directions):
+  def MACD(directions):
 
     if directions:
 
