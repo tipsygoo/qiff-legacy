@@ -7,7 +7,6 @@ from analyze import AnalyzeMarket, AnalyzeIndicator
 
 from sniffintervalFunctions import SniffIntervalUpdate
 
-#from config import baseInterval
 from config import tradeInterval, upperInterval 
 
 
@@ -76,26 +75,6 @@ class Append(object):
     predictionData += [normCicle, normCrossLevel, normMacdLevel]
 
     return sniffData, predictionData
-
-  # def BaseIndicators(market, sniffData, interval):
-
-  #   predictionData = []
-
-  #   normalizedBaseData = sniffData['intervals'][interval]['normalization']
-
-  #   predictionData.append(normalizedBaseData['price'])
-
-  #   predictionData.append(normalizedBaseData['sentiment']['movement'])
-  #   predictionData.append(normalizedBaseData['sentiment']['level'])
-
-  #   predictionData.append(normalizedBaseData['indicators']['rsi']['last_value'])
-  #   predictionData.append(normalizedBaseData['indicators']['rsi']['direction'])
-
-  #   predictionData.append(normalizedBaseData['indicators']['macd']['cicle'])
-  #   predictionData.append(normalizedBaseData['indicators']['macd']['cross_level'])
-  #   predictionData.append(normalizedBaseData['indicators']['macd']['direction'])
-
-  #   return predictionData
 
   def Sequence(market, sniffData, df, interval, predictionData):
 
