@@ -195,7 +195,7 @@ class SniffClass:
 
     self.ProcessUpperIndicators(ns)
 
-    self.data, self.predictionData = PredictionData.Process(self, ns.df, ns.u_df)
+    self.data, self.predictionData = PredictionData.CreateDataList(self, ns.df, ns.u_df)
 
   def ProcessTradeIndicators(self, ns):
 
