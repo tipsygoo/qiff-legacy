@@ -12,56 +12,65 @@ from config import tradeInterval, upperInterval
 
 class Append(object):
 
-  def PriceData(market, sniffData, df, interval, predictionData):
+  def PriceData(df, predictionData, sniffData=False, interval=False):
 
     price = Digest.LastPrice(df)
     MaxMin = Digest.MaxMin(df)
 
-    ## Max Min
-    sniffData = SniffIntervalUpdate.MaxMin(sniffData, interval, MaxMin)
-
-    ## Price
     Max, Min = Unpack.Tuple(MaxMin)
     normPrice = NormalizeIndicator.Price(price, Max, Min)
-    sniffData = SniffIntervalUpdate.NormalizedPrice(sniffData, interval, normPrice)
 
     predictionData += [normPrice]
 
-    return sniffData, predictionData
+    if sniffData:
 
-  def EMAsAndSentimentData(market, sniffData, df, interval, predictionData, macdDataAll):
+      sniffData = SniffIntervalUpdate.MaxMin(sniffData, interval, MaxMin)
+      sniffData = SniffIntervalUpdate.NormalizedPrice(sniffData, interval, normPrice)
+
+      return sniffData, predictionData
+
+    return predictionData
+
+  def EMAsAndSentimentData(df, predictionData, macdDataAll, sniffData=False, interval=False):
 
     emaRefResults = AnalyzeIndicator.EMAReference(df)
     emaSupportResults = AnalyzeIndicator.EMASupport(df, emaRefResults[0], macdDataAll)
 
     marketSentiment = AnalyzeMarket.Sentiment(df, emaRefResults, emaSupportResults)
 
-    ## EMAs
-    sniffData = SniffIntervalUpdate.EMAReference(sniffData, interval, emaRefResults)
-    sniffData = SniffIntervalUpdate.EMASupport(sniffData, interval, emaSupportResults)
-
-    ## Market Sentiment
     movement, level = Unpack.Tuple(marketSentiment)
     normMovement, normLevel = NormalizeIndicator.TradeSentiment(movement, level)
-    sniffData = SniffIntervalUpdate.Sentiment(sniffData, interval, marketSentiment, [normMovement, normLevel])
 
     predictionData += [normMovement, normLevel]
 
-    return sniffData, predictionData
+    if sniffData:
 
-  def RSIData(market, sniffData, df, interval, predictionData):
+      sniffData = SniffIntervalUpdate.EMAReference(sniffData, interval, emaRefResults)
+      sniffData = SniffIntervalUpdate.EMASupport(sniffData, interval, emaSupportResults)
+      sniffData = SniffIntervalUpdate.Sentiment(sniffData, interval, marketSentiment, [normMovement, normLevel])
+
+      return sniffData, predictionData
+
+    return predictionData
+
+  def RSIData(df, predictionData, sniffData=False, interval=False):
 
     rsi = Digest.LastRSI(df)
     rsiFlag, rsiLevel  = AnalyzeIndicator.RSI(df)
 
     normRSI, normRSILevel = NormalizeIndicator.RSI(rsi, rsiLevel)
-    sniffData = SniffIntervalUpdate.RSI(sniffData, interval, [rsi, rsiLevel], [normRSI, normRSILevel])
 
     predictionData += [normRSI, normRSILevel]
 
-    return sniffData, predictionData
+    if sniffData:
 
-  def MACDData(market, sniffData, interval, predictionData, macdDataAll):
+      sniffData = SniffIntervalUpdate.RSI(sniffData, interval, [rsi, rsiLevel], [normRSI, normRSILevel])
+
+      return sniffData, predictionData
+
+    return predictionData
+
+  def MACDData(predictionData, macdDataAll, sniffData = False, interval=False):
 
     macdData, macdFlagLevel = AnalyzeIndicator.MACD(macdDataAll) 
 
@@ -70,22 +79,39 @@ class Append(object):
     crossLevel = Unpack.MACDData(macdData, opt = 'crossLevel')
 
     normCicle, normCrossLevel, normMacdLevel = NormalizeIndicator.MACD(cicle, crossLevel, macdLevel)
-    sniffData = SniffIntervalUpdate.MACD(sniffData, interval, [cicle, crossLevel, macdLevel], [normCicle, normCrossLevel, normMacdLevel])
 
     predictionData += [normCicle, normCrossLevel, normMacdLevel]
 
-    return sniffData, predictionData
+    if sniffData:
 
-  def Sequence(market, sniffData, df, interval, predictionData):
+      sniffData = SniffIntervalUpdate.MACD(sniffData, interval, [cicle, crossLevel, macdLevel], [normCicle, normCrossLevel, normMacdLevel])
+
+      return sniffData, predictionData
+
+    return predictionData
+
+  def Sequence(df, predictionData, sniffData = False, interval=False):
 
     macdDataAll = Digest.MACD(df)
 
-    sniffData, predictionData = Append.PriceData(market, sniffData, df, interval, predictionData)
-    sniffData, predictionData = Append.EMAsAndSentimentData(market, sniffData, df, interval, predictionData, macdDataAll)
-    sniffData, predictionData = Append.RSIData(market, sniffData, df, interval, predictionData)
-    sniffData, predictionData = Append.MACDData(market, sniffData, interval, predictionData, macdDataAll)
+    if sniffData:
 
-    return sniffData, predictionData
+      sniffData, predictionData = Append.PriceData(df, predictionData, sniffData, interval)
+      sniffData, predictionData = Append.EMAsAndSentimentData(df, predictionData, macdDataAll, sniffData, interval)
+      sniffData, predictionData = Append.RSIData(df, predictionData, sniffData, interval)
+      sniffData, predictionData = Append.MACDData(predictionData, macdDataAll, sniffData, interval)
+
+      return sniffData, predictionData
+
+    else:
+
+      predictionData = Append.PriceData(df, predictionData)
+      predictionData = Append.EMAsAndSentimentData(df, predictionData, macdDataAll)
+      predictionData = Append.RSIData(df, predictionData)
+      predictionData = Append.MACDData(predictionData, macdDataAll)
+
+      return predictionData
+
 
 class PredictionData(object):
 
@@ -93,9 +119,9 @@ class PredictionData(object):
 
     predictionData = []
 
-    sniff.data, predictionData = Append.Sequence(sniff.market, sniff.data, df, tradeInterval, predictionData)
+    sniff.data, predictionData = Append.Sequence(df, predictionData, sniff.data, tradeInterval)
 
-    sniff.data, predictionData = Append.Sequence(sniff.market, sniff.data, u_df, upperInterval, predictionData)
+    sniff.data, predictionData = Append.Sequence(u_df, predictionData, sniff.data, upperInterval)
 
     predictionData += [sniff.data['change']]
 
