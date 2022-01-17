@@ -78,7 +78,9 @@ class TrailingParams(object):
     limitPrice = reachedTarget * (1 + 2 * profitMargin)
     limitPrice = Trade.ApplyPriceFilter(sniffData, limitPrice)
 
-    stopLimit = basePrice * (1 + dynamicTrailStopMargin[Helper.ReSizeSellRegistries(registries)])
+    dTrailIdx = Helper.TransformRegistryForDynamicTrailIdx(registries)
+
+    stopLimit = basePrice * (1 + dynamicTrailStopMargin[dTrailIdx])
     stopLimit = Trade.ApplyPriceFilter(sniffData, stopLimit)
 
     return newTarget, limitPrice, stopLimit

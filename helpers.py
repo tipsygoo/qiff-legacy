@@ -204,7 +204,7 @@ class Helper(object):
 
     return baseMarkets
 
-  def ReSizeSellRegistries(registries):
+  def TransformRegistryForDynamicTrailIdx(registries):
 
     if registries >= len(dynamicTrailStopMargin) - 1:
 
