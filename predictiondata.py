@@ -3,8 +3,7 @@ from normalization import NormalizeIndicator
 
 from indicatorsdigest import Digest
 
-from market import AnalyzeMarket
-from indicatorsanalyze import AnalyzeIndicator
+from analyze import AnalyzeMarket, AnalyzeIndicator
 
 from sniffintervalFunctions import SniffIntervalUpdate
 
