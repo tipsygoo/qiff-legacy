@@ -72,7 +72,7 @@ def strategyBootstrap(nsMain):
 
   sniffersDict = createSniffObjects(markets, nsMain)
 
-  print(Text.CYAN + '{}'.format(Stamp.ToISO(current=True)) + Text.END)
+  print(Text.CYAN + '{}'.format(Stamp.CurrentISO()) + Text.END)
 
   for market in markets:
 
@@ -257,7 +257,7 @@ def main(arg):
 
   exploreNewMarkets_p.join()
 
-  print(Text.PURPLE + 'QIFF ended @ {}'.format(Stamp.ToISO(current=True)) + Text.END)
+  print(Text.PURPLE + 'QIFF ended @ {}'.format(Stamp.CurrentISO()) + Text.END)
 
 if __name__ == "__main__":
 
