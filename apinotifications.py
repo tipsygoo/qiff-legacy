@@ -1,4 +1,3 @@
-from formatting import Text
 from notify import Notify
 from helpers import Helper
 
@@ -10,9 +9,6 @@ from config import buyStatus, sellStatus
 
 
 class FilterNotification(object):
-
-  def __init__(self):
-    pass
 
   def BuyOrder(market, sniffData):
 
@@ -40,9 +36,6 @@ class FilterNotification(object):
       Sniff.SaveData(sniffData, market)
 
 class RejectionNotification(object):
-
-  def __init__(self):
-    pass
 
   def BuyOrder(market, sniffData):
 
@@ -82,9 +75,6 @@ class RejectionNotification(object):
     Notify.Send(message)
 
 class SubmitFailureNotification(object):
-
-  def __init__(self):
-    pass
 
   def BuyOrder(market, sniffData):
 
@@ -131,7 +121,7 @@ class SubmitFailureNotification(object):
       SniffOrderUpdate.BuyErrorLogNotify(sniffData, False)
 
       Sniff.SaveData(sniffData, market)
-  
+
   def SellOrder(market, sniffData):
 
     status = SniffOrderRead.SellOrderStatus(sniffData)
@@ -160,7 +150,7 @@ class SubmitFailureNotification(object):
       SniffOrderUpdate.SellErrorLogNotify(sniffData, False)
 
       Sniff.SaveData(sniffData, market)
-  
+
   def SellQuery(market, sniffData):
 
     status = SniffOrderRead.SellOrderStatus(sniffData)
