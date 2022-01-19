@@ -1,38 +1,36 @@
 import json
-import pandas as pd
+# import pandas as pd
 import hmac, hashlib
 import urllib3, certifi
 
 from orders import OrderId
-from helpers import Stamp, Helper
+from helpers import Stamp #, Helper
 from credentials import Key, Secret
 
-from connections import binanceAPI, readTimeOut, connectTimeOut
+from connections import readTimeOut, connectTimeOut
+from connections import binanceBaseEndpoint, binanceAPI, binanceSAPI
 
 
 class Binance(object):
-  
-  def __init__(self):
-    pass
 
   def SignRequest(url, payload):
 
     payloadB = payload.encode('utf-8')
 
     signature = hmac.new(Secret, payloadB, hashlib.sha256).hexdigest()
-    
+
     completeURL = url + '?' + payload + '&signature=' + signature
-    
+
     header = { 'X-MBX-APIKEY': Key }
-  
+
     return completeURL, header
 
   def SubmitRequest(url, header, method):
-    
+
     timeout = urllib3.Timeout(connect = connectTimeOut, read = readTimeOut)
 
     http = urllib3.PoolManager(cert_reqs = 'CERT_REQUIRED', ca_certs = certifi.where())
-        
+
     try:
 
       head = header if header else {}
@@ -40,7 +38,7 @@ class Binance(object):
       requestResponse = http.request(method, url, headers = head, timeout = timeout)
 
       if requestResponse.status == 200:
-        
+
         jsonRequestResponse = json.loads(requestResponse.data.decode('utf-8'))
 
         return jsonRequestResponse, True
@@ -50,7 +48,7 @@ class Binance(object):
         jsonRequestResponse = json.loads(requestResponse.data.decode('utf-8'))
 
         binanceApiMSG = str(jsonRequestResponse['msg'])
-        
+
         return binanceApiMSG, False
 
     except Exception as e:  
@@ -59,171 +57,163 @@ class Binance(object):
 
   def GetTickers24():
 
-    url = binanceAPI + '/ticker/24hr'
-    method = 'GET'
-    header = False
+    url = binanceBaseEndpoint + binanceAPI + '/ticker/24hr'
+    # header = False
+    # method = 'GET'
 
-    return Binance.SubmitRequest(url, header, method)
+    return Binance.SubmitRequest(url, header = False, method = 'GET')
 
   def ExchangeInfo():
 
-    url = binanceAPI + '/exchangeInfo'
-    method = 'GET'
-    header = False
+    url = binanceBaseEndpoint + binanceAPI + '/exchangeInfo'
+    # header = False
+    # method = 'GET'
 
-    return Binance.SubmitRequest(url, header, method)
+    return Binance.SubmitRequest(url, header = False, method = 'GET')
 
   def GetKlines(market, interval, limit = False):
 
     if not limit:
 
-      url = binanceAPI + '/klines?symbol=' + market + '&interval=' + interval
+      url = binanceBaseEndpoint + binanceAPI + '/klines?symbol=' + market + '&interval=' + interval
 
     else:
 
-      url = binanceAPI + '/klines?symbol=' + market + '&interval=' + interval + '&limit=' + str(limit)
+      url = binanceBaseEndpoint + binanceAPI + '/klines?symbol=' + market + '&interval=' + interval + '&limit=' + str(limit)
 
-    header = False
-    method = 'GET'
-    
-    return Binance.SubmitRequest(url, header, method)
+    # header = False
+    # method = 'GET'
+
+    return Binance.SubmitRequest(url, header = False, method = 'GET')
 
   def PriceTicker(market):
-  
-    url = binanceAPI + '/ticker/price?symbol=' + market
-    method = 'GET'
-    header = False
 
-    return Binance.SubmitRequest(url, header, method)
+    url = binanceBaseEndpoint + binanceAPI + '/ticker/price?symbol=' + market
+    # header = False
+    # method = 'GET'
+
+    return Binance.SubmitRequest(url, header = False, method = 'GET')
+
 
 class Account(object):
 
-  def __init__(self):
-    pass
-
   def Balance():
 
-    url = binanceAPI + '/account'
-    method = 'GET'
-    payload = "timestamp=" + str(Stamp.Create())    
+    url = binanceBaseEndpoint + binanceAPI + '/account'
 
+    payload = "timestamp=" + str(Stamp.Create())    
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method)
+    # method = 'GET'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'GET')
 
   def OpenOrders():
 
-    url = binanceAPI + '/openOrders'
-    method = 'GET'
-    payload = "timestamp=" + str(Stamp.Create())    
+    url = binanceBaseEndpoint + binanceAPI + '/openOrders'
 
+    payload = "timestamp=" + str(Stamp.Create())    
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method)
+    # method = 'GET'
 
-class Market(object):
+    return Binance.SubmitRequest(completeURL, header, method = 'GET')
 
-  def __init__(self):
-    pass
+# class Market(object):
 
-  def FreeBalance(market, assetType = 'quote'):
+#   def FreeBalance(market, assetType = 'quote'):
 
-    if assetType == 'quote' : asset = Helper.GetQuoteAsset(market)
-    
-    elif assetType == 'base' : asset = Helper.GetBaseAsset(market)
-    
-    if asset:
+#     if assetType == 'quote' : asset = Helper.GetQuoteAsset(market)
 
-      response, connFlag = Account.Balance()
+#     elif assetType == 'base' : asset = Helper.GetBaseAsset(market)
 
-      if connFlag:
+#     if asset:
 
-        df = pd.DataFrame(response['balances'])
+#       response, connFlag = Account.Balance()
 
-        assetIndex = df[df['asset'] == asset].index[0]
+#       if connFlag:
+
+#         df = pd.DataFrame(response['balances'])
+
+#         assetIndex = df[df['asset'] == asset].index[0]
         
-        marketFreeBalance = df.iloc[assetIndex]['free']
+#         marketFreeBalance = df.iloc[assetIndex]['free']
         
-        return marketFreeBalance
-      
-      else: 
-        
-        print('log: ' + str(response))
+#         return marketFreeBalance
 
-        return False
-  
-    else: 
-        
-      print('log: Asset not found [@Market.FreeBalance]')
+#       else: 
 
-      return False
+#         print('log: ' + str(response))
+
+#         return False
+
+#     else: 
+
+#       print('log: Asset not found [@Market.FreeBalance]')
+
+#       return False
 
 class BinanceOrder(object):
 
-  def __init__(self):
-    pass
-
   def Market(market, side, quantity):
-    
-    url = binanceAPI + '/order'
+
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     tipo = 'MARKET'
-    
-    method = 'POST'
 
     clientOrderId = OrderId.Generate(market, side, tipo)
 
     payload = 'symbol=' + market + '&side=' + side + '&type=' + tipo + \
               '&quantity=' + quantity + '&newClientOrderId=' + clientOrderId + \
               '&timestamp=' + str(Stamp.Create())
-    
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def Limit(market, side, quantity, price, timeIF = 'GTC'):
-    
-    url = binanceAPI + '/order'
+
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     tipo = 'LIMIT'
-
-    method = 'POST'
 
     clientOrderId = OrderId.Generate(market, side, tipo)
 
     payload = 'symbol=' + market + '&side=' + side + '&type=' + tipo + '&timeInForce=' + timeIF + \
               '&quantity=' + quantity + '&price=' + price + '&newClientOrderId=' + clientOrderId + \
               '&timestamp=' + str(Stamp.Create())
-               
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def LimitIceberg(market, side, quantity, price, ibQty, timeIF = 'GTC'):
-    
-    url = binanceAPI + '/order'
+
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     tipo = 'LIMIT'
-
-    method = 'POST'
 
     clientOrderId = OrderId.Generate(market, side, tipo)
 
     payload = 'symbol=' + market + '&side=' + side + '&type=' + tipo + '&timeInForce=' + timeIF + \
               '&quantity=' + quantity + '&price=' + price + '&newClientOrderId=' + clientOrderId + \
               '&icebergQty=' + ibQty + '&timestamp=' + str(Stamp.Create())
-               
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def StopLimit(market, side, quantity, price, stopPrice, timeIF = 'GTC', respType = 'RESULT'):
-    
-    url = binanceAPI + '/order'
+
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     tipo = 'STOP_LOSS_LIMIT'
-
-    method = 'POST'
 
     clientOrderId = OrderId.Generate(market, side, 'STOPLIMIT')
 
@@ -233,16 +223,16 @@ class BinanceOrder(object):
               '&timestamp=' + str(Stamp.Create())
                
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def StopLimitIceberg(market, side, quantity, price, stopPrice, ibQty, timeIF = 'GTC', respType = 'RESULT'):
-    
-    url = binanceAPI + '/order'
+
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     tipo = 'STOP_LOSS_LIMIT'
-
-    method = 'POST'
 
     clientOrderId = OrderId.Generate(market, side, 'STOPLIMIT')
 
@@ -252,47 +242,45 @@ class BinanceOrder(object):
               '&icebergQty=' + ibQty + '&timestamp=' + str(Stamp.Create())
                
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def Cancel(market, origClientOrderId):
-    
-    url = binanceAPI + '/order'
 
-    method = 'DELETE'
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     clientOrderId = OrderId.GenerateCancel(market)
 
     payload = 'symbol=' + market + '&origClientOrderId=' + origClientOrderId + \
               '&newClientOrderId=' + clientOrderId + '&timestamp=' + str(Stamp.Create())
-    
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'DELETE'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'DELETE')
 
   def Query(market, origClientOrderId):
-    
-    url = binanceAPI + '/order'
 
-    method = 'GET'
+    url = binanceBaseEndpoint + binanceAPI + '/order'
 
     payload = 'symbol=' + market + '&origClientOrderId=' + origClientOrderId + \
               '&timestamp=' + str(Stamp.Create())
-    
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'GET'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+
 
 class BinanceOcoOrder(object):
 
-  def __init__(self):
-    pass
-
   def New(market, side, quantity, price, stopPrice, stopLimitPrice, stopLimitTimeIF = 'GTC'):
 
-    url = binanceAPI + '/order/oco'
-
-    method = 'POST'
+    url = binanceBaseEndpoint + binanceAPI + '/order/oco'
 
     listOrderId, limitOrderId, stopOrderId = OrderId.GenerateOcoList(market, side)
 
@@ -305,13 +293,13 @@ class BinanceOcoOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method)
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def NewIceberg(market, side, quantity, price, stopPrice, stopLimitPrice, ibQty, stopLimitTimeIF = 'GTC'):
 
-    url = binanceAPI + '/order/oco'
-
-    method = 'POST'
+    url = binanceBaseEndpoint + binanceAPI + '/order/oco'
 
     listOrderId, limitOrderId, stopOrderId = OrderId.GenerateOcoList(market, side)
 
@@ -324,28 +312,66 @@ class BinanceOcoOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method)
+    # method = 'POST'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
 
   def Cancel(market, listClientOrderId):
-    
-    url = binanceAPI + '/orderList'
 
-    method = 'DELETE'
-    
+    url = binanceBaseEndpoint + binanceAPI + '/orderList'
+
     payload = 'symbol=' + market + '&listClientOrderId=' + listClientOrderId + '&timestamp=' + str(Stamp.Create())
-    
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return  Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'DELETE'
+
+    return  Binance.SubmitRequest(completeURL, header, method = 'DELETE')
 
   def Query(listClientOrderId):
-    
-    url = binanceAPI + '/orderList'
 
-    method = 'GET'
-    
+    url = binanceBaseEndpoint + binanceAPI + '/orderList'
+
     payload = 'origClientOrderId=' + listClientOrderId + '&timestamp=' + str(Stamp.Create())
-    
+
     completeURL, header = Binance.SignRequest(url, payload)
-    
-    return Binance.SubmitRequest(completeURL, header, method)
+
+    # method = 'GET'
+
+    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+
+
+class BinanceLiquidSwap():
+
+  def ListAllSwapPools():
+
+    url = binanceBaseEndpoint + binanceSAPI + '/bswap/pools'
+
+    payload = "timestamp=" + str(Stamp.Create())
+
+    completeURL, header = Binance.SignRequest(url, payload)
+
+    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+
+  def RequestQuote(quoteAsset, baseAsset, quoteQty):
+
+    url = binanceBaseEndpoint + binanceSAPI + '/bswap/quote'
+
+    payload = 'quoteAsset=' + quoteAsset + '&baseAsset=' + baseAsset + '&quoteQty=' + quoteQty + \
+              '&timestamp=' + str(Stamp.Create())
+
+    completeURL, header = Binance.SignRequest(url, payload)
+
+    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+
+  def Swap(quoteAsset, baseAsset, quoteQty):
+
+    url = binanceBaseEndpoint + binanceSAPI + '/bswap/swap'
+
+    payload = 'quoteAsset=' + quoteAsset + '&baseAsset=' + baseAsset + '&quoteQty=' + quoteQty + \
+              '&timestamp=' + str(Stamp.Create())
+
+    completeURL, header = Binance.SignRequest(url, payload)
+
+    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+
