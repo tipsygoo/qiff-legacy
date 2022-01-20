@@ -123,7 +123,7 @@ def main(daysToProcess):
 
   summarizedDf = generateDf(filteredFolders)
 
-  fileName = str(daysToProcess) + 'days_targetCompletedSummary_' + Stamp.ToISO().replace(' ', '_')
+  fileName = str(daysToProcess) + 'days_targetCompletedSummary_' + Stamp.CurrentISO().replace(' ', '_')
 
   summarizedDf.to_csv(analysisDfsFolder + '/' + fileName + '.csv')
 
