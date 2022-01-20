@@ -15,12 +15,6 @@ class Stamp(object):
 
     return int(time.time() * 1000)
 
-  # def ToISO(timeStamp = False, current = True):
-
-  #   stamp = int(time.time()) if current else timeStamp/1000
-
-  #   return dt.fromtimestamp(stamp).strftime('%Y%m%d %H%M%S')
-
   def ToParse():
 
     return dt.fromtimestamp(int(time.time())).strftime('%Y-%m-%d')
@@ -54,12 +48,10 @@ class Time(object):
 
     endTime = startTime + timedelta(seconds=sec)
 
-    # delta = endTime - dt.now()
-
     if dt.now() > endTime:
 
       return True
-    
+
     return False
 
 
@@ -89,9 +81,9 @@ class Helper(object):
   def RandomNumber():
 
     number = ''
-    
+
     for x in range(0, 4):
-      
+
       number = number + str(randint(1, 99))
 
     return number
@@ -131,11 +123,11 @@ class Helper(object):
     return allIntervals
 
   def GetAboveIntervals():
-    
+
     allIntervals = Helper.GetUsefulIntervals(True)
-    
+
     if tradeInterval in allIntervals:
-    
+
       tradingIntervalIndex = allIntervals.index(tradeInterval)
 
       if tradingIntervalIndex < len(allIntervals) - 1:
@@ -149,17 +141,17 @@ class Helper(object):
         return aboveIntervals
 
     return list()
-  
+
   def RemoveNotDefinedValues(params = []):
-    
+
     if params:
 
       filteredParams = []
-      
+
       for para in params:
 
         if para[1] != -1:
-          
+
           filteredParams.append(para)
 
       return filteredParams
@@ -167,27 +159,27 @@ class Helper(object):
     return params
 
   def GetQuoteAsset(market):
-    
+
     for quoteAsset in quoteAssets :
-        
+
       idx = len(quoteAsset)
 
       if market[-idx:] == quoteAsset: 
-        
+
         return quoteAsset
-    
+
     return False
 
   def GetBaseAsset(market):
 
     for quoteAsset in quoteAssets:
-      
+
       idx = len(quoteAsset)
 
       if market[-idx:] == quoteAsset:
-        
+
         return market[:-idx]
-    
+
     return False
 
   def GetBaseMarkets():
