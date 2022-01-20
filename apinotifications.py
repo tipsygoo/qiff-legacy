@@ -2,8 +2,8 @@ from notify import Notify
 from helpers import Helper
 
 from sniffFunctions import Sniff
-from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 from snifftradeFunctions import SniffTradeRead
+from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 
 from config import buyStatus, sellStatus
 
