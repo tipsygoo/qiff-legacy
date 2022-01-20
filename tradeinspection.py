@@ -17,8 +17,8 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from config import expireByKlCount, klTh
 from config import bMODE, sMODE
+from config import expireByKlCount, klTh
 from config import targetExitMode, stopLossExitMode, dragBackExitMode
 
 
@@ -214,11 +214,15 @@ def sellOrder(sniff, ns):
 
     response, submitFlag = BinanceOrder.Market(sniff.market, 'SELL', f'{verifiedQty:.8f}')
 
-  else:
+  elif sMODE == 'WAIT_LIMIT':
+
+    lastPrice = Digest.LastPrice(ns.df)
 
     targetPrice = SniffOrderRead.SellOrderTarget(sniff.data)
 
-    response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{verifiedQty:.8f}', f'{targetPrice:.8f}')
+    target = max(lastPrice, targetPrice)
+
+    response, submitFlag = BinanceOrder.Limit(sniff.market, 'SELL', f'{verifiedQty:.8f}', f'{target:.8f}')
 
   if submitFlag:
 

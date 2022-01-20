@@ -17,8 +17,8 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from config import expireByKlCount, klTh
 from config import bMODE, sMODE
+from config import expireByKlCount, klTh
 from config import targetExitMode, stopLossExitMode, dragBackExitMode
 
 
@@ -240,16 +240,20 @@ def sellOrder(sniff, ns):
                                                   'NEW'
                                                   )
 
-  else:
+  elif sMODE == 'WAIT_LIMIT':
+
+    lastPrice = Digest.LastPrice(ns.df)
 
     targetPrice = SniffOrderRead.SellOrderTarget(sniff.data)
+
+    target = max(lastPrice, targetPrice)
 
     fakeResponse, submitFlag = MockedOrder.Submit(
                                                   'LIMIT',
                                                   sniff.market,
                                                   'SELL',
                                                   f'{verifiedQty:.8f}',
-                                                  f'{targetPrice:.8f}',
+                                                  f'{target:.8f}',
                                                   'NEW'
                                                   )
 
