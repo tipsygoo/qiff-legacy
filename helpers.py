@@ -15,11 +15,11 @@ class Stamp(object):
 
     return int(time.time() * 1000)
 
-  def ToISO(timeStamp = False, current = True):
+  # def ToISO(timeStamp = False, current = True):
 
-    stamp = int(time.time()) if current else timeStamp/1000
-      
-    return dt.fromtimestamp(stamp).strftime('%Y%m%d %H%M%S')
+  #   stamp = int(time.time()) if current else timeStamp/1000
+
+  #   return dt.fromtimestamp(stamp).strftime('%Y%m%d %H%M%S')
 
   def ToParse():
 
