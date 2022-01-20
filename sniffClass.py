@@ -5,7 +5,7 @@ from multiprocessing import Process, Queue, Manager
 
 from trade import Trade
 
-from swipingtechnic import Swiping
+from swiping import Swiping
 
 from targets import SellTargets
 from dataframes import DataFrame

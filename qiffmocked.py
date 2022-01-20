@@ -14,17 +14,17 @@ from topassets import TopObject, Tops
 
 from notify import Notify
 
-from wsfunctions import WSFunction
+from swiping import Swiping
 
-from swipingtechnic import Swiping
+from wsfunctions import WSFunction
 
 from subprocesses import SubProcess
 from connectiontest import reConnectionAttempts, ConnTest
 
 from sniffFunctions import Sniff
 
-from validations import Validate
 from restore import CleanUp
+from validations import Validate
 
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
@@ -68,7 +68,7 @@ def strategyBootstrap(nsMain):
 
   markets = Tops.RemainingMarkets(previousMarkets, removedMarkets)
 
-  swipingActive and Swiping.AssignSwipingPositions(markets, nsMain)
+  swipingActive and Swiping.AssignPositions(markets, nsMain)
 
   sniffersDict = createSniffObjects(markets, nsMain)
 

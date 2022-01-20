@@ -25,7 +25,7 @@ def marktesToSwept(markets):
 
 class Swiping(object):
 
-  def AssignSwipingPositions(markets, nsMain):
+  def AssignPositions(markets, nsMain):
 
     sweepMarkets = marktesToSwept(markets)
 
