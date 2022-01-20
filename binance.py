@@ -24,7 +24,7 @@ class Binance(object):
 
     return completeURL, header
 
-  def SubmitRequest(url, header, method):
+  def SubmitRequest(url, method, header = {}):
 
     timeout = urllib3.Timeout(connect = connectTimeOut, read = readTimeOut)
 
@@ -32,9 +32,7 @@ class Binance(object):
 
     try:
 
-      head = header if header else {}
-
-      requestResponse = http.request(method, url, headers = head, timeout = timeout)
+      requestResponse = http.request(method, url, headers = header, timeout = timeout)
 
       if requestResponse.status == 200:
 
@@ -58,34 +56,30 @@ class Binance(object):
 
     url = binanceBaseEndpoint + binanceAPI + '/ticker/24hr'
 
-    return Binance.SubmitRequest(url, header = False, method = 'GET')
+    return Binance.SubmitRequest(url, method = 'GET')
 
   def ExchangeInfo():
 
     url = binanceBaseEndpoint + binanceAPI + '/exchangeInfo'
 
-    return Binance.SubmitRequest(url, header = False, method = 'GET')
+    return Binance.SubmitRequest(url, method = 'GET')
 
   def GetKlines(market, interval, limit = False):
 
-    if not limit:
+    url = binanceBaseEndpoint + binanceAPI + '/klines?symbol=' + market + '&interval=' + interval
 
-      url = binanceBaseEndpoint + binanceAPI + '/klines?symbol=' + market + '&interval=' + interval
+    url = url if not limit else url + '&limit=' + str(limit)
 
-    else:
-
-      url = binanceBaseEndpoint + binanceAPI + '/klines?symbol=' + market + '&interval=' + interval + '&limit=' + str(limit)
-
-    return Binance.SubmitRequest(url, header = False, method = 'GET')
+    return Binance.SubmitRequest(url, method = 'GET')
 
   def PriceTicker(market):
 
     url = binanceBaseEndpoint + binanceAPI + '/ticker/price?symbol=' + market
 
-    return Binance.SubmitRequest(url, header = False, method = 'GET')
+    return Binance.SubmitRequest(url, method = 'GET')
 
 
-class Account(object):
+class BinanceAccount(object):
 
   def Balance():
 
@@ -94,7 +88,7 @@ class Account(object):
     payload = "timestamp=" + str(Stamp.Create())    
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+    return Binance.SubmitRequest(completeURL, method = 'GET', header = header)
 
   def OpenOrders():
 
@@ -103,7 +97,7 @@ class Account(object):
     payload = "timestamp=" + str(Stamp.Create())    
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+    return Binance.SubmitRequest(completeURL, method = 'GET', header = header)
 
 
 class BinanceOrder(object):
@@ -122,7 +116,7 @@ class BinanceOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def Limit(market, side, quantity, price, timeIF = 'GTC'):
 
@@ -138,7 +132,7 @@ class BinanceOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def LimitIceberg(market, side, quantity, price, ibQty, timeIF = 'GTC'):
 
@@ -154,7 +148,7 @@ class BinanceOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def StopLimit(market, side, quantity, price, stopPrice, timeIF = 'GTC', respType = 'RESULT'):
 
@@ -171,7 +165,7 @@ class BinanceOrder(object):
                
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def StopLimitIceberg(market, side, quantity, price, stopPrice, ibQty, timeIF = 'GTC', respType = 'RESULT'):
 
@@ -188,7 +182,7 @@ class BinanceOrder(object):
                
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def Cancel(market, origClientOrderId):
 
@@ -201,7 +195,7 @@ class BinanceOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'DELETE')
+    return Binance.SubmitRequest(completeURL, method = 'DELETE', header = header)
 
   def Query(market, origClientOrderId):
 
@@ -212,7 +206,7 @@ class BinanceOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+    return Binance.SubmitRequest(completeURL, method = 'GET', header = header)
 
 
 class BinanceOcoOrder(object):
@@ -232,7 +226,7 @@ class BinanceOcoOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def NewIceberg(market, side, quantity, price, stopPrice, stopLimitPrice, ibQty, stopLimitTimeIF = 'GTC'):
 
@@ -249,7 +243,7 @@ class BinanceOcoOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
   def Cancel(market, listClientOrderId):
 
@@ -259,7 +253,7 @@ class BinanceOcoOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return  Binance.SubmitRequest(completeURL, header, method = 'DELETE')
+    return  Binance.SubmitRequest(completeURL, method = 'DELETE', header = header)
 
   def Query(listClientOrderId):
 
@@ -269,7 +263,7 @@ class BinanceOcoOrder(object):
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+    return Binance.SubmitRequest(completeURL, method = 'GET', header = header)
 
 
 class BinanceLiquidSwap():
@@ -282,7 +276,7 @@ class BinanceLiquidSwap():
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+    return Binance.SubmitRequest(completeURL, method = 'GET', header = header)
 
   def RequestQuote(quoteAsset, baseAsset, quoteQty):
 
@@ -293,7 +287,7 @@ class BinanceLiquidSwap():
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'GET')
+    return Binance.SubmitRequest(completeURL, method = 'GET', header = header)
 
   def Swap(quoteAsset, baseAsset, quoteQty):
 
@@ -304,5 +298,5 @@ class BinanceLiquidSwap():
 
     completeURL, header = Binance.SignRequest(url, payload)
 
-    return Binance.SubmitRequest(completeURL, header, method = 'POST')
+    return Binance.SubmitRequest(completeURL, method = 'POST', header = header)
 
