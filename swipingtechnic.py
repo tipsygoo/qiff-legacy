@@ -1,38 +1,53 @@
 import math
-import random
 
 from topassets import Tops
 
 from sniffFunctions import Sniff
+from snifftradeFunctions import SniffTradeRead
 
 from config import simultaneousSniffers
 
-from formatting import Text
+
+def marktesToSwept(markets):
+
+  sweepMarkets = []
+
+  for market in markets:
+
+    sniffData = Sniff.Load(market)
+
+    if SniffTradeRead.Status(sniffData) == 0:
+
+      sweepMarkets += [market]
+
+  return sweepMarkets
 
 
 class Swiping(object):
 
   def AssignSwipingPositions(markets, nsMain):
 
-    totalMarkets = len(markets) ; random.shuffle(markets)
+    sweepMarkets = marktesToSwept(markets)
+
+    totalMarkets = len(sweepMarkets)
 
     nsMain.swipingPositions = math.ceil(totalMarkets / simultaneousSniffers)
 
     for position in range(nsMain.swipingPositions):
 
-      init = position * simultaneousSniffers
+      start = position * simultaneousSniffers
 
-      endIndex = init + simultaneousSniffers
+      endIdx = start + simultaneousSniffers
 
-      end = endIndex if endIndex < totalMarkets else totalMarkets
+      end = endIdx if endIdx < totalMarkets else totalMarkets
 
-      for index in range(init, end):
+      for idx in range(start, end):
 
-        sniffData = Sniff.Load(markets[index])
+        sniffData = Sniff.Load(sweepMarkets[idx])
 
         sniffData = Sniff.SetSwipingPosition(sniffData, position)
 
-        Sniff.SaveData(sniffData, markets[index])
+        Sniff.SaveData(sniffData, sweepMarkets[idx])
 
   def Position(topsTimeStamp, swipingPositions):
 
