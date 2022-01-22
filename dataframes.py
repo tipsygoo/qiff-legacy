@@ -8,7 +8,7 @@ from binance import Binance
 from ktheaders import klinesOriginalHeaders
 
 
-def assignKlineToRow(Kl, df, index):    
+def assignKlineToRow(Kl, df, index):
 
   df.loc[index, (LBL.etime)] = Kl['E']
 
@@ -70,7 +70,7 @@ class DataFrame(object):
 
   def NormPrices(df):
 
-    df[LBL.nmP] = ( df[LBL.lastP] - df[LBL.lwP] ) / ( df[LBL.hgP] - df[LBL.lwP] )
+    df[LBL.nmP] = (df[LBL.lastP] - df[LBL.lwP]) / (df[LBL.hgP] - df[LBL.lwP])
 
     df = df[np.isnan(df[LBL.nmP]) == False]
 
@@ -80,7 +80,7 @@ class DataFrame(object):
 
     for header in headers:
 
-      df[header] = pd.to_numeric( df[header] , errors = 'coerce' )
+      df[header] = pd.to_numeric(df[header] , errors = 'coerce')
 
     return df
 
