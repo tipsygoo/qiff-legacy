@@ -24,7 +24,7 @@ class Handle(object):
     buyStatus, sellStatus = Trade.BuySellStatus(sniff.data)
 
     if buyStatus == 5:
-        
+
       RejectionNotification.BuyOrder(sniff.market, sniff.data)
 
       Trade.WrapUp(sniff, ns, 'apirejected')
@@ -36,23 +36,23 @@ class Handle(object):
       Trade.WrapUp(sniff, ns, 'pending')
 
   def SubmitFailure(sniff, ns):
-    
+
     buyStatus, sellStatus = Trade.BuySellStatus(sniff.data)
 
     if buyStatus == 2:
-        
+
       SubmitFailureNotification.BuyOrder(sniff.market, sniff.data)
-      
+
       Trade.WrapUp(sniff, ns, 'cancelled')
-        
+
     elif buyStatus == 3:
-        
+
       SubmitFailureNotification.BuyQuery(sniff.market, sniff.data)
 
     elif sellStatus == 1:  ## TARGET SET WHEN LIMIT_WAIT
 
       SubmitFailureNotification.SellOrder(sniff.market, sniff.data)
-    
+
     elif sellStatus == 2:  ## OPENED FOR LIMIT_WAIT || TARGET SET FOR WAIT_MARKET [LOGGING]
 
       if sMODE == 'LIMIT_WAIT':
