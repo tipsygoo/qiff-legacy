@@ -6,15 +6,15 @@ from sniffexchangeFunctions import SniffExchangeUpdate
 
 def main():
 
-  exInfo = Exchange.ReadInfo()
+  exchangeSymbols = Exchange.Symbols()
 
   markets = Sniff.GetList()
 
   for market in markets:
 
-    filters = Exchange.ParseFilters(market, exInfo)
+    filters = Exchange.MarketFilters(market, exchangeSymbols)
 
-    precisions = Exchange.ParsePrecisions(market, exInfo)
+    precisions = Exchange.MarketPrecisions(market, exchangeSymbols)
 
     sniffData = Sniff.Load(market)
 
@@ -25,6 +25,7 @@ def main():
     Sniff.SaveData(sniffData, market)
 
   print('Exchange information manually updated for active sniffers')
+
 
 if __name__ == "__main__":
 
