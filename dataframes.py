@@ -5,7 +5,10 @@ from labels import LBL
 
 from binance import Binance
 
+from helpers import Stamp
+
 from ktheaders import klinesOriginalHeaders
+from ktheaders import tickersOriginalHeaders, tickersCustomHeaders, tickerNumericHeaders
 
 
 def assignKlineToRow(Kl, df, index):
@@ -182,4 +185,27 @@ class DataFrame(object):
       u_df = assignUpperKlineToRow(df, u_df, m)
 
     return u_df
+
+
+class CreateDataFrame():
+
+  def Tickers24():
+
+    response, submit = Binance.GetTickers24() 
+
+    if submit:
+
+      df = DataFrame.Construct(response,
+                               tickersOriginalHeaders, 
+                               tickersCustomHeaders,
+                               tickerNumericHeaders
+                              )
+
+      df = DataFrame.NormPrices(df)
+
+      return df, submit
+
+    print(Stamp.CurrentISO() + ' ' + response + ' ' + '@CreateDataFrames.Tickers24')
+
+    return response, submit
 
