@@ -1,5 +1,3 @@
-from time import sleep
-
 from labels import LBL
 from notify import Notify
 from helpers import Stamp
@@ -8,7 +6,7 @@ from dataframes import DataFrame
 from jsonobjects import JsonObjects
 
 from exchangeinfo import Exchange
-from binance import Binance, Account
+from binance import Binance, BinanceAccount
 
 from topassets import TopObject, Tops, Filter
 from blacklisting import BlackList, WhiteList
@@ -21,45 +19,45 @@ from ktheaders import tickersOriginalHeaders, tickersCustomHeaders, tickerNumeri
 from config import quoteAssets
 
 
-def getOpenOrders():
+# def getOpenOrders():
 
-  openMarkets = []
+#   openMarkets = []
 
-  response, submitFlag = Account.OpenOrders()
+#   response, submitFlag = BinanceAccount.OpenOrders()
 
-  if submitFlag:
+#   if submitFlag:
 
-    for order in response:
+#     for order in response:
 
-        openMarkets.append(order['symbol'])
+#         openMarkets.append(order['symbol'])
 
-  else:
+#   else:
 
-    print('log: Could not connect to binance API to get open orders => ', response)
+#     print('log: Could not connect to binance API to get open orders => ', response)
 
-  return openMarkets
+#   return openMarkets
 
-def removeMarketIfOrderIsOpen(currentAssets):
+# def removeMarketIfOrderIsOpen(currentAssets):
 
-  openMarkets = getOpenOrders()
+#   openMarkets = getOpenOrders()
 
-  if openMarkets:
+#   if openMarkets:
 
-    for market in openMarkets:
+#     for market in openMarkets:
 
-      if market in currentAssets[0]:
+#       if market in currentAssets[0]:
 
-        idx = currentAssets[0].index(market)
+#         idx = currentAssets[0].index(market)
 
-        listsInCurrentAssets = len(currentAssets)
+#         listsInCurrentAssets = len(currentAssets)
 
-        for n in range(0, listsInCurrentAssets):
+#         for n in range(0, listsInCurrentAssets):
 
-          del currentAssets[n][idx]
+#           del currentAssets[n][idx]
 
-        print('log: Market removed by Open Orders: ' + market)
+#         print('log: Market removed by Open Orders: ' + market)
 
-  return currentAssets
+#   return currentAssets
 
 def sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange):
 
@@ -105,72 +103,95 @@ def consolidateInformationAndSaveNewSniffers(avgChange):
 
 class TopFinder(object):
 
-  def Explore(saveNewSniffers = True):
+  # def ConstructTickersDf():
+
+  #   response, submit = Binance.GetTickers24() 
+
+  #   if submit:
+
+  #     df = DataFrame.Construct(response,
+  #                              tickersOriginalHeaders, 
+  #                              tickersCustomHeaders,
+  #                              tickerNumericHeaders
+  #                             )
+
+  #     df = DataFrame.NormPrices(df)
+
+  #     return df, submit
+
+  #   print(Stamp.CurrentISO() + ' ' + response + ' ' + '@TopFoinder.ConstructTickerDf')
+
+  #   return response, submit
+
+  def Explore(df, saveNewSniffers = True):
 
     topData = JsonObjects.Load('top')
 
     currentAssets = []
 
-    response, submitFlag = Binance.GetTickers24() 
+    # response, submitFlag = Binance.GetTickers24() 
 
-    if submitFlag:
+    # if submitFlag:
 
-      df = DataFrame.Construct(
-                            response,
-                            tickersOriginalHeaders, 
-                            tickersCustomHeaders,
-                            tickerNumericHeaders
-                            )
+    #   df = DataFrame.Construct(
+    #                             response,
+    #                             tickersOriginalHeaders, 
+    #                             tickersCustomHeaders,
+    #                             tickerNumericHeaders
+    #                           )
 
-      df = DataFrame.NormPrices(df)
+    # df = DataFrame.NormPrices(df)
 
-      avgChange = df[LBL.pChP].mean()
+    avgChange = df[LBL.pChP].mean()
 
-      blkMarkets = BlackList.Read()
+    blkMarkets = BlackList.Read()
 
-      blkObject = BlackList.ObjectData()
+    blkObject = BlackList.ObjectData()
 
-      whtMarkets = WhiteList.Read()
+    whtMarkets = WhiteList.Read()
 
-      # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
-      currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
+    # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
+    currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
 
-      if currentAssets:
+    if currentAssets:
 
-        newBlkItemFlag, ageVerification = Tops.Classify(currentAssets, blkMarkets, blkObject, whtMarkets)
+      newBlkItemFlag, ageVerification = Tops.Classify(currentAssets, blkMarkets, blkObject, whtMarkets)
 
-        if ageVerification:
+      if ageVerification:
 
-          if newBlkItemFlag:
+        if newBlkItemFlag:
 
-            blkMarkets = BlackList.Read()
+          blkMarkets = BlackList.Read()
 
-          blkMarkets = BlackList.IncludePermanentBlkMarkets(blkMarkets)
+        blkMarkets = BlackList.IncludePermanentBlkMarkets(blkMarkets)
 
-          blkMarkets = BlackList.RemoveTemporaryWhtMarkets(blkMarkets)
+        blkMarkets = BlackList.RemoveTemporaryWhtMarkets(blkMarkets)
 
-          # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
-          currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
+        # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
+        currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
 
-          TopObject.Dump(topData, currentAssets)
+        TopObject.Dump(topData, currentAssets)
 
-          if saveNewSniffers:
+        if saveNewSniffers:
 
-            consolidateInformationAndSaveNewSniffers(avgChange)
+          consolidateInformationAndSaveNewSniffers(avgChange)
 
-      else:
+    # else:
 
-        message = Notify.SetMessage(['No new top markets to process after filter'])
+    #   message = Notify.SetMessage(['No new top markets to process after filter'])
 
-        Notify.Send(message)
+    #   Notify.Send(message)
 
-    else:
+    # else:
 
-      message = Notify.SetMessage(['Could not connect to Binance API to get 24h tickers'])
+    #   message = Notify.SetMessage(['Could not connect to Binance API to get 24h tickers'])
 
-      Notify.Send(message)
+    #   Notify.Send(message)
+
 
 if __name__ == "__main__":
 
-  TopFinder.Explore()
+  df, submit = TopFinder.ConstructTickersDf()
+
+  submit and TopFinder.Explore(df)
 
