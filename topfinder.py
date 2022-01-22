@@ -103,44 +103,11 @@ def consolidateInformationAndSaveNewSniffers(avgChange):
 
 class TopFinder(object):
 
-  # def ConstructTickersDf():
-
-  #   response, submit = Binance.GetTickers24() 
-
-  #   if submit:
-
-  #     df = DataFrame.Construct(response,
-  #                              tickersOriginalHeaders, 
-  #                              tickersCustomHeaders,
-  #                              tickerNumericHeaders
-  #                             )
-
-  #     df = DataFrame.NormPrices(df)
-
-  #     return df, submit
-
-  #   print(Stamp.CurrentISO() + ' ' + response + ' ' + '@TopFoinder.ConstructTickerDf')
-
-  #   return response, submit
-
   def Explore(df, saveNewSniffers = True):
 
     topData = JsonObjects.Load('top')
 
     currentAssets = []
-
-    # response, submitFlag = Binance.GetTickers24() 
-
-    # if submitFlag:
-
-    #   df = DataFrame.Construct(
-    #                             response,
-    #                             tickersOriginalHeaders, 
-    #                             tickersCustomHeaders,
-    #                             tickerNumericHeaders
-    #                           )
-
-    # df = DataFrame.NormPrices(df)
 
     avgChange = df[LBL.pChP].mean()
 
