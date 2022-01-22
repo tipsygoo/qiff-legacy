@@ -19,41 +19,41 @@ from sniffexchangeFunctions import SniffExchangeUpdate
 from config import quoteAssets
 
 
-def sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange):
+# def sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange):
 
-  for market, percentChange in zip(topMarkets, topPercentChange):
+#   for market, percentChange in zip(topMarkets, topPercentChange):
 
-    sniffData = Sniff.Construct(market)
+#     sniffData = Sniff.Construct(market)
 
-    filters = Exchange.ParseFilters(market, exInfo)
+#     filters = Exchange.ParseFilters(market, exInfo)
 
-    precisions = Exchange.ParsePrecisions(market, exInfo)
+#     precisions = Exchange.ParsePrecisions(market, exInfo)
 
-    sniffData[market] = SniffExchangeUpdate.Filters(sniffData[market], filters)
+#     sniffData[market] = SniffExchangeUpdate.Filters(sniffData[market], filters)
 
-    sniffData[market] = SniffExchangeUpdate.Precisions(sniffData[market], precisions)
+#     sniffData[market] = SniffExchangeUpdate.Precisions(sniffData[market], precisions)
 
-    sniffData[market] = Sniff.SetAvgChange(sniffData[market], round(avgChange, 4))
+#     sniffData[market] = Sniff.SetAvgChange(sniffData[market], round(avgChange, 4))
 
-    sniffData[market] = Sniff.SetMarketChange(sniffData[market], round(percentChange, 4))
+#     sniffData[market] = Sniff.SetMarketChange(sniffData[market], round(percentChange, 4))
 
-    Sniff.Save(sniffData, market)
+#     Sniff.Save(sniffData, market)
 
-def consolidateInformationAndSaveNewSniffers(avgChange):
+# def consolidateInformationAndSaveNewSniffers(avgChange):
 
-  exInfo = Exchange.ReadInfo()
+#   exInfo = Exchange.ReadInfo()
 
-  topMarkets = TopObject.GetMarketsList()
+#   topMarkets = TopObject.GetMarketsList()
 
-  topPercentChange = TopObject.GetMarketsPercentChange()
+#   topPercentChange = TopObject.GetMarketsPercentChange()
 
-  activeSniffers = Sniff.GetList()
+#   activeSniffers = Sniff.GetList()
 
-  topMarkets, topPercentChange = Tops.RemoveActiveSniffersFromTopMarkets(activeSniffers, topMarkets, topPercentChange)
+#   topMarkets, topPercentChange = Tops.RemoveActiveSniffersFromTopMarkets(activeSniffers, topMarkets, topPercentChange)
 
-  if topMarkets: 
+#   if topMarkets: 
 
-    sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange)
+#     sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange)
 
   # else:
 
@@ -61,21 +61,65 @@ def consolidateInformationAndSaveNewSniffers(avgChange):
 
   #   Notify.Send(message)
 
-class TopFinder(object):
+def controlListsData():
 
-  def Explore(df, saveNewSniffers = True):
+  blkMarkets = BlackList.Read()
+
+  blkObject = BlackList.ObjectData()
+
+  whtMarkets = WhiteList.Read()
+
+  return blkMarkets, blkObject, whtMarkets
+
+def processBlackMarkets(blackMarkets, newBlackItemFlag):
+
+  blkMarkets = BlackList.Read() if newBlackItemFlag else blackMarkets
+
+  blkMarkets = BlackList.IncludePermanentBlkMarkets(blkMarkets)
+
+  blkMarkets = BlackList.RemoveTemporaryWhtMarkets(blkMarkets)
+
+  return blkMarkets
+
+
+class ProcessSniffFiles():
+
+  def RemoveActiveSniffers():
+
+    topMarkets = TopObject.GetMarketsList()
+
+    topPercentChange = TopObject.GetMarketsPercentChange()
+
+    activeSniffers = Sniff.GetList()
+
+    topMarkets, topPercentChange = Tops.RemoveActiveSniffersFromTopMarkets(activeSniffers, topMarkets, topPercentChange)
+
+    return topMarkets, topPercentChange
+
+  def BuildAndSave(market, percentChange, filters, precisions, avgChange):
+
+    sniffData = Sniff.Construct(market)
+
+    sniffData[market] = SniffExchangeUpdate.Filters(sniffData[market], filters)
+
+    sniffData[market] = SniffExchangeUpdate.Precisions(sniffData[market], precisions)
+
+    sniffData[market] = Sniff.SetMarketChange(sniffData[market], round(percentChange, 4))
+
+    sniffData[market] = Sniff.SetAvgChange(sniffData[market], round(avgChange, 4))
+
+    Sniff.Save(sniffData, market)
+
+
+class TopFinder():
+
+  def Explore(df):
 
     topData = JsonObjects.Load('top')
 
     currentAssets = []
 
-    avgChange = df[LBL.pChP].mean()
-
-    blkMarkets = BlackList.Read()
-
-    blkObject = BlackList.ObjectData()
-
-    whtMarkets = WhiteList.Read()
+    blkMarkets, blkObject, whtMarkets = controlListsData()
 
     # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
     currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
@@ -86,22 +130,36 @@ class TopFinder(object):
 
       if ageVerification:
 
-        if newBlkItemFlag:
+        # if newBlkItemFlag:
 
-          blkMarkets = BlackList.Read()
+        #   blkMarkets = BlackList.Read()
 
-        blkMarkets = BlackList.IncludePermanentBlkMarkets(blkMarkets)
+        # blkMarkets = BlackList.IncludePermanentBlkMarkets(blkMarkets)
 
-        blkMarkets = BlackList.RemoveTemporaryWhtMarkets(blkMarkets)
+        # blkMarkets = BlackList.RemoveTemporaryWhtMarkets(blkMarkets)
 
         # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
+
+        blkMarkets = processBlackMarkets(blkMarkets, newBlkItemFlag)
+
         currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
 
         TopObject.Dump(topData, currentAssets)
 
-        if saveNewSniffers:
+        # if saveNewSniffers:
 
-          consolidateInformationAndSaveNewSniffers(avgChange)
+        topMarkets, topPercentChange = ProcessSniffFiles.RemoveActiveSniffers()
+
+        exchangeSymbols = Exchange.Symbols()
+
+        for market, percentChange in zip(topMarkets, topPercentChange):
+
+          filters = Exchange.MarketFilters(market, exchangeSymbols)
+
+          precisions = Exchange.MarketPrecisions(market, exchangeSymbols)
+
+          ProcessSniffFiles.BuildAndSave(market, percentChange, filters, precisions, avgChange = df[LBL.pChP].mean())
+        # consolidateInformationAndSaveNewSniffers(avgChange)
 
     # else:
 
@@ -116,9 +174,9 @@ class TopFinder(object):
     #   Notify.Send(message)
 
 
-if __name__ == "__main__":
+# if __name__ == "__main__":
 
-  df, submit = TopFinder.ConstructTickersDf()
+#   df, submit = TopFinder.ConstructTickersDf()
 
-  submit and TopFinder.Explore(df)
+#   submit and TopFinder.Explore(df)
 
