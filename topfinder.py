@@ -1,12 +1,12 @@
 from labels import LBL
-from notify import Notify
-from helpers import Stamp
+# from notify import Notify
+# from helpers import Stamp
 
-from dataframes import DataFrame
+# from dataframes import DataFrame
 from jsonobjects import JsonObjects
 
 from exchangeinfo import Exchange
-from binance import Binance, BinanceAccount
+# from binance import Binance, BinanceAccount
 
 from topassets import TopObject, Tops, Filter
 from blacklisting import BlackList, WhiteList
@@ -14,50 +14,10 @@ from blacklisting import BlackList, WhiteList
 from sniffFunctions import Sniff
 from sniffexchangeFunctions import SniffExchangeUpdate
 
-from ktheaders import tickersOriginalHeaders, tickersCustomHeaders, tickerNumericHeaders
+# from ktheaders import tickersOriginalHeaders, tickersCustomHeaders, tickerNumericHeaders
 
 from config import quoteAssets
 
-
-# def getOpenOrders():
-
-#   openMarkets = []
-
-#   response, submitFlag = BinanceAccount.OpenOrders()
-
-#   if submitFlag:
-
-#     for order in response:
-
-#         openMarkets.append(order['symbol'])
-
-#   else:
-
-#     print('log: Could not connect to binance API to get open orders => ', response)
-
-#   return openMarkets
-
-# def removeMarketIfOrderIsOpen(currentAssets):
-
-#   openMarkets = getOpenOrders()
-
-#   if openMarkets:
-
-#     for market in openMarkets:
-
-#       if market in currentAssets[0]:
-
-#         idx = currentAssets[0].index(market)
-
-#         listsInCurrentAssets = len(currentAssets)
-
-#         for n in range(0, listsInCurrentAssets):
-
-#           del currentAssets[n][idx]
-
-#         print('log: Market removed by Open Orders: ' + market)
-
-#   return currentAssets
 
 def sniffConstruction(topMarkets, topPercentChange, exInfo, avgChange):
 
