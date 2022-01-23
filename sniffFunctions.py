@@ -160,10 +160,6 @@ class Sniff(object):
 
     sniffList = listDir(activeSniffFolder)
 
-    # if sniffList:
-
-      # sniffList = Sniff.RemoveExtension(sniffList)
-
     sniffList = Helper.RemoveJsonExtension(sniffList)
 
     return sniffList
@@ -212,8 +208,6 @@ class Sniff(object):
 
   def Read(fileName):
 
-    # path = os.getcwd() + '/' + activeSniffFolder + '/'
-
     try:
 
       with open(activeSniffFolder + '/' + fileName) as f:
@@ -230,15 +224,9 @@ class Sniff(object):
 
   def Load(market):
 
-    # sniffersList = Sniff.GetList()
-
-    # if market in sniffersList:
-
     fileName = market + '.json'
 
     sniffJson = Sniff.Read(fileName)
-
-      # if sniffJson:
 
     return sniffJson[market] if sniffJson else False
 
