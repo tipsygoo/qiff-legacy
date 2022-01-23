@@ -8,7 +8,7 @@ from snifftradeFunctions import SniffTradeRead
 from config import simultaneousSniffers
 
 
-def marktesToSwept(markets):
+def marketsToSwept(markets):
 
   sweepMarkets = []
 
@@ -27,7 +27,7 @@ class Swiping(object):
 
   def AssignPositions(markets, nsMain):
 
-    sweepMarkets = marktesToSwept(markets)
+    sweepMarkets = marketsToSwept(markets)
 
     totalMarkets = len(sweepMarkets)
 
