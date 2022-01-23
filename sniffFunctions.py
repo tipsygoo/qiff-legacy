@@ -242,23 +242,6 @@ class Sniff(object):
 
     return sniffJson[market] if sniffJson else False
 
-
-  # def RemoveFromTopMarkets(activeSniffers, topMarkets, topPercentChange):
-
-  #   newMarkets = [] ; newPercentChange = []
-
-  #   if topMarkets:
-
-  #     for market, percentChange in zip(topMarkets, topPercentChange):
-
-  #       if market not in activeSniffers:
-
-  #         newMarkets.append(market)
-
-  #         newPercentChange.append(percentChange)
-
-  #   return newMarkets, newPercentChange
-
   def SetSummary(sniffData, condition, duration, comission, investedAmount, returnedAmount, percent):
 
     sniffData['summary']['condition'] = condition
