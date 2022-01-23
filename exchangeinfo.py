@@ -1,7 +1,49 @@
 from binance import Binance
 
-from jsonobjects import JsonObjects
+# from jsonobjects import JsonObjects
 
+from binaryfiles import saveBinary, readBinary
+
+from config import exInfoPath
+
+
+def constructRateLimitsDict(rateLimits):
+
+  limits = {}
+
+  for l in rateLimits:
+
+    limits[l['rateLimitType'] + '_' + l['interval']] = {
+      'interval' : l['interval'],
+      'intervalNum' : l['intervalNum'],
+      'limit' : l['limit']
+    }
+
+  return limits
+
+def constructPrecisionsDict(info):
+
+  precisions = {}
+
+  precisions['baseAsset'] = info['baseAssetPrecision']
+  precisions['quote'] = info['quotePrecision']
+  precisions['quoteAsset'] = info['quoteAssetPrecision']
+  precisions['baseCommission'] = info['baseCommissionPrecision']
+  precisions['quoteCommission'] = info['quoteCommissionPrecision']
+
+  return precisions
+
+def constructFlagsDict(info):
+
+  flags = {}
+
+  flags['icebergAllowed'] = info['icebergAllowed']
+  flags['ocoAllowed'] = info['ocoAllowed']
+  flags['quoteOrderQtyMarketAllowed'] = info['quoteOrderQtyMarketAllowed']
+  flags['isSpotTradingAllowed'] = info['isSpotTradingAllowed']
+  flags['isMarginTradingAllowed'] = info['isMarginTradingAllowed']
+
+  return flags
 
 def constructFilterDict(filters):
 
@@ -16,7 +58,7 @@ def constructFilterDict(filters):
         'maxPrice' : f['maxPrice'],
         'tickSize' : f['tickSize']
       }
-      
+
     elif f['filterType'] == 'PERCENT_PRICE':
 
       filterDict[f['filterType']] = {
@@ -24,7 +66,7 @@ def constructFilterDict(filters):
         'multiplierDown' : f['multiplierDown'],
         'avgPriceMins' : f['avgPriceMins']
       }
-      
+
     elif f['filterType'] == 'LOT_SIZE' or f['filterType'] == 'MARKET_LOT_SIZE':
 
       filterDict[f['filterType']] = {
@@ -32,7 +74,7 @@ def constructFilterDict(filters):
         'maxQty' : f['maxQty'],
         'stepSize' : f['stepSize']
       }
-      
+
     elif f['filterType'] == 'MIN_NOTIONAL':
 
       filterDict[f['filterType']] = {
@@ -46,7 +88,7 @@ def constructFilterDict(filters):
       filterDict[f['filterType']] = {
         'limit' : f['limit']
       }
-      
+
     elif f['filterType'] == 'MAX_NUM_ORDERS':
 
       filterDict[f['filterType']] = {
@@ -59,13 +101,50 @@ def constructFilterDict(filters):
         'maxNumAlgoOrders' : f['maxNumAlgoOrders']
       }
 
+    elif f['filterType'] == 'MAX_POSITION':
+
+      filterDict[f['filterType']] = {
+        'maxPosition' : f['maxPosition']
+      }
+
     else:
 
       filterDict[f['filterType']] = f
 
-      print('log: New exchange filter found. Configure properly @exchangeinfo\constructFilterDict')
+      print('New exchange filter found, ' + f['filterType'])
 
   return filterDict
+
+
+class ExchangeInfo():
+
+  def Exchange(exInfo):
+
+    limits = constructRateLimitsDict(exInfo['rateLimits'])
+
+    exchange = {
+      'timezone' : exInfo['timezone'],
+      'serverTime' : exInfo['serverTime'],
+      'rateLimits' : limits
+    }
+
+    return exchange
+
+  def Symbols(exInfo):
+
+    symbols = {}
+
+    for symbol in exInfo['symbols']:
+
+        symbols[symbol['symbol']] = {
+          'status' : symbol['status'],
+          'precisions' : constructPrecisionsDict(symbol),
+          'orderTypes' : symbol['orderTypes'],
+          'allowed' : constructFlagsDict(symbol),
+          'filters' : constructFilterDict(symbol['filters'])
+        }
+
+    return symbols
 
 
 class Exchange(object):
@@ -76,42 +155,73 @@ class Exchange(object):
 
     if connFlag:
 
-      if JsonObjects.Save(exInfo, 'exInfo'):
+      saveBinary(ExchangeInfo.Symbols(exInfo), exInfoPath, 'symbols')
+      saveBinary(ExchangeInfo.Exchange(exInfo), exInfoPath, 'exchange')
 
-        message = 'Exchange information updated'
+      # JsonObjects.Save(exInfo, 'exInfo')
 
-        return message
+      return 'Exchange information updated'
 
-    message = '<i>Update Exchange Information Failed</i>'
+    return '<i>Update Exchange Information Failed</i>'
 
-    return message
+  def Symbols():
 
-  def ReadInfo():
+    return readBinary(exInfoPath, 'symbols')
 
-    exInfo = JsonObjects.Load('exInfo')
+  def Info():
 
-    return exInfo
+    return readBinary(exInfoPath, 'exchange')
 
-  def ParseFilters(market, exInfo):
+  def MarketFilters(market, exInfo):
 
-    for asset in exInfo['symbols']:
+    try:
 
-      if asset['symbol'] == market:
+      filters = exInfo[market]['filters']
 
-        return constructFilterDict(asset['filters'])
+      return filters
 
-  def ParsePrecisions(market, exInfo):
+    except:
 
-    for asset in exInfo['symbols']:
+      return {}
 
-      if asset['symbol'] == market:
+  def MarketPrecisions(market, exInfo):
 
-        precisions = (
-                      asset['baseAssetPrecision'],
-                      asset['quotePrecision'], 
-                      asset['baseCommissionPrecision'],
-                      asset['quoteCommissionPrecision']
-                    )
+    try:
 
-        return precisions
+      precisions = exInfo[market]['precisions']
+
+      return precisions
+
+    except:
+
+      return {}
+
+  # def ReadInfo():
+
+  #   exInfo = JsonObjects.Load('exInfo')
+
+  #   return exInfo
+
+  # def ParseFilters(market, exInfo):
+
+  #   for asset in exInfo['symbols']:
+
+  #     if asset['symbol'] == market:
+
+  #       return constructFilterDict(asset['filters'])
+
+  # def ParsePrecisions(market, exInfo):
+
+  #   for asset in exInfo['symbols']:
+
+  #     if asset['symbol'] == market:
+
+  #       precisions = (
+  #                     asset['baseAssetPrecision'],
+  #                     asset['quotePrecision'], 
+  #                     asset['baseCommissionPrecision'],
+  #                     asset['quoteCommissionPrecision']
+  #                   )
+
+  #       return precisions
 
