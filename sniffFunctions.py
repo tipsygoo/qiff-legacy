@@ -1,9 +1,7 @@
 import os
 import json
 
-from helpers import Stamp
-
-from formatting import Text
+from helpers import Helper, Stamp
 
 from filemanager import listDir
 
@@ -158,23 +156,15 @@ class Sniff(object):
 
     return sniff
 
-  def RemoveExtension(sniffers):
-
-    newSniffer = []
-
-    for sniff in sniffers:
-
-      newSniffer.append("".join(list(sniff)[:-5]))
-
-    return newSniffer
-
-  def GetList(removeExtension = True):
+  def GetList():
 
     sniffList = listDir(activeSniffFolder)
 
-    if removeExtension and sniffList:
+    # if sniffList:
 
-      sniffList = Sniff.RemoveExtension(sniffList)
+      # sniffList = Sniff.RemoveExtension(sniffList)
+
+    sniffList = Helper.RemoveJsonExtension(sniffList)
 
     return sniffList
 
@@ -196,8 +186,7 @@ class Sniff(object):
 
     except Exception as e:
 
-      print('error: Could not save sniff, ' + market)
-      print(Text.RED + 'error: ' + Text.BOLD + str(e) + Text.END)
+      print('Could not save sniff, ' + market, str(e))
 
       return False
 
@@ -219,16 +208,15 @@ class Sniff(object):
 
     except Exception as e:
 
-      print(Text.RED + 'error: Sniff data not saved: ' + market + Text.END)
-      print(str(e))
+      print('Sniff data not saved: ' + market, str(e))
 
   def Read(fileName):
 
-    path = os.getcwd() + '/' + activeSniffFolder + '/'
+    # path = os.getcwd() + '/' + activeSniffFolder + '/'
 
     try:
 
-      with open(path + fileName) as f:
+      with open(activeSniffFolder + '/' + fileName) as f:
 
         jsonData = json.load(f)
 
@@ -236,26 +224,24 @@ class Sniff(object):
 
     except Exception as e:
 
-      print(Text.RED + 'error: Could not open sniff file => ' + fileName + Text.END)
-      print(Text.RED + 'error: ' + str(e) + Text.END)
+      print('error: Could not open sniff file => ' + fileName, str(e))
 
       return False
 
   def Load(market):
 
-    sniffersList = Sniff.GetList(False)
+    # sniffersList = Sniff.GetList()
+
+    # if market in sniffersList:
 
     fileName = market + '.json'
 
-    if fileName in sniffersList:
+    sniffJson = Sniff.Read(fileName)
 
-      sniffJson = Sniff.Read(fileName)
+      # if sniffJson:
 
-      if sniffJson:
+    return sniffJson[market] if sniffJson else False
 
-        return sniffJson[market]
-
-    return False
 
   # def RemoveFromTopMarkets(activeSniffers, topMarkets, topPercentChange):
 
