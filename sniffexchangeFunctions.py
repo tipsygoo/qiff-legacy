@@ -8,21 +8,16 @@ class SniffExchangeUpdate(object):
 
   def Precisions(sniffData, precisions):
 
-    sniffData['exchange']['precisions']['baseAsset'] = precisions[0]
-    
-    sniffData['exchange']['precisions']['quoteAsset'] = precisions[1]
-    
-    sniffData['exchange']['precisions']['baseCommission'] = precisions[2]
-    
-    sniffData['exchange']['precisions']['quoteCommission'] = precisions[3]
+    sniffData['exchange']['precisions'] = precisions
 
     return sniffData
 
+
 class SniffExchangeRead(object):
 
-  def Filters(sniffData, f):
+  def Filters(sniffData, filter):
 
     filters = sniffData['exchange']['filters']
 
-    return filters[f]
+    return filters[filter]
 
