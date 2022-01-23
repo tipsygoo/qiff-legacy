@@ -1,4 +1,4 @@
-import os
+# import os
 import json
 
 from helpers import Helper, Stamp
@@ -11,10 +11,7 @@ from config import activeSniffFolder, allIntervals
 from config import baseMarket, baseIntervals
 
 
-class Sniff(object):
-
-  def __init__(self):
-    pass
+class Sniff():
 
   def Construct(market):
 
@@ -60,12 +57,12 @@ class Sniff(object):
     for interval in allIntervals:
 
       intervalDict[interval] = {
-                                  'max' : -1, 
-                                  'min' : -1,
-                                  'indicators' : indicatorsDict,
-                                  'sentiment' : sentiment,
-                                  'normalization' : normDict
-                                }
+                                'max' : -1, 
+                                'min' : -1,
+                                'indicators' : indicatorsDict,
+                                'sentiment' : sentiment,
+                                'normalization' : normDict
+                               }
 
     sniff = { market : {
                         'time_created' : Stamp.Create(), 
@@ -74,13 +71,13 @@ class Sniff(object):
                         'change' : 0,
                         'swiping_position' : -1,
                         'exchange' : {
-                                      'precisions' : {
-                                                      'baseAsset' : 'NaN',
-                                                      'quoteAsset' : 'NaN',
-                                                      'baseCommission' : 'NaN',
-                                                      'quoteCommission' : 'NaN'
-                                                    },
-                                      'filters' : []
+                                      # 'precisions' : {},
+                                                    #   'baseAsset' : 'NaN',
+                                                    #   'quoteAsset' : 'NaN',
+                                                    #   'baseCommission' : 'NaN',
+                                                    #   'quoteCommission' : 'NaN'
+                                                    # },
+                                      # 'filters' : {}
                                      },
                         'base_data' : {
                                         'market' : baseMarket,
@@ -166,39 +163,43 @@ class Sniff(object):
 
   def Save(sniff, market):
 
-    path = os.getcwd() + '/' + activeSniffFolder + '/'
+    # path = os.getcwd() + '/' + activeSniffFolder + '/'
 
     filename = market + '.json'
 
+    dump = json.dumps(sniff)
+
     try:
 
-      dump = json.dumps(sniff)
+      # dump = json.dumps(sniff)
 
-      with open( path + filename, 'w' ) as f:
+      with open(activeSniffFolder + '/' + filename, 'w') as f:
 
         f.write(dump)
 
-        return True
+        # return True
 
     except Exception as e:
 
       print('Could not save sniff, ' + market, str(e))
 
-      return False
+      # return False
 
   def SaveData(sniffData, market):
 
-    path = os.getcwd() + '/' + activeSniffFolder + '/'
+    # path = os.getcwd() + '/' + activeSniffFolder + '/'
 
     filename = market + '.json'
 
     jsonSniffer = { market : sniffData }
 
+    dump = json.dumps(jsonSniffer)
+
     try:
 
-      dump = json.dumps(jsonSniffer)
+      # dump = json.dumps(jsonSniffer)
 
-      with open(path + filename, 'w') as f:
+      with open(activeSniffFolder + '/' + filename, 'w') as f:
 
         f.write(dump)
 
