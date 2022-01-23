@@ -1,7 +1,5 @@
 from binance import Binance
 
-# from jsonobjects import JsonObjects
-
 from binaryfiles import saveBinary, readBinary
 
 from config import exInfoPath
@@ -158,8 +156,6 @@ class Exchange(object):
       saveBinary(ExchangeInfo.Symbols(exInfo), exInfoPath, 'symbols')
       saveBinary(ExchangeInfo.Exchange(exInfo), exInfoPath, 'exchange')
 
-      # JsonObjects.Save(exInfo, 'exInfo')
-
       return 'Exchange information updated'
 
     return '<i>Update Exchange Information Failed</i>'
@@ -195,33 +191,4 @@ class Exchange(object):
     except:
 
       return {}
-
-  # def ReadInfo():
-
-  #   exInfo = JsonObjects.Load('exInfo')
-
-  #   return exInfo
-
-  # def ParseFilters(market, exInfo):
-
-  #   for asset in exInfo['symbols']:
-
-  #     if asset['symbol'] == market:
-
-  #       return constructFilterDict(asset['filters'])
-
-  # def ParsePrecisions(market, exInfo):
-
-  #   for asset in exInfo['symbols']:
-
-  #     if asset['symbol'] == market:
-
-  #       precisions = (
-  #                     asset['baseAssetPrecision'],
-  #                     asset['quotePrecision'], 
-  #                     asset['baseCommissionPrecision'],
-  #                     asset['quoteCommissionPrecision']
-  #                   )
-
-  #       return precisions
 
