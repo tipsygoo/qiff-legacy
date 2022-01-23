@@ -1,4 +1,3 @@
-# import os
 import json
 
 from helpers import Helper, Stamp
@@ -70,15 +69,7 @@ class Sniff():
                         'avg_change' : 0,
                         'change' : 0,
                         'swiping_position' : -1,
-                        'exchange' : {
-                                      # 'precisions' : {},
-                                                    #   'baseAsset' : 'NaN',
-                                                    #   'quoteAsset' : 'NaN',
-                                                    #   'baseCommission' : 'NaN',
-                                                    #   'quoteCommission' : 'NaN'
-                                                    # },
-                                      # 'filters' : {}
-                                     },
+                        'exchange' : {},
                         'base_data' : {
                                         'market' : baseMarket,
                                         'updated_on' : baseData['updated_on'] ,
@@ -163,31 +154,21 @@ class Sniff():
 
   def Save(sniff, market):
 
-    # path = os.getcwd() + '/' + activeSniffFolder + '/'
-
     filename = market + '.json'
 
     dump = json.dumps(sniff)
 
     try:
 
-      # dump = json.dumps(sniff)
-
       with open(activeSniffFolder + '/' + filename, 'w') as f:
 
         f.write(dump)
 
-        # return True
-
     except Exception as e:
 
-      print('Could not save sniff, ' + market, str(e))
-
-      # return False
+      print('Sniff file not saved: ' + filename, str(e))
 
   def SaveData(sniffData, market):
-
-    # path = os.getcwd() + '/' + activeSniffFolder + '/'
 
     filename = market + '.json'
 
@@ -197,15 +178,13 @@ class Sniff():
 
     try:
 
-      # dump = json.dumps(jsonSniffer)
-
       with open(activeSniffFolder + '/' + filename, 'w') as f:
 
         f.write(dump)
 
     except Exception as e:
 
-      print('Sniff data not saved: ' + market, str(e))
+      print('Sniff data not saved: ' + filename, str(e))
 
   def Read(fileName):
 
