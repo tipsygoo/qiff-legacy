@@ -158,9 +158,9 @@ class Helper(object):
 
     return params
 
-  def GetQuoteAsset(market):
+  def GetQuoteAsset(market, quoteAssets = quoteAssets):
 
-    for quoteAsset in quoteAssets :
+    for quoteAsset in quoteAssets:
 
       idx = len(quoteAsset)
 
@@ -170,7 +170,7 @@ class Helper(object):
 
     return False
 
-  def GetBaseAsset(market):
+  def GetBaseAsset(market, quoteAssets = quoteAssets):
 
     for quoteAsset in quoteAssets:
 
