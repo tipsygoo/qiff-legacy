@@ -212,3 +212,23 @@ class Helper(object):
 
     return ''
 
+  def IsTradable(market, exInfo):
+
+    try:
+
+      return True if exInfo[market]['status'] == 'TRADING' else False
+
+    except:
+
+      return False
+
+  def RemoveJsonExtension(filesList):
+
+    newList = []
+
+    for file in filesList:
+
+      newList.append(''.join(list(file)[:-5]))
+
+    return newList
+
