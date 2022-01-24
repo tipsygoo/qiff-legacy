@@ -2,6 +2,7 @@ from config import sMODE
 
 from trade import Trade
 
+from snifforderFunctions import SniffOrderRead
 from snifftradeFunctions import SniffTradeRead
 
 from apinotifications import FilterNotification, RejectionNotification, SubmitFailureNotification
@@ -11,7 +12,7 @@ class Handle(object):
 
   def TradeParams(sniff, ns):
 
-    buyStatus, sellStatus = Trade.BuySellStatus(sniff.data)
+    buyStatus = SniffOrderRead.BuyOrderStatus(sniff.data)
 
     if buyStatus == 1:
 
@@ -27,7 +28,7 @@ class Handle(object):
 
       RejectionNotification.BuyOrder(sniff.market, sniff.data)
 
-      Trade.WrapUp(sniff, ns, 'apirejected')
+      Trade.WrapUp(sniff, ns, 'rejected')
 
     elif sellStatus == 4:
 
