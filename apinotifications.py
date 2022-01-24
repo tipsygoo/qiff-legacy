@@ -35,6 +35,7 @@ class FilterNotification(object):
 
       Sniff.SaveData(sniffData, market)
 
+
 class RejectionNotification(object):
 
   def BuyOrder(market, sniffData):
@@ -73,6 +74,7 @@ class RejectionNotification(object):
                                 ])
 
     Notify.Send(message)
+
 
 class SubmitFailureNotification(object):
 
