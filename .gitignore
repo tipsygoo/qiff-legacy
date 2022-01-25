@@ -6,6 +6,7 @@ bin/models/
 bin/exinfo/
 
 jsonobjects/
+signals/
 sniffers/
 tools/
 training/
