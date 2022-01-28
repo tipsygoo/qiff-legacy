@@ -67,10 +67,6 @@ class Message():
 
   def CreateSniffTicket(market, percent, duration):
 
-    # footer =  Text.NEWLINE + \
-    #           Text.NEWLINE + '<i>' + 'v' + VERSION + '</i>' + \
-    #           Text.NEWLINE + '<i>' + Stamp.ToNotify() + '</i>'
-
     message = 'Market: ' + market + Text.NEWLINE + \
               'Percent: ' + percent + '%' + Text.NEWLINE + \
               'Duration: ' + duration + \
@@ -94,58 +90,11 @@ class Notify(object):
 
     Message.Submit(message, NOTIFICATION_BOT_TOKEN, NOTIFICATION_CHAT_ID)
 
-    # http = urllib3.PoolManager(cert_reqs='CERT_REQUIRED', ca_certs = certifi.where())
-
-    # url = telegramAPI + '/bot' + NOTIFICATION_BOT_TOKEN + '/'
-    # sendUrl = url + 'sendMessage?'
-    # encoded_args = urlencode({'chat_id': NOTIFICATION_CHAT_ID, 'parse_mode' : parseMode, 'text' : message})
-    # url = sendUrl + encoded_args
-
-    # try:
-
-    #   timeout = urllib3.Timeout(connect = connectTimeOut, read = readTimeOut)
-
-    #   requestResponse = http.request('POST', url, timeout = timeout)
-
-    #   if requestResponse.status != 200: 
-
-    #     jsonRequestResponse = json.loads(requestResponse.data.decode('utf-8'))
-
-    #     print('error: Telegram API error: ' + jsonRequestResponse)
-
-    # except Exception as e:
-
-    #   print(str(e))
-    #   print(message)
-
   def Ticket(market, percent, duration):
 
     message = Message.CreateSniffTicket(market, percent, duration)
 
     Message.Submit(message, TICKETS_BOT_TOKEN, TICKETS_CHAT_ID)
-
-    # http = urllib3.PoolManager(cert_reqs='CERT_REQUIRED', ca_certs = certifi.where())
-
-    # url = telegramAPI + '/bot' + TICKETS_BOT_TOKEN + '/'
-    # sendUrl = url + 'sendMessage?'
-    # encoded_args = urlencode({'chat_id': TICKETS_CHAT_ID, 'parse_mode' : parseMode, 'text' : message})
-    # url = sendUrl + encoded_args
-
-    # try:
-
-    #   timeout = urllib3.Timeout(connect = connectTimeOut, read = readTimeOut)
-
-    #   requestResponse = http.request('POST', url, timeout = timeout)
-
-    #   if requestResponse.status != 200: 
-
-    #     jsonRequestResponse = json.loads(requestResponse.data.decode('utf-8'))
-
-    #     print('error: Telegram API error: ' + jsonRequestResponse)
-
-    # except Exception as e:
-
-    #   print(str(e), message)
 
   def SignalTicket(signalPair, percent, duration):
 
@@ -153,14 +102,7 @@ class Notify(object):
 
     Message.Submit(message, DVG_TICKETS_BOT_TOKEN, DVG_TICKETS_CHAT_ID)
 
-  def SetMessage(lines): 
-
-    # header = '<b>{} v{}</b>'.format(NAME, VERSION) + Text.NEWLINE + \
-    #          '<b>' + Stamp.ToNotify() + '</b>' + Text.NEWLINE
-
-    # footer = Text.NEWLINE + \
-    #          Text.NEWLINE + '<i>' + 'v' + VERSION + '</i>' + \
-    #          Text.NEWLINE + '<i>' + Stamp.ToNotify() + '</i>'
+  def SetMessage(lines):
 
     message = ''
 
