@@ -78,6 +78,13 @@ class Binance(object):
 
     return Binance.SubmitRequest(url, method = 'GET')
 
+  def OrderBook(market, limit = False):
+
+    url = binanceBaseEndpoint + binanceAPI + '/depth?symbol=' + market
+
+    url = url if not limit else url + '&limit=' + str(limit)
+
+    return Binance.SubmitRequest(url, method = 'GET')
 
 class BinanceAccount(object):
 
