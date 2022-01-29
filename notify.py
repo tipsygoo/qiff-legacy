@@ -15,10 +15,13 @@ from providers import NOTIFICATION_BOT_TOKEN, NOTIFICATION_CHAT_ID
 from connections import telegramAPI, parseMode, readTimeOut, connectTimeOut
 
 
-footer =  Text.NEWLINE + \
-          Text.NEWLINE + '<i>' + 'v' + VERSION + '</i>' + \
-          Text.NEWLINE + '<i>' + Stamp.ToNotify() + '</i>'
+def footer(datetime):
 
+  footer = Text.NEWLINE + \
+           Text.NEWLINE + '<i>' + 'v' + VERSION + '</i>' + \
+           Text.NEWLINE + '<i>' + datetime + '</i>'
+
+  return footer
 
 class Message():
 
@@ -61,7 +64,7 @@ class Message():
 
         message = message + lines[l]
 
-    message = message + footer
+    message = message + footer(Stamp.ToNotify())
 
     return message
 
@@ -70,7 +73,7 @@ class Message():
     message = 'Market: ' + market + Text.NEWLINE + \
               'Percent: ' + percent + '%' + Text.NEWLINE + \
               'Duration: ' + duration + \
-              footer
+              footer(Stamp.ToNotify())
 
     return message
 
@@ -79,7 +82,7 @@ class Message():
     message = 'Signal: ' + signalPair + Text.NEWLINE + \
               'Duration: ' + duration + Text.NEWLINE + \
               'Profit: ' + profit + '%' + \
-              footer
+              footer(Stamp.ToNotify())
 
     return message
 
@@ -118,6 +121,6 @@ class Notify(object):
 
           message = message + lines[n]
 
-    message = message + footer
+    message = message + footer(Stamp.ToNotify())
 
     return message
