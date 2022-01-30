@@ -61,7 +61,7 @@ class Trade(object):
     if SniffTradeRead.Status(sniffData) < 2:
 
       return round(quantity, decimals)
-    
+
     else:
 
       return Helper.Truncate(quantity, decimals)
@@ -218,7 +218,7 @@ class Trade(object):
                                                                         f'{returnedAmount:.8f}',
                                                                         f'{percent:.2f}'
                                   )
-    
+
     elif buyStatus == 3:
 
       condition = 'FRAGMENTED'
@@ -241,7 +241,7 @@ class Trade(object):
       condition = 'SOURCELESS'
 
       sniffData = Sniff.SetSummaryCondition(sniffData, condition)
-    
+
     return sniffData
 
   def Finalize(sniffData, rt_df):
