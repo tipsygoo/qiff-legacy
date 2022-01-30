@@ -99,7 +99,7 @@ class Order(object):
     elif status == 'CANCELED':
 
       if currentStatus == 9:
-      
+
         sniffData = SniffOrderUpdate.OrderStatus(sniffData, -3)      ## CANCEL CONFIRMED (6)
 
       if currentStatus == 5:
@@ -111,7 +111,7 @@ class Order(object):
         sniffData = SniffOrderUpdate.OrderStatus(sniffData, 4)       ## CANCEL CONFIRMED (6)
 
     else:
-      
+
       if currentStatus == 9:
 
         sniffData = SniffOrderUpdate.OrderStatus(sniffData, -5)      ## REJECTED/EXPIRED (4)
@@ -129,16 +129,16 @@ class Order(object):
         sniffData = SniffOrderUpdate.OrderStatus(sniffData, 2)       ## REJECTED/EXPIRED (4)
 
       elif currentStatus == 1:
-        
+
         sniffData = SniffOrderUpdate.OrderStatus(sniffData, 3)       ## REJECTED/EXPIRED (4)
-    
+
     return sniffData
 
 
 class Parse(object):
 
   def OrderResponse(response):
-    
+
     orderId = response['orderId']    
     clientOrderId = response['clientOrderId']
     executedQty = response['executedQty']
@@ -216,7 +216,7 @@ class Parse(object):
       return ordertype, orderId, clientOrderId, executedQty, status, stopPrice, price
 
   def OcoOrders(response):
-    
+
     orderId = response['orderId']    
     clientOrderId = response['clientOrderId']
     price = response['price']
@@ -235,7 +235,7 @@ class ProcessResponse(object):
     orderId, clientOrderId, cmlQuoteQty, executedQty, status, orderType = Parse.OrderResponse(response)
 
     price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
-    
+
     sniffData = SniffOrderUpdate.BuyOrder(sniffData, orderType, orderId, clientOrderId, price, executedQty)
 
     sniffData = Order.UpdateBuyStatus(sniffData, status)
@@ -281,7 +281,7 @@ class ProcessResponse(object):
     cmlQuoteQty = Parse.OrderCummulativeQuoteQty(response)
 
     price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
-    
+
     sniffData = SniffOrderUpdate.SellOrderPrice(sniffData, price)
 
     sniffData = SniffOrderUpdate.SellOrderLimitQty(sniffData, executedQty)
@@ -331,7 +331,7 @@ class ProcessResponse(object):
                                                     )
 
         limitStatus = status
-      
+
       else:
 
         ordertype, orderId, clientOrderId, executedQty, status, stopPrice, price = Parse.OcoReport(report)
@@ -370,7 +370,7 @@ class ProcessResponse(object):
       orderId, clientOrderId, price, cmlQuoteQty, executedQty, status, orderType = Parse.OcoOrders(response)
 
       if status == 'FILLED':
-        
+
         price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
       if orderType != 'STOP_LOSS_LIMIT':
