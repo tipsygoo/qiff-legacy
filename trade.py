@@ -1,3 +1,5 @@
+import math
+
 from notify import Notify
 
 from klines import GetValue
@@ -50,9 +52,11 @@ class Trade(object):
 
     stepSize = float(LOT_SIZE['stepSize'])
 
-    ref = str(int(1/stepSize))
+    # ref = str(int(1/stepSize))
+    inverseStep = str(math.ceil(1/stepSize))
 
-    decimals = len(ref) - 1
+    # decimals = len(ref) - 1
+    decimals = len(inverseStep) - 1
 
     ##
     # Truncate quantity for open orders in case LOT_SIZE is updated by the Exchange
