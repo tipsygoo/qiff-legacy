@@ -52,10 +52,8 @@ class Trade(object):
 
     stepSize = float(LOT_SIZE['stepSize'])
 
-    # ref = str(int(1/stepSize))
     inverseStep = str(math.ceil(1/stepSize))
 
-    # decimals = len(ref) - 1
     decimals = len(inverseStep) - 1
 
     ##
