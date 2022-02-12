@@ -48,8 +48,8 @@ permanentBlkList = [
                     'XRPBNB', 'XRPUSDT', 'XRPBTC', 'XRPETH',
                     'TRXBNB', 'TRXUSDT', 'TRXBTC', 'TRXETH',
                     'JSTBNB', 'JSTUSDT', 'JSTBTC', 'JSTETH',
-                    # 'DOGEBNB', 'DOGEUSDT', 'DOGEBTC', 'DOGEETH',
-                    # 'SHIBBNB', 'SHIBUSDT', 'SHIBBTC', 'SHIBETH',
+                    'DOGEBNB', 'DOGEUSDT', 'DOGEBTC', 'DOGEETH',
+                    'SHIBBNB', 'SHIBUSDT', 'SHIBBTC', 'SHIBETH',
                     'RUNEBNB', 'RUNEUSDT', 'RUNEBTC', 'RUNEETH',
 
                     'ADABNB', 'ADAUSDT', 'ADABTC', 'ADAETH',         # ASSETS IN LENDING
@@ -62,7 +62,7 @@ permanentBlkList = [
                     'DASHBNB', 'DASHUSDT', 'DASHBTC', 'DASHETH',
 
                     'ETHBNB', 'ETHUSDT', 'ETHBTC',
-                    'BETHETH'
+                    'BETHETH', 'HEGICETH'
                    ]
 
 temporaryWhtList = []
