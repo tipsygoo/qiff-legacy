@@ -194,7 +194,7 @@ class TradeBotSubProcess(object):
         stream = WSFunction.CreateStream(markets)
         ws_p = SubProcess.GetStream([stream, sniffsDict, nsMain])
 
-        print(Text.BLUE + 'debug: ' + Text.BOLD + str(Stamp.ToISO(current=True)) + Text.END)
+        print(Text.BLUE + 'debug: ' + Text.BOLD + str(Stamp.CurrentISO()) + Text.END)
         print(Text.BLUE + 'debug: Strategy executing' + Text.END)
         print(Text.BLUE + 'debug: Sniff Dict len => ' + str(len(sniffsDict)) + Text.END)
 
@@ -282,7 +282,7 @@ def main(arg):
   strategy_p.join()
 #   checkNewSniff_p.join()
 
-  print(Text.PURPLE + 'log: MAIN finished {}'.format(Stamp.ToISO(current=True)) + Text.END)
+  print(Text.PURPLE + 'log: MAIN finished {}'.format(Stamp.CurrentISO()) + Text.END)
 
 if __name__ == "__main__":
 
