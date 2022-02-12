@@ -28,7 +28,7 @@ def marketInspection(sniff, ns):
 
   if currentStatus == 0:
 
-    prognosticator(sniff, ns)
+    prognosticator(sniff)
 
   elif currentStatus == 1:  ## PREDICTED (1)
 
@@ -50,7 +50,7 @@ def marketInspection(sniff, ns):
 
     Handle.OrderRejection(sniff, ns)
 
-def prognosticator(sniff, ns):
+def prognosticator(sniff):
 
   prediction = Oracle.PredictTrade(sniff.predictionData)
 
@@ -93,11 +93,11 @@ def setTradeParams(sniff, ns, filtersPass = True, condition = 'NaN'):
   else: 
 
     sniff.data = SniffOrderUpdate.BuyErrorLog(sniff.data, condition)
-    
+
     Handle.TradeParams(sniff, ns)
 
 def buyOrder(sniff, ns):
-    
+
   quantity = SniffTradeRead.Quantity(sniff.data)
 
   if bMODE == 'MARKET':

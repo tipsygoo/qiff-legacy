@@ -28,7 +28,7 @@ def marketInspection(sniff, ns):
 
   if currentStatus == 0:
 
-    prognosticator(sniff, ns)
+    prognosticator(sniff)
 
   elif currentStatus == 1:  ## PREDICTED (1)
 
@@ -50,7 +50,7 @@ def marketInspection(sniff, ns):
 
     Handle.OrderRejection(sniff, ns)
 
-def prognosticator(sniff, ns):
+def prognosticator(sniff):
 
   prediction = Oracle.PredictTrade(sniff.predictionData)
 
@@ -72,7 +72,7 @@ def prognosticator(sniff, ns):
 
     sniff.data = SniffTradeUpdate.TargetExitMode(sniff.data, tradeTargetExitMode)
 
-def setTradeParams(sniff, ns):      
+def setTradeParams(sniff, ns):
 
   price, index = Digest.LastPrice(ns.df, index = True)
 
