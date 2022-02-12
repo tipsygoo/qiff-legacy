@@ -4,8 +4,7 @@ from multiprocessing import Process, Queue, Manager
 from labels import LBL
 
 from indicatorsdigest import Digest
-from indicatorsanalyze import Analyze
-from analyzemarket import AnalyzeMarket
+from analyze import AnalyzeMarket, AnalyzeIndicator
 
 from indicators import Indicators, Klines
 
@@ -46,9 +45,9 @@ class MarketIndicators(object):
 
     indicators = AnalyzeMarket.Data(df, macdDataAll)
 
-    emaRefResults = Analyze.EMAReference(df)
+    emaRefResults = AnalyzeIndicator.EMAReference(df)
 
-    emaSupportResults = Analyze.EMASupport(df, emaRefResults[0], macdDataAll)
+    emaSupportResults = AnalyzeIndicator.EMASupport(df, emaRefResults[0], macdDataAll)
 
     marketSentiment = AnalyzeMarket.Sentiment(df, macdDataAll, emaRefResults, emaSupportResults)
 
