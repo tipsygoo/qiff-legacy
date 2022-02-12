@@ -1,5 +1,4 @@
 from time import sleep
-
 from datetime import datetime as dt
 
 from notify import Notify
@@ -7,7 +6,7 @@ from notify import Notify
 from blacklisting import Listings
 from exchangeinfo import Exchange
 
-from baseindicator import init
+# from baseindicator import init
 
 ##
 # 5 min wait
