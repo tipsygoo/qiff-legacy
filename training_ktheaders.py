@@ -1,3 +1,8 @@
+## __TRADE POINTS__
+
+tradePointsHeaders = ('Purchase Point', 'Purchase Price', 'Sell Point','Sell Price', 'Trail StopMargin Idx', 'Trigger', 'Percent')
+
+
 ## __TRAINING__
 
 trainingDataHeaders = (
@@ -8,9 +13,11 @@ trainingDataHeaders = (
                         'mkt%∆', 'category'
                       )
 
-## __TRADE POINTS__
-
-tradePointsHeaders = ('Purchase Point', 'Purchase Price', 'Sell Point','Sell Price', 'Trail StopMargin Idx', 'Trigger', 'Percent')
+reducedTrainingDataHeaders = (
+                              'lPrice', 'lTradeSentiment', 'lTradeLevel', 'lRSIValue', 'lRSIFlagLevel', 'lMACDCicle', 'lMACDCrossLevel', 'lMACDFlagLevel',
+                              'hPrice', 'hTradeSentiment', 'hTradeLevel', 'hRSIValue', 'hRSIFlagLevel', 'hMACDCicle', 'hMACDCrossLevel', 'hMACDFlagLevel',
+                              'category' 
+                              )
 
 ## __BACKTEST__
 
