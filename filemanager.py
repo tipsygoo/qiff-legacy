@@ -11,7 +11,7 @@ from config import activeSniffFolder, wrappedSniffFolder
 def listDir(directoryPath):
 
   try:
-  
+
     files = os.listdir(directoryPath)
 
     return files
@@ -61,7 +61,81 @@ def createRelocationFolder(market, destFolder):
   return cmdFlag, newFolderName
 
 
+class SystemCommand():
+
+  def RemoveFile(filename, sourcePath):
+
+    cmd = ['rm', filename]
+
+    cmdFlag = CMD.Call([cmd], sourcePath)
+
+    return cmdFlag
+
+  def MoveFile(filename, sourceFolder, destPath):
+
+    cmd = ['mv', '-f', filename, destPath]
+
+    cmdFlag = CMD.Call([cmd], sourceFolder)
+
+    return cmdFlag
+
+  def MakeDirectory(file, destinationPath, destFolder):
+
+    relocTimeStamp = Stamp.CurrentISO()
+
+    newFolderName = str(relocTimeStamp) + ' ' + file
+
+    cmd = ['mkdir', newFolderName]
+
+    cmdFlag = CMD.Call([cmd], destinationPath + '/' + destFolder)
+
+    return newFolderName, cmdFlag
+
 class FileHandling(object):
+
+  def RelocateFile(file, sourcePath, destPath, destFolder):
+
+    if verifyIfFileExists(destFolder, destPath):
+
+      newFolder, cmdFlag = SystemCommand.MakeDirectory(file, destPath, destFolder)
+
+      if cmdFlag:
+
+        fileName = file + '.json'
+
+        completeDestPath = '../../' + destPath + '/' + destFolder + '/' + newFolder
+
+        return True if SystemCommand.MoveFile(fileName, sourcePath, completeDestPath) else False
+
+    else:
+
+      print('Location on disk: ' + destFolder + ' does not exist' )
+
+    return False
+
+  def RemoveFile(file, sourcePath):
+
+    fileName = file + '.json'
+
+    if verifyIfFileExists(fileName, sourcePath):
+
+      return True if removeFile(fileName, sourcePath) else False
+
+    print('File not deleted: ' + file)
+
+    return False
+
+  def RemoveSwapData(file, sourcePath):
+
+    fileName = file + '.swap'
+
+    if verifyIfFileExists(fileName, sourcePath):
+
+      return True if removeFile(fileName, sourcePath) else False
+
+    print('File not deleted: ' + file)
+
+    return False
 
   def RelocateActiveSniff(market, destFolder):
 
