@@ -1,0 +1,84 @@
+import sys
+
+import pandas as pd
+
+from filemanager import listDir, verifyIfFileExists, FolderHandling
+
+from training_tool_tradepointsClass import TradePoints
+from training_tool_trainingdataClass import TrainingData
+
+from training_config import digestTrailType
+from training_config import csniffTargetFolder
+from training_config import trainingIntervals, tradeInterval
+
+
+def pathVerification(marketPath):
+
+  for trailType in digestTrailType:  
+
+    if not verifyIfFileExists(trailType, marketPath):
+
+      FolderHandling.CreateNewFolder(trailType, marketPath)
+
+def loadTrainingKlines(klinesPath):
+
+  klines = {}
+
+  for interval in trainingIntervals:
+
+    kl = 'kl' + interval
+
+    try:
+
+      klines[interval] = pd.read_csv(klinesPath + '/' + kl)
+
+    except Exception as e:
+
+      sys.exit(e + ' ' + klinesPath)
+
+  return klines
+
+
+def main():
+
+  folders = listDir(csniffTargetFolder)
+
+  for folder in folders[-3:]:
+
+    print(folder)
+
+    market = folder.split(' ')[2]
+
+    marketPath = csniffTargetFolder + '/' + folder
+
+    klines = loadTrainingKlines(marketPath)
+
+    pathVerification(marketPath)
+
+    for trailType in digestTrailType:
+
+      digestedDataPath = marketPath + '/' + trailType
+
+      if not verifyIfFileExists('tradepts', digestedDataPath):
+
+        dynamicTrail = True if trailType == 'dtrail' else False
+
+        print(dynamicTrail)
+
+        tradepts = TradePoints.Discover(klines[tradeInterval], dynamicTrail)
+        traindata = TrainingData(market, klines, trainingIntervals, tradepts).GenerateTrainingData()
+
+        tradepts.to_csv(digestedDataPath + '/' + 'tradepts')
+        traindata.to_csv(digestedDataPath + '/' + 'traindata')
+
+      elif not verifyIfFileExists('traindata', digestedDataPath):
+
+        tradepts = pd.read_csv(digestedDataPath + '/' + 'tradepts').drop('Unnamed: 0', axis=1)
+        traindata = TrainingData(market, klines, trainingIntervals, tradepts).GenerateTrainingData()
+
+        traindata.to_csv(digestedDataPath + '/' + 'traindata')
+
+if __name__ == "__main__":
+
+  main()
+

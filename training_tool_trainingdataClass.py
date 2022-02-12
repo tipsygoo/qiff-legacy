@@ -1,0 +1,89 @@
+import pandas as pd
+
+from training_tool_klineprocessorClass import KlineProcessor
+
+from training_ktheaders import reducedTrainingDataHeaders
+
+from training_config import tradeInterval
+from training_config import profitMargin, stopLossMargin
+
+from training_config import percentThForTrailing
+from training_config import startingIdxToComputeIndicators
+
+
+def profitPoints(df):
+
+  profitPoints = df[df['Percent'] >= profitMargin * 100].drop_duplicates('Sell Point')
+  profitPoints = profitPoints[profitPoints['Purchase Point'] != profitPoints['Sell Point']]
+  profitPoints = profitPoints[profitPoints['Purchase Point'] >= startingIdxToComputeIndicators]
+
+  return profitPoints
+
+def lossPoints(df):
+
+  lossPoints = df[df['Percent'] < stopLossMargin * -100]
+  lossPoints = lossPoints[lossPoints['Purchase Point'] >= startingIdxToComputeIndicators].drop_duplicates('Sell Point')
+
+  return lossPoints
+
+
+class TrainingData():
+
+  def __init__(self, market, klines, intervals, tradePointsDf):
+
+    self.market = market
+    self.klines = klines
+    self.intervals = intervals
+
+    self.categories = ['trade', 'reject']
+
+    self.filteredPoints = [profitPoints(tradePointsDf), lossPoints(tradePointsDf)]
+
+  def GenerateTrainingData(self):
+
+    trainingDf = pd.DataFrame(columns = reducedTrainingDataHeaders)
+
+    for points, category in zip(self.filteredPoints, self.categories):
+
+      if not points.empty:
+
+        for i in range(points.shape[0]):
+
+          trainingData = []
+
+          closeTime = self.klines[tradeInterval].loc[points.iloc[i]['Purchase Point']]['Close Time']
+
+          for interval in self.intervals:
+
+            if interval == tradeInterval:
+
+              kl = self.klines[interval]
+
+              reducedDf = kl.loc[:points.iloc[i]['Purchase Point']]
+              processor = KlineProcessor(self.market, reducedDf)
+              processor.ComputeIndicators()
+              trainingData += processor.PredictionData()
+
+            else:
+
+              kl = self.klines[interval]
+
+              j = kl[(kl['Open Time'] <= closeTime) & (kl['Close Time'] >= closeTime)].index[0]
+
+              reducedDf = kl.loc[:j]
+              processor = KlineProcessor(self.market, reducedDf)
+              processor.ComputeIndicators()
+              trainingData += processor.PredictionData()
+
+          if category == 'trade' and points.iloc[i]['Percent'] > percentThForTrailing:
+
+            trainingData += ['trail']
+
+          else:
+
+            trainingData += [category]
+
+          trainingDf.loc[trainingDf.shape[0]] = trainingData
+
+    return trainingDf
+
