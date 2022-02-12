@@ -1,6 +1,12 @@
 ## __DIRECTORIES__
 
 ##
+# Path to store binary files related to exchange information updated every 24hrs
+# @var=string
+##
+exInfoPath = 'bin/exinfo/binance'
+
+##
 # Directory to store active sniffers
 # @var=string
 ##
@@ -37,7 +43,7 @@ jsonObjectsFolder = 'jsonobjects'
 analysisDfsFolder = 'tools/dfs/analysis'
 
 ##
-# Directory to store temporary sniff data (ns) while app is automatically restarting (Top Finding)
+# Directory to store temporary sniff data (ns info from sniffClass) while app is automatically restarting (Top Finding)
 # @var=string
 ##
 tempBinSniffDataFolder = 'bin/temp/sniff/data'
@@ -71,7 +77,7 @@ baseMarket = 'BTCUSDT'
 # Quote assets to include for trading
 # @var=list
 ##
-quoteAssets = ['BTC', 'BNB', 'ETH'] #, 'BUSD'] #, 'USDT']
+quoteAssets = ['BTC','BNB', 'ETH', 'BUSD']
 
 ##
 # Price threshold for a asset per quoteAsset
@@ -93,11 +99,11 @@ assetPriceThreshold = {
 # @var=dict
 ##
 tradeAmount = {
-               'BTC' : 0.00393, #0.00370  0.00339  0.00329  0.00301  0.00284
-               'BNB' : 1.29450, #1.25679  1.22019  1.18465  1.15015  1.11665
-               'ETH' : 0.11274, #0.10946  0.10627  0.10317  0.10017  0.09725
+               'BTC' : 0.00417, #0.00393, 0.00370  0.00339  0.00329  0.00301
+               'BNB' : 1.41454, #1.33333, #1.29450, 1.25679  1.22019  1.18465
+               'ETH' : 0.12319, #0.11612, #0.11274, 0.10946  0.10627  0.10317
                'USDT': 156,     #152  143  139  135
-               'BUSD': 215      #209  203  197  175  164
+               'BUSD': 50 #215      #209  203  197  175  164
               }
 
 ##
@@ -143,7 +149,7 @@ tradingFee = 0.00075
 # 0.030 testing 3% to increase profit, holding time still unkown
 # 0.035 -> 0.038 took too much time to complete, also test was during bearish market
 ##
-profitMargin = 0.03
+profitMargin = 0.025
 
 ##
 # Increment during recursive target calculation in orderparams
@@ -220,7 +226,7 @@ klTh = 500
 # @var=string
 ##
 bMODE = 'MARKET'
-sMODE = 'WAIT_MARKET'
+sMODE = 'WAIT_LIMIT' #'WAIT_MARKET'
 
 ##
 # Allowed trade modes
@@ -235,9 +241,9 @@ tradeMode = {
 # Exit mode for each threshold
 # @var=string
 ##
-targetExitMode = 'PREDICT_TRAIL' #'IMMEDIATE'
+targetExitMode = 'IMMEDIATE'
 stopLossExitMode = 'NEVER'
-dragBackExitMode = 'WAIT_FOR_TARGET' #'HOLD_IMMEDIATELY'
+dragBackExitMode = 'HOLD_IMMEDIATELY'
 
 ##
 # Allowed take profit modes
