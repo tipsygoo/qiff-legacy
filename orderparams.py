@@ -1,7 +1,7 @@
 
 from trade import Trade
-# from binance import Market
 from helpers import Helper
+from binance import Binance
 from indicatorsdigest import Digest
 
 from snifforderFunctions import SniffOrderRead
@@ -9,6 +9,8 @@ from snifforderFunctions import SniffOrderRead
 from config import tradeAmount, tradingFee
 from config import profitMargin, stdProfitInc
 from config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
+
+from divergenceConfig import DVG_QUOTE_ASSETS, DVG_TRADE_AMOUNT
 
 
 class BuyOrderParams(object):
@@ -85,3 +87,39 @@ class TrailingParams(object):
 
     return newTarget, limitPrice, stopLimit
 
+
+class SignalOrdersParams():
+
+  def FixedQuantity(market, price):
+
+    quoteAsset = Helper.GetQuoteAsset(market, DVG_QUOTE_ASSETS)
+
+    amount = DVG_TRADE_AMOUNT[quoteAsset]
+
+    quantity = amount / price 
+
+    return quantity, amount
+
+  def OrderBookBuy(market):
+
+    quoteAsset = Helper.GetQuoteAsset(market, DVG_QUOTE_ASSETS)
+
+    amount = DVG_TRADE_AMOUNT[quoteAsset]
+
+    orderBook, submit = Binance.OrderBook(market, limit = 5)
+
+    bookPrice = float(orderBook['asks'][0][0]) if submit else 0
+    bookQty = float(orderBook['asks'][0][1]) if submit else 0
+
+    quantity = amount / bookPrice
+
+    return min(quantity, bookQty), amount, bookPrice
+
+  def OrderBookSell(market, quantity):
+
+    orderBook, submit = Binance.OrderBook(market, limit = 5)
+
+    bookPrice = float(orderBook['bids'][0][0]) if submit else 0
+    bookQty = float(orderBook['bids'][0][1]) if submit else 0
+
+    return min(quantity, bookQty), bookPrice

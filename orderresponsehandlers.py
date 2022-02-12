@@ -5,10 +5,13 @@ from trade import Trade
 from snifforderFunctions import SniffOrderRead
 from snifftradeFunctions import SniffTradeRead
 
+from tradeSignal import SignalTrade
+from signalFunctionsOrder import SignalOrderRead
+
 from apinotifications import FilterNotification, RejectionNotification, SubmitFailureNotification
 
 
-class Handle(object):
+class Handle():
 
   def TradeParams(sniff, ns):
 
@@ -78,3 +81,73 @@ class Handle(object):
 
       SubmitFailureNotification.SellOrder(sniff.market, sniff.data)
 
+
+class HandleSignalOrder():
+
+  def BuyTradeParams(signal):
+
+    buyStage = SignalOrderRead.BuyOrderStage(signal.data)
+
+    if buyStage == 1:
+
+      FilterNotification.BuySignalOrder(signal.data, signal.pair)
+
+      SignalTrade.WrapUp(signal, 'halted')
+
+  def OrderRejection(signal): 
+
+    if SignalOrderRead.BuyOrderStage(signal.data) == 4:
+
+      RejectionNotification.BuySignalOrder(signal.data, signal.pair)
+
+      # SignalTrade.WrapUp(signal, 'rejected') # STRAT 1
+
+      SignalTrade.WrapUp(signal, 'pending') # STRAT 2
+
+    elif SignalOrderRead.SellOrderStage(signal.data) == 4:
+
+      RejectionNotification.SellSignalOrder(signal.data, signal.pair)
+
+      SignalTrade.WrapUp(signal, 'pending')
+
+    elif SignalOrderRead.SwapOrderStage(signal.data) == 4:
+
+      RejectionNotification.SwapSignalOrder(signal.data, signal.pair)
+
+      SignalTrade.WrapUp(signal, 'pending')
+
+  def SubmitFailure(signal):
+
+    buyStage = SignalOrderRead.BuyOrderStage(signal.data)
+    sellStage = SignalOrderRead.SellOrderStage(signal.data)
+    swapStage = SignalOrderRead.SwapOrderStage(signal.data)
+
+    if buyStage == 1:
+
+      SubmitFailureNotification.BuySignalOrder(signal.data, signal.pair)
+
+      # SignalTrade.WrapUp(signal, 'halted') # STRAT 1
+
+    elif buyStage == 2:
+
+      SubmitFailureNotification.BuySignalQuery(signal.data, signal.pair)
+
+    elif buyStage == 5:
+
+      SubmitFailureNotification.BuySignalCancel(signal.data, signal.pair)
+
+    elif sellStage == 1:
+
+      SubmitFailureNotification.SellSignalOrder(signal.data, signal.pair)
+
+    elif sellStage == 2:
+
+      SubmitFailureNotification.SellSignalQuery(signal.data, signal.pair)
+
+    elif swapStage == 1:
+
+      SubmitFailureNotification.SwapSignalOrder(signal.data, signal.pair)
+
+    elif swapStage == 2:
+
+      SubmitFailureNotification.SwapSignalQuery(signal.data, signal.pair)
