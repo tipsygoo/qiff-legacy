@@ -19,10 +19,22 @@ csniffActiveFolder = 'training/csniffers/active'
 csniffTargetFolder = 'training/csniffers/target'
 
 ##
+# Trade points folder storage
+# @var=string
+##
+digestedDataFolder = 'digested'
+
+##
+# Trade points folder storage
+# @var=string
+##
+tradepointsFolder = 'trade points'
+
+##
 # Path to save dataframes during data consolidation 
 # @var=string
 ##
-dataConsolidationFolder = 'training/data/consolidation/dfs'
+dataConsolidationPath = 'training/data/merged'
 
 ##
 # Models directory path to use during backtesting data
@@ -47,7 +59,16 @@ trailModelName = 'TRAIL2[RFC 0.73p,0.69p]_ALL_TRAIL2_20210310 001623'
 # Intervals to log for further analysis and model training
 # @var=list
 ##
-trainingIntervals = ['3m', '5m', '15m']
+trainingIntervals = ['3m', '15m']   #['3m', '5m', '15m']
+
+
+## __TRADE__
+
+##
+# Important intervals
+# @var=string
+##
+tradeInterval = '3m'
 
 ## __ORDER PARAMS__
 
@@ -62,11 +83,9 @@ tradingFee = 0.00075
 # Minimun margin to consider taking a profit
 # @2.8%
 # @var=float
-# 0.028 works great for fast trading, holding up to 3 days in average -> keep this as the default
-# 0.030 testing 3% to increase profit, holding time still unkown
-# 0.035 -> 0.038 took too much time to complete, also test was during bearish market
+# (0.028, 0.30, 0.35)
 ##
-profitMargin = 0.03
+profitMargin = 0.028
 
 ##
 # Stop Loss increment for each time the trade reaches a new target
@@ -76,7 +95,7 @@ profitMargin = 0.03
 fixedTrailStopMargin = 0.03
 
 ##
-# Dynamic trailing stop margin, it increments each time the trade reaches a new target
+# Dynamic trailing stop margin increments each time the trade reaches a new target
 # to give margin to continue trailing.
 # @var=list
 ##
@@ -104,6 +123,30 @@ dragBackMargin = 0.03
 # @var=int
 ##
 klTh = 120
+
+
+## __TRAINING__
+
+##
+# How to process data when finding trading points
+# Dynamic Trail 'dtrail'
+# Fixed Trail 'ftrail'
+# ['ftrail', 'dtrail']
+# @var=list
+##
+digestTrailType = ['dtrail', 'ftrail']
+
+##
+# Start analyzing data after starting idx to have enough data for indicators calculation
+# @var=int
+##
+startingIdxToComputeIndicators = 100
+
+##
+# Threashold to tag a trade point as trailing
+# @var=int
+##
+percentThForTrailing = 3.5
 
 ## __BACKTEST__
 
