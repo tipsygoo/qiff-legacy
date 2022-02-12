@@ -8,7 +8,7 @@ from filemanager import listDir
 
 from training_ktheaders import trainingDataHeaders
 
-from training_config import csniffTargetFolder, dataConsolidationFolder
+from training_config import csniffTargetFolder, dataConsolidationPath
 
 
 def extractArguments(argv):
@@ -121,9 +121,9 @@ def main(argv):
 
               df_trail = pd.concat([df_trail, loadedDf], sort=False)
 
-        df.to_csv(dataConsolidationFolder + '/' + quoteAsset + '_' + Stamp.ToISO())
+        df.to_csv(dataConsolidationPath + '/' + quoteAsset + '_' + Stamp.CurrentISO())
 
-        df_trail.to_csv(dataConsolidationFolder + '/' + quoteAsset + '_TRAIL_'+ Stamp.ToISO())
+        df_trail.to_csv(dataConsolidationPath + '/' + quoteAsset + '_TRAIL_'+ Stamp.CurrentISO())
 
         print('Splitted data saved')
 
@@ -149,9 +149,9 @@ def main(argv):
 
           df_trail = pd.concat([df_trail, loadedDf], sort=False)
 
-      df.to_csv(dataConsolidationFolder + '/' + 'ALL' + '_' + Stamp.ToISO())
+      df.to_csv(dataConsolidationPath + '/' + 'ALL' + '_' + Stamp.CurrentISO())
 
-      df_trail.to_csv(dataConsolidationFolder + '/' + 'ALL' + '_TRAIL_'+ Stamp.ToISO())
+      df_trail.to_csv(dataConsolidationPath + '/' + 'ALL' + '_TRAIL_'+ Stamp.CurrentISO())
 
       print('All data saved')
 
