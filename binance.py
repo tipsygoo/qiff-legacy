@@ -45,7 +45,6 @@ class Binance(object):
         jsonRequestResponse = json.loads(requestResponse.data.decode('utf-8'))
 
         binanceApiMSG = str(jsonRequestResponse['msg'])
-
         return binanceApiMSG, False
 
     except Exception as e:  

@@ -50,7 +50,6 @@ class TopObject(object):
         topDict["Percent Changed"] = topArray[2][i]    
 
         topDictArray.append(topDict)
-
     return topDictArray
 
   def Dump(jsonObject, topArray):
@@ -94,7 +93,6 @@ class TopObject(object):
     markets = []
 
     if jsonObject['top_assets']:
-
       assets = jsonObject['top_assets'][-1]['assets']
 
       for asset in assets:

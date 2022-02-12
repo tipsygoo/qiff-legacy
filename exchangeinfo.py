@@ -56,7 +56,6 @@ def constructFilterDict(filters):
         'maxPrice' : f['maxPrice'],
         'tickSize' : f['tickSize']
       }
-
     elif f['filterType'] == 'PERCENT_PRICE':
 
       filterDict[f['filterType']] = {
@@ -64,7 +63,6 @@ def constructFilterDict(filters):
         'multiplierDown' : f['multiplierDown'],
         'avgPriceMins' : f['avgPriceMins']
       }
-
     elif f['filterType'] == 'LOT_SIZE' or f['filterType'] == 'MARKET_LOT_SIZE':
 
       filterDict[f['filterType']] = {
@@ -72,7 +70,6 @@ def constructFilterDict(filters):
         'maxQty' : f['maxQty'],
         'stepSize' : f['stepSize']
       }
-
     elif f['filterType'] == 'MIN_NOTIONAL':
 
       filterDict[f['filterType']] = {
@@ -86,7 +83,6 @@ def constructFilterDict(filters):
       filterDict[f['filterType']] = {
         'limit' : f['limit']
       }
-
     elif f['filterType'] == 'MAX_NUM_ORDERS':
 
       filterDict[f['filterType']] = {

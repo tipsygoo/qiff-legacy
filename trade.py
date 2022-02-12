@@ -220,7 +220,6 @@ class Trade(object):
                                                                         f'{returnedAmount:.8f}',
                                                                         f'{percent:.2f}'
                                   )
-
     elif buyStatus == 3:
 
       condition = 'FRAGMENTED'

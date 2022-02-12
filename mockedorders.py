@@ -258,7 +258,6 @@ class MockedOrder():
       return fakeJson, True
 
     else:
-
       return errMsg, False
 
   def Cancel(market, Id, status = 'CANCELED', errFlag = False, errMsg = 'NaN'):
@@ -319,4 +318,3 @@ class MockedOrder():
       return fakeJson, True
 
     return errMsg, False
-

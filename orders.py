@@ -461,4 +461,3 @@ def ocoSellOrderStatusDiscrimination(stopStatus, limitStatus):
   elif stopStatus == 'PENDING_CANCEL' or limitStatus == 'PENDING_CANCEL' : return 'PENDING_CANCEL'
 
   else : return 'UNDEFINED'
-
