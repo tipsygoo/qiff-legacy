@@ -5,33 +5,27 @@ from snifforderFunctions import SniffOrderRead
 
 from helpers import Helper
 
-class MockedOrder(object):
+class MockedOrder():
 
-  def __init__(self):
-    pass
-
-  def Submit(ordertype, market, side, qty, price, status, stopPrice = 'NaN', icebergQty = 'NaN', errFlag = False, errMsg = 'NaN'):
+  def Submit(ordertype, market, side, executedQty, price, status, stopPrice = 'NaN', icebergQty = 'NaN', errFlag = False, errMsg = 'NaN'):
 
     if not errFlag: 
 
-      if status == 'FILLED': 
+      if status != 'FILLED':
 
-        executedQty = qty
-
-        cmlQuoteQty = float(qty) * float(price)
+        executedQty = '0.00000000'
+        cmlQuoteQty = '0.00000000'
 
       else:
-        
-        executedQty = '0.00000'
 
-        cmlQuoteQty = 0.00
+        cmlQuoteQty = '{:.8f}'.format(float(executedQty) * float(price))
 
       fakeJson = {
                   'orderId' : Helper.RandomNumber(),
                   'clientOrderId' : OrderId.Generate(market, side, ordertype),
                   'price' : '0.00000000',
                   'executedQty' : executedQty,
-                  'cummulativeQuoteQty' : f'{cmlQuoteQty:.8f}',
+                  'cummulativeQuoteQty' : cmlQuoteQty,
                   'status' : status,
                   'type' : ordertype,
                   'fills' : { 'price' : price }
@@ -40,27 +34,24 @@ class MockedOrder(object):
       sleep(1)
 
       return fakeJson, True
-      
+
     return errMsg, False
 
-  def SubmitOco(market, side, qty, price, stopPrice, stopLimitPrice, 
+  def SubmitOco(market, side, executedQty, price, stopPrice, stopLimitPrice, 
                 status = 'NEW', errFlag = False, errMsg = 'NaN'):
 
     if not errFlag:
 
-      if stopLimitPrice == 'NaN' : stopLimitPrice = '0.00000'
+      if stopLimitPrice == 'NaN' : stopLimitPrice = '0.00000000'
 
       if status == 'NEW':
-        
-        executedQty = '0.00000'
 
-        cmlQuoteQty = 0.00
+        executedQty = '0.00000000'
+        cmlQuoteQty = '0.00000000'
 
       else:
 
-        executedQty = qty
-
-        cmlQuoteQty = float(qty) * float(price)
+        cmlQuoteQty = '{:.8f}'.format(float(executedQty) * float(price))
 
       listOrderId, limitOrderId, stopOrderId = OrderId.GenerateOcoList(market, side)
 
@@ -74,7 +65,7 @@ class MockedOrder(object):
                       'orderId' : Helper.RandomNumber(),
                       'clientOrderId' : stopOrderId,
                       'executedQty' : executedQty,
-                      'cummulativeQuoteQty' : f'{cmlQuoteQty:.8f}',
+                      'cummulativeQuoteQty' : cmlQuoteQty,
                       'status' : status,
                       'price' : stopLimitPrice,
                       'side' : side,
@@ -84,7 +75,7 @@ class MockedOrder(object):
                       'orderId' : Helper.RandomNumber(),
                       'clientOrderId' : limitOrderId,
                       'executedQty' : executedQty,
-                      'cummulativeQuoteQty' : f'{cmlQuoteQty:.8f}',
+                      'cummulativeQuoteQty' : cmlQuoteQty,
                       'status' : status,
                       'price' : price,
                       'side' : side
@@ -94,54 +85,54 @@ class MockedOrder(object):
       sleep(1)
 
       return fakeJson, True
-      
+
     return errMsg, False
 
-  def QueryBuy(market, price, Id, executedQty = 100, status = 'FILLED', errFlag = False, errMsg = 'NaN'):
+  def QueryBuy(market, price, Id, executedQty = '{:.8f}'.format(100), status = 'FILLED', errFlag = False, errMsg = 'NaN'):
 
     if not errFlag:
 
       if status != 'FILLED':
-        
-        executedQty = 0.00
 
-        cmlQuoteQty = 0.00
+        executedQty = '0.00000000'
+        cmlQuoteQty = '0.00000000'
 
       else:
 
-        cmlQuoteQty = float(executedQty) * float(price)
+        cmlQuoteQty = '{:.8f}'.format(float(executedQty) * float(price))
 
       fakeJson = {
-                  'executedQty': f'{executedQty:.8f}',
-                  'cummulativeQuoteQty' : f'{cmlQuoteQty:.8f}',
+                  'orderId': Id,
+                  'clientOderId': Id,
+                  'executedQty': executedQty,
+                  'cummulativeQuoteQty' : cmlQuoteQty,
                   'status' : status
                  }
 
       sleep(1)
 
       return fakeJson, True
-  
+
     return errMsg, False
 
-  def QuerySell(market, price, Id, sniffData = False, executedQty = 100, status = 'FILLED', errFlag = False, errMsg = 'NaN'):
+  def QuerySell(market, price, Id, executedQty = '{:.8f}'.format(100), status = 'FILLED', errFlag = False, errMsg = 'NaN'):
 
     if not errFlag: 
 
       if status != 'FILLED':
-        
-        executedQty = 0.00
 
-        cmlQuoteQty = 0.00
+        executedQty = '0.00000000'
+        cmlQuoteQty = '0.00000000'
 
       else:
 
-        cmlQuoteQty = float(executedQty) * float(price)
+        cmlQuoteQty = '{:.8f}'.format(float(executedQty) * float(price))
 
       fakeJson = {
                   'orderId': Id,
                   'clientOrderId': Id,
-                  'executedQty': f'{executedQty:.8f}',
-                  'cummulativeQuoteQty' : f'{cmlQuoteQty:.8f}',
+                  'executedQty': executedQty,
+                  'cummulativeQuoteQty' : cmlQuoteQty,
                   'status': status,
                   'type': 'QUERY_SELL',
                  }
@@ -151,7 +142,37 @@ class MockedOrder(object):
       return fakeJson, True
 
     else:
-      
+
+      return errMsg, False
+
+  def Query(market, price, Id, executedQty = '{:.8f}'.format(100), status = 'FILLED', errFlag = False, errMsg = 'NaN'):
+
+    if not errFlag: 
+
+      if status != 'FILLED':
+
+        executedQty = '0.00000000'
+        cmlQuoteQty = '0.00000000'
+
+      else:
+
+        cmlQuoteQty = '{:.8f}'.format(float(executedQty) * float(price))
+
+      fakeJson = {
+                  'orderId': Id,
+                  'clientOrderId': Id,
+                  'executedQty': executedQty,
+                  'cummulativeQuoteQty' : cmlQuoteQty,
+                  'status': status,
+                  'type': 'QUERY_SELL',
+                 }
+
+      sleep(1)
+
+      return fakeJson, True
+
+    else:
+
       return errMsg, False
 
   def QuerySellOco(Id, market, sniffData, status = 'ALL_DONE', errFlag = False, errMsg = 'NaN'):
@@ -161,13 +182,11 @@ class MockedOrder(object):
       if status != 'ALL_DONE':
 
         statusType = 'EXEC_STARTED'
-
         orderStatus = 'EXECUTING'
-      
-      else:
-        
-        statusType = 'ALL_DONE'
 
+      else:
+
+        statusType = 'ALL_DONE'
         orderStatus = 'ALL_DONE'
 
       listId, limitId, stopId = SniffOrderRead.SellOrderIds(sniffData)
@@ -198,21 +217,21 @@ class MockedOrder(object):
       sleep(1)
 
       return fakeJson, True
-      
+
     return errMsg, False
 
-  def QuerySellOcoOrder(market, price, Id, sniffData, executedQty = 100, status = 'FILLED', errFlag = False, errMsg = 'NaN'):
+  def QuerySellOcoOrder(market, price, Id, sniffData, executedQty = '{:.8f}'.format(100), status = 'FILLED', errFlag = False, errMsg = 'NaN'):
 
     if not errFlag: 
 
       if status != 'FILLED':
-        
-        executedQty = 0.00
-        cmlQuoteQty = 0.00
+
+        executedQty = '0.00000000'
+        cmlQuoteQty = '0.00000000'
 
       else:
 
-        cmlQuoteQty = float(executedQty) * float(price)
+        cmlQuoteQty = '{:.8f}'.format(float(executedQty) * float(price))
 
       if Id.split('_')[0] != 'ST':
 
@@ -228,8 +247,8 @@ class MockedOrder(object):
                   'orderId': orderId,
                   'clientOrderId': Id,
                   'price': f'{price:.8f}',
-                  'executedQty': f'{executedQty:.8f}',
-                  'cummulativeQuoteQty' : f'{cmlQuoteQty:.8f}',
+                  'executedQty': executedQty,
+                  'cummulativeQuoteQty' : cmlQuoteQty,
                   'status': status,
                   'type': ordertype
                  }
@@ -239,7 +258,7 @@ class MockedOrder(object):
       return fakeJson, True
 
     else:
-      
+
       return errMsg, False
 
   def Cancel(market, Id, status = 'CANCELED', errFlag = False, errMsg = 'NaN'):
@@ -249,15 +268,15 @@ class MockedOrder(object):
       fakeJson = {'symbol': market, 
                   'origClientOrderId': Id,
                   'clientOrderId' : OrderId.GenerateCancel(market),
-                  'executedQty' : '0.00000',
+                  'executedQty' : '0.00000000',
                   'status' : status}
-      
+
       sleep(1)
 
       return fakeJson, True
 
     return errMsg, False
-  
+
   def CancelOco(market, Id, sniffData, status = 'CANCELED', side = 'SELL', errFlag = False, errMsg = 'NaN'):
 
     if not errFlag:
@@ -300,3 +319,4 @@ class MockedOrder(object):
       return fakeJson, True
 
     return errMsg, False
+
