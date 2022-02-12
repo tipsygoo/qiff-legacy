@@ -300,7 +300,7 @@ class SniffOrderRead(object):
 
   def BuyOrderId(sniffData):
 
-    orderId = sniffData['buy_order'][-1:][0]['order_id']
+    orderId = sniffData['buy_order'][-1]['order_id']
 
     return orderId
 
