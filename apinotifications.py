@@ -7,6 +7,12 @@ from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 
 from config import buyStatus, sellStatus
 
+from signalFunctions import Signal
+from signalFunctionsArbitrage import SignalArbitrageRead
+from signalFunctionsOrder import SignalOrderUpdate, SignalOrderRead
+
+from divergenceConfig import ORDER_STAGE
+
 
 class FilterNotification(object):
 
@@ -36,6 +42,34 @@ class FilterNotification(object):
       Sniff.SaveData(sniffData, market)
 
 
+  def BuySignalOrder(signalData, marketPair):
+
+    buyMarket, price = SignalArbitrageRead.Buy(signalData)
+    stage = SignalOrderRead.BuyOrderStage(signalData)
+    qty = SignalOrderRead.BuyOrderQuantity(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.BuyErrorLogString(signalData))
+
+    if SignalOrderRead.BuyErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>BUY DVG ORDER PARAMS FAIL</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  '<i>Singal halted</i>'
+                                  'Market: ' + buyMarket,
+                                  'Status: ' + ORDER_STAGE[stage],
+                                  'Qty: ' + str(qty),
+                                  'Price: ' + f'{price:.8f}'
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.BuyErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+
 class RejectionNotification(object):
 
   def BuyOrder(market, sniffData):
@@ -54,6 +88,26 @@ class RejectionNotification(object):
 
     Notify.Send(message)
 
+
+  def BuySignalOrder(signalData, marketPair):
+
+    buyMarket, price = SignalArbitrageRead.Buy(signalData)
+    stage = SignalOrderRead.BuyOrderStage(signalData)
+    qty = SignalOrderRead.BuyOrderQuantity(signalData)
+
+    message = Notify.SetMessage([
+                                 '<b>BUY DVG ORDER API REJECTED</b>',
+                                  marketPair,
+                                 '<i>Signal rejected</i>',
+                                 'Market: ' + buyMarket,
+                                 'Status: ' + ORDER_STAGE[stage],
+                                 'Qty: ' + f'{qty:.8f}',
+                                 'Price: ' + f'{price:.8f}'
+                                ])
+
+    Notify.Send(message)
+
+
   def SellOrder(market, sniffData):
 
     status = SniffOrderRead.SellOrderStatus(sniffData)
@@ -71,6 +125,43 @@ class RejectionNotification(object):
                                  'Qty: ' + str(qty),
                                  'Target: ' + f'{target:.8f}',
                                  'Buy Order ID: ' + str(orderId)
+                                ])
+
+    Notify.Send(message)
+
+
+  def SellSignalOrder(signalData, marketPair):
+
+    sellMarket, price = SignalArbitrageRead.Sell(signalData)
+    stage = SignalOrderRead.SellOrderStage(signalData)
+    qty = SignalOrderRead.SellOrderQuantity(signalData)
+
+    message = Notify.SetMessage([
+                                 '<b>SELL DVG ORDER API REJECTED</b>',
+                                  marketPair,
+                                 '<i>Signal is pending</i>',
+                                 'Market: ' + sellMarket,
+                                 'Status: ' + ORDER_STAGE[stage],
+                                 'Qty: ' + f'{qty:.8f}',
+                                 'Price: ' + f'{price:.8f}'
+                                ])
+
+    Notify.Send(message)
+
+  def SwapSignalOrder(signalData, marketPair):
+
+    swapMarket, price = SignalArbitrageRead.Swap(signalData)
+    stage = SignalOrderRead.SwapOrderStage(signalData)
+    qty = SignalOrderRead.SwapOrderQuantity(signalData)
+
+    message = Notify.SetMessage([
+                                 '<b>SWAP DVG ORDER API REJECTED</b>',
+                                  marketPair,
+                                 '<i>Signal is pending</i>',
+                                 'Market: ' + swapMarket,
+                                 'Status: ' + ORDER_STAGE[stage],
+                                 'Qty: ' + f'{qty:.8f}',
+                                 'Price: ' + f'{price:.8f}'
                                 ])
 
     Notify.Send(message)
@@ -200,4 +291,186 @@ class SubmitFailureNotification(object):
       SniffOrderUpdate.SellErrorLogNotify(sniffData, False)
 
       Sniff.SaveData(sniffData, market)
+
+
+  def BuySignalOrder(signalData, marketPair):
+
+    stage = SignalOrderRead.BuyOrderStage(signalData)
+
+    buyMarket = SignalArbitrageRead.BuyMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.BuyErrorLogString(signalData))
+
+    if SignalOrderRead.BuyErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>BUY DVG ORDER SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  '<i>Signal Halted</i>',
+                                  'Market: ' + buyMarket,
+                                  'Status: ' + ORDER_STAGE[stage]
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.BuyErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+  def BuySignalQuery(signalData, marketPair):
+
+    stage = SignalOrderRead.BuyOrderStage(signalData)
+
+    orderId = SignalOrderRead.BuyOrderId(signalData)
+
+    buyMarket = SignalArbitrageRead.BuyMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.BuyErrorLogString(signalData))
+
+    if SignalOrderRead.BuyErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>BUY DVG QUERY SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  'Market: ' + buyMarket,
+                                  'Status: ' + ORDER_STAGE[stage],
+                                  'Buy Order ID: ' + str(orderId)
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.BuyErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+  def SellSignalOrder(signalData, marketPair):
+
+    stage = SignalOrderRead.SellOrderStage(signalData)
+
+    sellMarket = SignalArbitrageRead.SellMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.SellErrorLogString(signalData))
+
+    if SignalOrderRead.SellErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>SELL DVG ORDER SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  'Market: ' + sellMarket,
+                                  'Status: ' + ORDER_STAGE[stage]
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.SellErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+  def SellSignalQuery(signalData, marketPair):
+
+    stage = SignalOrderRead.SellOrderStage(signalData)
+
+    orderId = SignalOrderRead.SellOrderId(signalData)
+
+    sellMarket = SignalArbitrageRead.SellMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.SellErrorLogString(signalData))
+
+    if SignalOrderRead.SellErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>SELL DVG QUERY SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  'Market: ' + sellMarket,
+                                  'Status: ' + ORDER_STAGE[stage],
+                                  'Sell Order ID: ' + str(orderId)
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.SellErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+  def SwapSignalOrder(signalData, marketPair):
+
+    stage = SignalOrderRead.SwapOrderStage(signalData)
+
+    swapMarket = SignalArbitrageRead.SwapMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.SwapErrorLogString(signalData))
+
+    if SignalOrderRead.SwapErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>SWAP DVG ORDER SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  'Market: ' + swapMarket,
+                                  'Status: ' + ORDER_STAGE[stage]
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.SwapErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+  def SwapSignalQuery(signalData, marketPair):
+
+    stage = SignalOrderRead.SwapOrderStage(signalData)
+
+    orderId = SignalOrderRead.SwapOrderId(signalData)
+
+    swapMarket = SignalArbitrageRead.SwapMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.SwapErrorLogString(signalData))
+
+    if SignalOrderRead.SwapErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>SWAP DVG QUERY SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  'Market: ' + swapMarket,
+                                  'Status: ' + ORDER_STAGE[stage],
+                                  'Swap Order ID: ' + str(orderId)
+                                  ])
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.SwapErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
+
+  def BuySignalCancel(signalData, marketPair):
+
+    stage = SignalOrderRead.BuyOrderStage(signalData)
+
+    orderId = SignalOrderRead.BuyOrderId(signalData)
+
+    buyMarket = SignalArbitrageRead.BuyMarket(signalData)
+
+    recentErrorMsg = Helper.ParseLastOrderError(SignalOrderRead.BuyErrorLogString(signalData))
+
+    if SignalOrderRead.BuyErrorLogNotify(signalData):
+
+      message = Notify.SetMessage([
+                                  '<b>CANCEL DVG BUY ORDER SUBMIT FAILURE</b>',
+                                  '<i>' + recentErrorMsg + '</i>',
+                                   marketPair,
+                                  'Market: ' + buyMarket,
+                                  'Status: ' + ORDER_STAGE[stage],
+                                  'Buy Order ID: ' + str(orderId),
+                                  ]) 
+
+      Notify.Send(message)
+
+      SignalOrderUpdate.SellErrorLogNotify(signalData, False)
+
+      Signal.SaveData(signalData, marketPair)
 
