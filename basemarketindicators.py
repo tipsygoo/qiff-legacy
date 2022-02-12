@@ -7,8 +7,7 @@ from binance import Binance
 from dataframes import DataFrame
 
 from indicatorsdigest import Digest
-from indicatorsanalyze import Analyze
-from analyzemarket import AnalyzeMarket
+from analyze import AnalyzeMarket, AnalyzeIndicator
 
 from indicators import Indicators, Klines
 
@@ -86,14 +85,14 @@ class MarketIndicators(object):
     MaxMin = Digest.MaxMin(df)
 
     macdDataAll = Digest.MACD(df)
-    macdResults = Analyze.MACD(macdDataAll)
+    macdResults = AnalyzeIndicator.MACD(macdDataAll)
 
-    rsiFlag, rsiLevel = Analyze.RSI(df)
+    rsiFlag, rsiLevel = AnalyzeIndicator.RSI(df)
     lastRSI = Digest.LastRSI(df)
     rsiResults = lastRSI, rsiFlag, rsiLevel
 
-    emaRefResults = Analyze.EMAReference(df)
-    emaSupportResults = Analyze.EMASupport(df, emaRefResults[0], macdDataAll)
+    emaRefResults = AnalyzeIndicator.EMAReference(df)
+    emaSupportResults = AnalyzeIndicator.EMASupport(df, emaRefResults[0], macdDataAll)
 
     marketSentiment = AnalyzeMarket.Sentiment(df, macdDataAll, emaRefResults, emaSupportResults)
 
