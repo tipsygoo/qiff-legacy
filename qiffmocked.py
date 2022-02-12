@@ -11,6 +11,7 @@ from helpers import Stamp
 
 from topfinder import TopFinder
 from topassets import TopObject, Tops
+from dataframes import CreateDataFrame
 
 from notify import Notify
 
@@ -103,25 +104,35 @@ class Qiff(object):
 
       if elapsedSeconds >= topFinderWaitTime and not nsMain.wsConnErr:
 
-        TopFinder.Explore()
+        df, submit = CreateDataFrame.Tickers24()
 
-        nsMain.topMarkets = TopObject.GetMarketsList()
+        if submit:
 
-        allSniffers = Sniff.GetList()
+          ## Divergence Trading Sub Process Here
 
-        for sniff in allSniffers:
+          TopFinder.Explore(df)
 
-          if sniff not in nsMain.runningSniffers:
+          nsMain.topMarkets = TopObject.GetMarketsList()
 
-            if nsMain.wsActive:
+          allSniffers = Sniff.GetList()
 
-              nsMain.wsActive = False
+          for sniff in allSniffers:
 
-            else:
+            if sniff not in nsMain.runningSniffers:
 
-              nsMain.strategyRestart = True
+              if nsMain.wsActive:
 
-            break
+                nsMain.wsActive = False
+
+              else:
+
+                nsMain.strategyRestart = True
+
+              break
+
+      elif False:
+
+        pass ## Divergence Trading Sub Process Here
 
       explorationDelta = topFinderWaitTime - elapsedSeconds
 
