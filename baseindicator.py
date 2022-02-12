@@ -5,11 +5,7 @@ import pandas as pd
 
 from helpers import Helper, Stamp
 
-<<<<<<< HEAD
 from formatting import Text
-=======
-from text import Text
->>>>>>> refs/remotes/origin/main
 
 from exchangeinfo import Exchange
 from unpackfunctions import Unpack

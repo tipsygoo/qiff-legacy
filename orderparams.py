@@ -30,6 +30,7 @@ class BuyOrderParams(object):
 class SellOrderParams(object):
 
   def ComputeThresholds(sniffData):
+
     price = SniffOrderRead.BuyOrderPrice(sniffData)
 
     target = price * (1 + profitMargin + 2 * tradingFee)
@@ -72,6 +73,7 @@ class SellOrderParams(object):
 class TrailingParams(object):
 
   def Compute(sniffData, reachedTarget, basePrice, registries):
+
     newTarget = reachedTarget * (1 + profitMargin)
     newTarget = Trade.ApplyPriceFilter(sniffData, newTarget)
 
