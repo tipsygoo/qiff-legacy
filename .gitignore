@@ -6,10 +6,10 @@ bin/models/
 bin/exinfo/
 
 jsonobjects/
-signals/
-sniffers/
+/signals/
+/sniffers/
 tools/
-training/
+/training/
 
 *cache*
 
