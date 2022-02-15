@@ -4,6 +4,7 @@ import pandas as pd
 
 from time import sleep
 
+import multiprocessing as mp
 from multiprocessing import Process, Manager
 
 from formatting import Text
@@ -272,5 +273,6 @@ def main(arg):
 
 if __name__ == "__main__":
 
+  mp.set_start_method('fork')
   main(sys.argv[1:])
 

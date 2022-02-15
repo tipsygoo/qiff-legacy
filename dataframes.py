@@ -137,32 +137,32 @@ class DataFrame(object):
 
   def UpdateKlines(sniff, df, rt_df):
 
-    while sniff.jsonQ.qsize() > 0:
+    # while sniff.jsonQ.qsize() > 0: qsize() not supported by macos
 
-      Kl = sniff.jsonQ.get()
+    Kl = sniff.jsonQ.get()
 
-      n = df.shape[0]
+    n = df.shape[0]
 
-      m = n - 1 if n > 0 else 0
+    m = n - 1 if n > 0 else 0
 
-      if not df.empty and df.iloc[m][LBL.kclose]:
+    if not df.empty and df.iloc[m][LBL.kclose]:
 
-        ##  Add new row to dataframe then add Kline values in Q into the new row
-        df.loc[n] = np.nan
+      ##  Add new row to dataframe then add Kline values in Q into the new row
+      df.loc[n] = np.nan
 
-        df = assignKlineToRow(Kl, df, n)
+      df = assignKlineToRow(Kl, df, n)
 
-      else:
+    else:
 
-        ##  Overwrite last row with Kline values in Q 
-        df = assignKlineToRow(Kl, df, m)
+      ##  Overwrite last row with Kline values in Q 
+      df = assignKlineToRow(Kl, df, m)
 
-      ##  Update rt_df
-      k = rt_df.shape[0]
+    ##  Update rt_df
+    k = rt_df.shape[0]
 
-      rt_df.loc[k] = np.nan
+    rt_df.loc[k] = np.nan
 
-      rt_df = assignKlineToRow(Kl, rt_df, k)
+    rt_df = assignKlineToRow(Kl, rt_df, k)
 
     return df, rt_df
 
