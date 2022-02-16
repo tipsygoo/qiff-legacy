@@ -30,8 +30,7 @@ from validations import Validate
 
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
-from config import swipingActive
-from config import topFinderWaitTime
+from config.strategy.cft import TOP_FINDER_WAIT_TIME, SWIPING_ACTIVE
 
 from sniffClassmocked import SniffClass
 
@@ -70,7 +69,7 @@ def strategyBootstrap(nsMain):
 
   markets = Tops.RemainingMarkets(previousMarkets, removedMarkets)
 
-  swipingActive and Swiping.AssignPositions(markets, nsMain)
+  SWIPING_ACTIVE and Swiping.AssignPositions(markets, nsMain)
 
   sniffersDict = createSniffObjects(markets, nsMain)
 
@@ -103,7 +102,7 @@ class Qiff(object):
 
       nsMain.topsTimeStamp, elapsedSeconds = Tops.TimeStampAndElapsedSeconds()
 
-      if elapsedSeconds >= topFinderWaitTime and not nsMain.wsConnErr:
+      if elapsedSeconds >= TOP_FINDER_WAIT_TIME and not nsMain.wsConnErr:
 
         df, submit = CreateDataFrame.Tickers24()
 
@@ -135,9 +134,9 @@ class Qiff(object):
 
         pass ## Divergence Trading Sub Process Here
 
-      explorationDelta = topFinderWaitTime - elapsedSeconds
+      explorationDelta = TOP_FINDER_WAIT_TIME - elapsedSeconds
 
-      sleepTime = explorationDelta if explorationDelta > 0 else topFinderWaitTime
+      sleepTime = explorationDelta if explorationDelta > 0 else TOP_FINDER_WAIT_TIME
 
       sleep(sleepTime)
 

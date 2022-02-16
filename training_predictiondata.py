@@ -8,7 +8,7 @@ from ktheaders import klinesCustomHeaders
 
 from training_marketindicators import MarketIndicators
 
-from config import macdFlagLevels, rsiFlagLevels
+from config.indicators.cft import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS
 
 
 class Retrieve(object):
@@ -55,7 +55,7 @@ class Normalization(object):
       
     rsi = rsi/100
     rsiFlag = int(rsiFlag)
-    rsiLevel = Normalize.FeatureScaling(rsiLevel, 0, len(rsiFlagLevels))
+    rsiLevel = Normalize.FeatureScaling(rsiLevel, 0, len(RSI_FLAG_LEVELS))
 
     return rsi, rsiFlag, rsiLevel
 
@@ -64,7 +64,7 @@ class Normalization(object):
     cicle = Normalize.Cicle(cicle)
     crossLevel = crossLevel
     macdFlag = int(macdFlag)
-    macdLevel = Normalize.FeatureScaling(macdLevel, 0, len(macdFlagLevels))
+    macdLevel = Normalize.FeatureScaling(macdLevel, 0, len(MACD_FLAG_LEVELS))
 
     return cicle, crossLevel, macdFlag, macdLevel
 

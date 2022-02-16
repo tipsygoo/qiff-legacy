@@ -6,12 +6,14 @@ from indicatorsdigest import Digest
 
 from snifforderFunctions import SniffOrderRead
 
-from config.config import tradeAmount, tradingFee
-from config.config import profitMargin, stdProfitInc
-from config.config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
+from config.trade.cft import TRADE_AMOUNT
+from config.trade.cft import PROFIT_MARGIN, STD_PROFIT_INC
+from config.trade.cft import STOP_LOSS_MARGIN, DYNAMIC_TRAIL_STOP_MARGIN, DRAG_BACK_MARGIN
 
 from config.trade.pdt import DVG_TRADE_AMOUNT
 from config.assets.pdt import DVG_QUOTE_ASSETS
+
+from config.exchange.binance import TRADING_FEE
 
 
 class BuyOrderParams(object):
@@ -20,7 +22,7 @@ class BuyOrderParams(object):
 
     quoteAsset = Helper.GetQuoteAsset(market)
 
-    amount = tradeAmount[quoteAsset]
+    amount = TRADE_AMOUNT[quoteAsset]
 
     quantity = amount / price 
 
@@ -34,16 +36,16 @@ class SellOrderParams(object):
 
     price = SniffOrderRead.BuyOrderPrice(sniffData)
 
-    target = price * (1 + profitMargin + 2 * tradingFee)
+    target = price * (1 + PROFIT_MARGIN + 2 * TRADING_FEE)
     target = Trade.ApplyPriceFilter(sniffData, target)
 
-    stopLoss = price * (1 - stopLossMargin + 2 * tradingFee)
+    stopLoss = price * (1 - STOP_LOSS_MARGIN + 2 * TRADING_FEE)
     stopLoss = Trade.ApplyPriceFilter(sniffData, stopLoss)
 
-    limit = price * (1 - stopLossMargin - 8 * tradingFee)
+    limit = price * (1 - STOP_LOSS_MARGIN - 8 * TRADING_FEE)
     limit = Trade.ApplyPriceFilter(sniffData, limit)
 
-    dragBack = stopLoss * (1 - dragBackMargin)
+    dragBack = stopLoss * (1 - DRAG_BACK_MARGIN)
     dragBack = Trade.ApplyPriceFilter(sniffData, dragBack)
 
     return target, stopLoss, limit, dragBack
@@ -56,15 +58,15 @@ class SellOrderParams(object):
 
     marketPrice = Digest.LastPrice(df)
 
-    profitVal = profitMargin if profit else 0
+    profitVal = PROFIT_MARGIN if profit else 0
 
-    targetPrice = boughtPrice * (1 + profitVal + 2 * tradingFee)
+    targetPrice = boughtPrice * (1 + profitVal + 2 * TRADING_FEE)
 
-    profitInc = stdProfitInc
+    profitInc = STD_PROFIT_INC
 
     while not Trade.ValidatePriceMove(marketPrice, targetPrice, minPriceMove):
 
-      targetPrice = boughtPrice * (1 + (profitVal + profitInc) + 2 * tradingFee)
+      targetPrice = boughtPrice * (1 + (profitVal + profitInc) + 2 * TRADING_FEE)
 
       profitInc += profitInc
 
@@ -75,15 +77,15 @@ class TrailingParams(object):
 
   def Compute(sniffData, reachedTarget, basePrice, registries):
 
-    newTarget = reachedTarget * (1 + profitMargin)
+    newTarget = reachedTarget * (1 + PROFIT_MARGIN)
     newTarget = Trade.ApplyPriceFilter(sniffData, newTarget)
 
-    limitPrice = reachedTarget * (1 + 2 * profitMargin)
+    limitPrice = reachedTarget * (1 + 2 * PROFIT_MARGIN)
     limitPrice = Trade.ApplyPriceFilter(sniffData, limitPrice)
 
     dTrailIdx = Helper.TransformRegistryForDynamicTrailIdx(registries)
 
-    stopLimit = basePrice * (1 + dynamicTrailStopMargin[dTrailIdx])
+    stopLimit = basePrice * (1 + DYNAMIC_TRAIL_STOP_MARGIN[dTrailIdx])
     stopLimit = Trade.ApplyPriceFilter(sniffData, stopLimit)
 
     return newTarget, limitPrice, stopLimit

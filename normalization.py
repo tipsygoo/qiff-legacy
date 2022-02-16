@@ -1,4 +1,4 @@
-from config import macdFlagLevels, rsiFlagLevels
+from config.indicators.cft import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS
 
 
 class Normalize():
@@ -58,7 +58,7 @@ class NormalizeIndicator():
   def RSI(rsi, rsiLevel):
 
     rsi = rsi/100
-    rsiLevel = Normalize.FeatureScaling(rsiLevel, 0, len(rsiFlagLevels))
+    rsiLevel = Normalize.FeatureScaling(rsiLevel, 0, len(RSI_FLAG_LEVELS))
 
     return rsi, rsiLevel
 
@@ -66,7 +66,7 @@ class NormalizeIndicator():
 
     cicle = Normalize.Cicle(cicle)
     crossLevel = crossLevel
-    macdLevel = Normalize.FeatureScaling(macdLevel, 0, len(macdFlagLevels))
+    macdLevel = Normalize.FeatureScaling(macdLevel, 0, len(MACD_FLAG_LEVELS))
 
     return cicle, crossLevel, macdLevel
 

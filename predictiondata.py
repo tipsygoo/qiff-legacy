@@ -7,7 +7,7 @@ from analyze import AnalyzeMarket, AnalyzeIndicator
 
 from sniffintervalFunctions import SniffIntervalUpdate
 
-from config import tradeInterval, upperInterval 
+from config.indicators.cft import TRADE_INTERVAL, UPPER_INTERVAL 
 
 
 class Append(object):
@@ -119,9 +119,9 @@ class PredictionData(object):
 
     predictionData = []
 
-    sniff.data, predictionData = Append.Sequence(df, predictionData, sniff.data, tradeInterval)
+    sniff.data, predictionData = Append.Sequence(df, predictionData, sniff.data, TRADE_INTERVAL)
 
-    sniff.data, predictionData = Append.Sequence(u_df, predictionData, sniff.data, upperInterval)
+    sniff.data, predictionData = Append.Sequence(u_df, predictionData, sniff.data, UPPER_INTERVAL)
 
     predictionData += [sniff.data['change']]
 

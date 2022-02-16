@@ -17,9 +17,9 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from config import bMODE, sMODE
-from config import expireByKlCount, klTh
-from config import targetExitMode, stopLossExitMode, dragBackExitMode
+from config.strategy.cft import BUY_MODE, SELL_MODE
+from config.strategy.cft import EXPIRE_BY_KLINES, KLINES_TH
+from config.strategy.cft import TARGET_EXIT_MODE, STOP_LOSS_EXIT_MODE, DRAG_BACK_EXIT_MODE
 
 
 def marketInspection(sniff, ns):
@@ -60,7 +60,7 @@ def prognosticator(sniff):
 
     sniff.data = SniffOrderUpdate.OrderStatus(sniff.data)
 
-    if targetExitMode == 'PREDICT_TRAIL':
+    if TARGET_EXIT_MODE == 'PREDICT_TRAIL':
 
       prediction = Oracle.PredictTrail(sniff.predictionData)
 
@@ -68,7 +68,7 @@ def prognosticator(sniff):
 
     else:
 
-      tradeTargetExitMode = targetExitMode
+      tradeTargetExitMode = TARGET_EXIT_MODE
 
     sniff.data = SniffTradeUpdate.TargetExitMode(sniff.data, tradeTargetExitMode)
 
@@ -100,7 +100,7 @@ def buyOrder(sniff, ns):
 
   quantity = SniffTradeRead.Quantity(sniff.data)
 
-  if bMODE == 'MARKET':
+  if BUY_MODE == 'MARKET':
 
     mockedMktPrice = Digest.LastPrice(ns.df)
 
@@ -112,7 +112,7 @@ def buyOrder(sniff, ns):
                                                   f'{mockedMktPrice:.8f}',
                                                   'NEW'
                                                   )
-  elif bMODE == 'LIMIT':
+  elif BUY_MODE == 'LIMIT':
 
     startingPrice = SniffTradeRead.StartingPrice(sniff.data)
 
@@ -183,11 +183,11 @@ def sellMarketInspection(sniff, ns):
 
     Handle.OrderRejection(sniff, ns)
 
-  elif sellOrderStatus == 5 and sMODE == 'LIMIT_WAIT':  ##  REQUEST SUBMITED CANCEL (5)
+  elif sellOrderStatus == 5 and SELL_MODE == 'LIMIT_WAIT':  ##  REQUEST SUBMITED CANCEL (5)
 
     sellOrderInspection(sniff, ns, 'CANCELED')
 
-  elif sellOrderStatus == 5 and sMODE != 'LIMIT_WAIT':  ##  REQUEST SUBMITED QUERY (5)
+  elif sellOrderStatus == 5 and SELL_MODE != 'LIMIT_WAIT':  ##  REQUEST SUBMITED QUERY (5)
 
     sellOrderInspection(sniff, ns, 'FILLED')
 
@@ -213,7 +213,7 @@ def setSellTarget(sniff, ns):
 
   sniff.data = SniffOrderUpdate.SellTarget(sniff.data, f'{targetPrice:.8f}')
 
-  if sMODE == 'LIMIT_WAIT':
+  if SELL_MODE == 'LIMIT_WAIT':
 
     sniff.data = SniffOrderUpdate.OrderStatus(sniff.data)  ## TARGET SET (1)
 
@@ -227,7 +227,7 @@ def sellOrder(sniff, ns):
 
   verifiedQty = Trade.LotSizeVerification(sniff.data, executedQty)
 
-  if sMODE == 'WAIT_MARKET':
+  if SELL_MODE == 'WAIT_MARKET':
 
     mockedMktPrice = Digest.LastPrice(ns.df)
 
@@ -240,7 +240,7 @@ def sellOrder(sniff, ns):
                                                   'NEW'
                                                   )
 
-  elif sMODE == 'WAIT_LIMIT':
+  elif SELL_MODE == 'WAIT_LIMIT':
 
     lastPrice = Digest.LastPrice(ns.df)
 
@@ -316,7 +316,7 @@ def sniffLogging(sniff, ns):
 
       Sniff.SaveData(sniff.data, sniff.market)
 
-    if stopLossExitMode == 'WHEN_EXPIRE' and expireByKlCount and not totalClosedKl < klTh:
+    if STOP_LOSS_EXIT_MODE == 'WHEN_EXPIRE' and EXPIRE_BY_KLINES and not totalClosedKl < KLINES_TH:
 
       thresholdReached(sniff, ns)
 
@@ -330,7 +330,7 @@ def sniffLogging(sniff, ns):
 
       Sniff.SaveData(sniff.data, sniff.market)
 
-      if dragBackExitMode == 'LIQUIDATE' or dragBackExitMode == 'HOLD_IMMEDIATELY' or dragBackExitMode == 'MITIGATE_IMMEDIATELY':
+      if DRAG_BACK_EXIT_MODE == 'LIQUIDATE' or DRAG_BACK_EXIT_MODE == 'HOLD_IMMEDIATELY' or DRAG_BACK_EXIT_MODE == 'MITIGATE_IMMEDIATELY':
 
         thresholdReached(sniff, ns)
 
@@ -340,15 +340,15 @@ def sniffLogging(sniff, ns):
 
       Sniff.SaveData(sniff.data, sniff.market)
 
-    if expireByKlCount and not totalClosedKl < klTh:
+    if EXPIRE_BY_KLINES and not totalClosedKl < KLINES_TH:
 
-      if dragBackExitMode == 'HOLD_WHEN_EXPIRE' or dragBackExitMode == 'MITIGATE_WHEN_EXPIRE':
+      if DRAG_BACK_EXIT_MODE == 'HOLD_WHEN_EXPIRE' or DRAG_BACK_EXIT_MODE == 'MITIGATE_WHEN_EXPIRE':
 
         thresholdReached(sniff, ns)
 
 def targetReached(sniff, ns):
 
-  if sMODE == 'LIMIT_WAIT':
+  if SELL_MODE == 'LIMIT_WAIT':
 
     sellOrderInspection(sniff, ns, 'FILLED')
 
@@ -360,7 +360,7 @@ def targetReached(sniff, ns):
 
 def thresholdReached(sniff, ns):
   
-  if sMODE == 'LIMIT_WAIT':
+  if SELL_MODE == 'LIMIT_WAIT':
 
     cancelCurrentSellOrder(sniff, ns)
 
@@ -675,21 +675,21 @@ def dragBackReset(sniff, ns):
 
   if currentPrice > dragBackTh:
 
-    if dragBackExitMode == 'LIQUIDATE' : stopLimitReset(sniff, ns)
+    if DRAG_BACK_EXIT_MODE == 'LIQUIDATE' : stopLimitReset(sniff, ns)
 
   else:
 
-    if dragBackExitMode == 'LIQUIDATE':
+    if DRAG_BACK_EXIT_MODE == 'LIQUIDATE':
 
       sniff.data = SniffOrderUpdate.SellOrderType(sniff.data, 'MARKET')
 
       sniff.data = SniffOrderUpdate.SellTarget(sniff.data, f'{currentPrice:.8f}')
 
-    elif dragBackExitMode == 'HOLD_IMMEDIATELY' or dragBackExitMode == 'HOLD_WHEN_EXPIRE':
+    elif DRAG_BACK_EXIT_MODE == 'HOLD_IMMEDIATELY' or DRAG_BACK_EXIT_MODE == 'HOLD_WHEN_EXPIRE':
 
       sniff.data = SniffOrderUpdate.SellOrderType(sniff.data, 'LIMIT')
 
-    elif dragBackExitMode == 'MITIGATE_IMMEDIATELY' or dragBackExitMode == 'MITIGATE_WHEN_EXPIRE':
+    elif DRAG_BACK_EXIT_MODE == 'MITIGATE_IMMEDIATELY' or DRAG_BACK_EXIT_MODE == 'MITIGATE_WHEN_EXPIRE':
 
       dragBackVal = SniffTradeRead.DragBackValue(sniff.data)
 

@@ -1,11 +1,4 @@
 ##
-# Minimun margin to consider a signal profitable
-# @1.7%
-# @var=float
-##
-DVG_PROFIT_MARGIN = 0.017
-
-##
 # Amount to trade per quote asset
 # @var=dict
 ##
@@ -16,3 +9,10 @@ DVG_TRADE_AMOUNT = {
                     'USDT': 25,
                     'BUSD': 25
                    }
+
+##
+# Minimun margin to consider a signal profitable
+# @1.7%
+# @var=float
+##
+DVG_PROFIT_MARGIN = 0.017

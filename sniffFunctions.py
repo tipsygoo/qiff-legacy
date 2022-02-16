@@ -7,8 +7,8 @@ from filemanager import listDir
 # from sniffbasedataprocessing import BaseData
 
 from config.directories.cft import ACTIVE_SNIFF_PATH
-from config.config import allIntervals
-from config.config import baseMarket, baseIntervals
+from config.indicators.cft import ALL_INTERVALS, BASE_INTERVALS
+from config.assets.cft import BASE_MARKET
 
 
 class Sniff():
@@ -54,7 +54,7 @@ class Sniff():
 
     normDict = { 'price' : -1, 'indicators' : normIndicators, 'sentiment' : normSentiment }
 
-    for interval in allIntervals:
+    for interval in ALL_INTERVALS:
 
       intervalDict[interval] = {
                                 'max' : -1, 
@@ -72,10 +72,10 @@ class Sniff():
                         'swiping_position' : -1,
                         'exchange' : {},
                         'base_data' : {
-                                        'market' : baseMarket,
+                                        'market' : BASE_MARKET,
                                         'updated_on' : '', # baseData['updated_on'] ,
                                         'price' :  '', # baseData['price'],
-                                        'interval' : baseIntervals[-1]
+                                        'interval' : BASE_INTERVALS[-1]
                                       },
                         'intervals' : intervalDict,
                         'trade' : {
@@ -139,7 +139,7 @@ class Sniff():
                        }
                   }
 
-    for baseInterval in baseIntervals:
+    for baseInterval in BASE_INTERVALS:
 
       sniff[market]['intervals'][baseInterval] = '' #baseData['intervals'][baseInterval]
 

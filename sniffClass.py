@@ -22,9 +22,9 @@ from snifftradeFunctions import SniffTradeRead, SniffTradeUpdate
 
 from filemanager import verifyIfFileExists, FolderHandling
 
-from config import swipingActive
-from config import tradeInterval, upperInterval
+from config.strategy.cft import SWIPING_ACTIVE
 from config.directories.cft import TEMP_SNIFF_DATA_PATH
+from config.indicators.cft import TRADE_INTERVAL, UPPER_INTERVAL
 
 from binaryfiles import readBinary, saveBinary
 
@@ -91,7 +91,7 @@ class SniffClass:
 
           if self.market in self.qiffEnv.topMarkets:
 
-            if swipingActive:
+            if SWIPING_ACTIVE:
 
               inspectMarket = False
 
@@ -160,10 +160,10 @@ class SniffClass:
 
   def InitializeData(self, ns):
 
-    df = DataFrame.ConstructWithKlines(self.market, tradeInterval, ns.df)
+    df = DataFrame.ConstructWithKlines(self.market, TRADE_INTERVAL, ns.df)
     ns.df, ns.rt_df = DataFrame.UpdateKlines(self, df, ns.rt_df)
 
-    ns.u_df = DataFrame.ConstructWithKlines(self.market, upperInterval, ns.u_df)
+    ns.u_df = DataFrame.ConstructWithKlines(self.market, UPPER_INTERVAL, ns.u_df)
 
     SubProcess.ComputeIndicators(self.market, ns)
     Indicators.Update(ns)

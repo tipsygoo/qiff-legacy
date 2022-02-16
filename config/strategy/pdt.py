@@ -1,5 +1,5 @@
 ##
-# Buy and sell orders stages
+# Buy and sell orders stage reference
 # @var=tuple
 ##
 ORDER_STAGE = (
@@ -13,7 +13,7 @@ ORDER_STAGE = (
               )
 
 ##
-# Test stages
+# Test stage reference
 # @var=tuple
 ##
 TEST_STAGE = (
@@ -24,7 +24,7 @@ TEST_STAGE = (
               )
 
 ##
-# Trade stages
+# Trade stage reference
 # @var=tuple
 ##
 TRADE_STAGE = (

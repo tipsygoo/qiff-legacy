@@ -14,7 +14,7 @@ from ktheaders import klinesCustomHeaders
 from basemarketindicators import MarketIndicators
 
 from config.directories.cft import BASE_INDICATORS_FOLDER
-from config import baseIntervals, macdFlagLevels, rsiFlagLevels
+from config.indicators.cft import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS, BASE_INTERVALS
 
 
 class BaseIndicator(object):
@@ -193,7 +193,7 @@ class IndicatorUpdate(object):
 
     baseIndicator[market]['intervals'][interval]['normalization']['indicators']['rsi']['last_value'] = lastRSI/100
     baseIndicator[market]['intervals'][interval]['normalization']['indicators']['rsi']['direction_flag']['flag'] = int(rsiDirectionFlag)
-    baseIndicator[market]['intervals'][interval]['normalization']['indicators']['rsi']['direction_flag']['level'] = Normalize.FeatureScaling(rsiFlagLevel, 0, len(rsiFlagLevels))
+    baseIndicator[market]['intervals'][interval]['normalization']['indicators']['rsi']['direction_flag']['level'] = Normalize.FeatureScaling(rsiFlagLevel, 0, len(RSI_FLAG_LEVELS))
 
     return baseIndicator
 
@@ -213,7 +213,7 @@ class IndicatorUpdate(object):
     baseIndicator[market]['intervals'][interval]['normalization']['indicators']['macd']['cicle'] = Normalize.Cicle(macdCicle)
     baseIndicator[market]['intervals'][interval]['normalization']['indicators']['macd']['cross_level'] = macdCrossLevel
     baseIndicator[market]['intervals'][interval]['normalization']['indicators']['macd']['direction_flag']['flag'] = int(flag)
-    baseIndicator[market]['intervals'][interval]['normalization']['indicators']['macd']['direction_flag']['level'] = Normalize.FeatureScaling(level, 0, len(macdFlagLevels))
+    baseIndicator[market]['intervals'][interval]['normalization']['indicators']['macd']['direction_flag']['level'] = Normalize.FeatureScaling(level, 0, len(MACD_FLAG_LEVELS))
 
     return baseIndicator
 
@@ -240,7 +240,7 @@ class SubProcess(object):
 
     for market in markets:
 
-      for interval in baseIntervals:
+      for interval in BASE_INTERVALS:
       
         instances.append(marketsDict[market].intervalDict[interval]['initialize_P'])
 
@@ -265,7 +265,7 @@ def createMarketsDictionary(markets):
     marketsDict[market] = MarketIndicators(
                                             market,
                                             pd.DataFrame(columns = klinesCustomHeaders),
-                                            baseIntervals
+                                            BASE_INTERVALS
                                           ) 
 
   return marketsDict
@@ -276,7 +276,7 @@ def constructAndSave(marketObject, markets):
 
   for market in markets: 
 
-    for interval in baseIntervals:
+    for interval in BASE_INTERVALS:
 
       baseIndicator = BaseIndicator.Construct(market, interval)
 

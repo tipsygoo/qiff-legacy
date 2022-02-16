@@ -12,7 +12,7 @@ from controllers.signals.trade import SignalTradeUpdate
 from controllers.signals.exchange import SignalExchangeRead
 from controllers.signals.arbitrage import SignalArbitrageRead
 
-from config.exchange.binance import BINANCE_TRADING_FEE
+from config.exchange.binance import TRADING_FEE
 from config.directories.pdt import ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER
 
 
@@ -114,7 +114,7 @@ class SignalTrade():
 
       returnedAmount = SignalOrderRead.SwapOrderCmlQuantity(signalData)
 
-    fees = (investedAmount + soldAmount + returnedAmount) * BINANCE_TRADING_FEE
+    fees = (investedAmount + soldAmount + returnedAmount) * TRADING_FEE
 
     profit = Helper.SafeDivision((returnedAmount - investedAmount - fees) * 100, investedAmount)
 

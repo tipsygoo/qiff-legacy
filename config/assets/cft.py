@@ -1,4 +1,10 @@
 ##
+# Reference market use to help predict trade
+# @var=string
+##
+BASE_MARKET = 'BTCUSDT'
+
+##
 # Quote assets to include for trading
 # @var=list
 ##

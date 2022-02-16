@@ -5,13 +5,12 @@ from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 
-from config.config import buyStatus, sellStatus
-
 from controllers.signals.signal import Signal
 from controllers.signals.arbitrage import SignalArbitrageRead
 from controllers.signals.orders import SignalOrderUpdate, SignalOrderRead
 
 from config.strategy.pdt import ORDER_STAGE
+from config.strategy.cft import BUY_ORDER_STAGE, SELL_ORDER_STAGE
 
 
 class FilterNotification(object):
@@ -30,7 +29,7 @@ class FilterNotification(object):
                                   '<b>BUY ORDER PARAMS FAIL</b>',
                                   '<i>' + recentErrorMsg + '</i>',
                                   'Market: ' + market,
-                                  'Status: ' + buyStatus[status],
+                                  'Status: ' + BUY_ORDER_STAGE[status],
                                   'Qty: ' + str(qty),
                                   'Price: ' + f'{price:.8f}'
                                   ])
@@ -81,7 +80,7 @@ class RejectionNotification(object):
     message = Notify.SetMessage([
                                  '<b>BUY ORDER REJECTION</b>',
                                  'Market: ' + market,
-                                 'Status: ' + buyStatus[status],
+                                 'Status: ' + BUY_ORDER_STAGE[status],
                                  'Qty: ' + str(qty),
                                  'Price: ' + f'{price:.8f}'
                                 ])
@@ -120,7 +119,7 @@ class RejectionNotification(object):
                                  '<b>SELL ORDER REJECTION</b>',
                                  '<i>Complete pending trade</i>',
                                  'Market: ' + market,
-                                 'Status: ' + sellStatus[status],
+                                 'Status: ' + SELL_ORDER_STAGE[status],
                                  'Type: ' + orderType,
                                  'Qty: ' + str(qty),
                                  'Target: ' + f'{target:.8f}',
@@ -182,7 +181,7 @@ class SubmitFailureNotification(object):
                                   '<i>' + recentErrorMsg + '</i>',
                                   'Trade cancelled',
                                   'Market: ' + market,
-                                  'Status: ' + buyStatus[status]
+                                  'Status: ' + BUY_ORDER_STAGE[status]
                                   ])
 
       Notify.Send(message)
@@ -205,7 +204,7 @@ class SubmitFailureNotification(object):
                                   '<b>BUY QUERY SUBMIT FAILURE</b>',
                                   '<i>' + recentErrorMsg + '</i>',
                                   'Market: ' + market,
-                                  'Status: ' + buyStatus[status],
+                                  'Status: ' + BUY_ORDER_STAGE[status],
                                   'Buy Order ID: ' + str(orderId)
                                   ])
 
@@ -231,7 +230,7 @@ class SubmitFailureNotification(object):
                                   '<b>SELL ORDER SUBMIT FAILURE</b>',
                                   '<i>' + recentErrorMsg + '</i>',
                                   'Market: ' + market,
-                                  'Status: ' + sellStatus[status],
+                                  'Status: ' + SELL_ORDER_STAGE[status],
                                   'Type: ' + orderType,
                                   'Qty: ' + str(qty),
                                   'Target: ' + f'{target:.8f}',
@@ -258,7 +257,7 @@ class SubmitFailureNotification(object):
                                   '<b>SELL QUERY SUBMIT FAILURE</b>',
                                   '<i>' + recentErrorMsg + '</i>',
                                   'Market: ' + market,
-                                  'Status: ' + sellStatus[status],
+                                  'Status: ' + SELL_ORDER_STAGE[status],
                                   'Sell Order ID: ' + str(orderId)
                                   ])
 
@@ -282,7 +281,7 @@ class SubmitFailureNotification(object):
                                   '<b>CANCEL SELL ORDER SUBMIT FAILURE</b>',
                                   '<i>' + recentErrorMsg + '</i>',
                                   'Market: ' + market,
-                                  'Status: ' + sellStatus[status],
+                                  'Status: ' + SELL_ORDER_STAGE[status],
                                   'Sell Order ID: ' + str(orderId),
                                   ]) 
 

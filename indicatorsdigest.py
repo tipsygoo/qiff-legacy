@@ -3,7 +3,7 @@ import numpy as np
 from unpackfunctions import Unpack
 from labels import Indi, LBL, nToLabel
 
-from config.config import macdFlagLevels, rsiFlagLevels
+from config.indicators.cft import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS
 
 
 class MACDData(object):
@@ -485,13 +485,13 @@ class IndicatorFlag(object):
 
   def RSI(deltas):
 
-    lowestLevel = rsiFlagLevels[-1]
+    lowestLevel = RSI_FLAG_LEVELS[-1]
 
-    controlLevel = rsiFlagLevels[0]
+    controlLevel = RSI_FLAG_LEVELS[0]
 
     while controlLevel != lowestLevel:
 
-      for level in rsiFlagLevels:
+      for level in RSI_FLAG_LEVELS:
 
         downIsTrue = deltas < 0 # Downs
 
@@ -517,7 +517,7 @@ class IndicatorFlag(object):
 
     if directions:
 
-      for level in macdFlagLevels:
+      for level in MACD_FLAG_LEVELS:
 
         if len(directions) > level:
 

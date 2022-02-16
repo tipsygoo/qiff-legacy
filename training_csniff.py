@@ -7,12 +7,11 @@ from filemanager import listDir
 
 from baseindicator import BaseIndicator
 
-from config import tradingFee, profitMargin
-from config import stopLossMargin, dragBackMargin
-
 from training_filemanager import TrainingFolderHandling
 
 from training_config import csniffActiveFolder
+from training_config import tradingFee, profitMargin
+from training_config import stopLossMargin, dragBackMargin
 
 
 class CompactSniff(object):

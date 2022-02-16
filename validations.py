@@ -1,31 +1,31 @@
 import sys
 
-from config import expireByKlCount
-from config import tradeMode, bMODE, sMODE
-from config import swipingActive, simultaneousSniffers
-from config import targetExitMode, stopLossExitMode, dragBackExitMode
-from config import targetExitAllowedMode, stopLossExitAllowedMode, dragBackExitAllowedMode
+from config.strategy.cft import EXPIRE_BY_KLINES
+from config.strategy.cft import SWIPING_ACTIVE, SIMULTANEOUS_SNIFFERS
+from config.strategy.cft import ALLOWED_TRADE_MODES, BUY_MODE, SELL_MODE
+from config.strategy.cft import TARGET_EXIT_MODE, STOP_LOSS_EXIT_MODE, DRAG_BACK_EXIT_MODE
+from config.strategy.cft import ALLOWED_TARGET_EXIT_MODES, ALLOWED_STOPLOSS_EXIT_MODES, ALLOWED_DRAG_BACK_EXIT_MODES
 
 
 class Validate(object):
 
   def Config():
 
-    if bMODE not in tradeMode['BUY'] : sys.exit('bMODE not allowed')
+    if BUY_MODE not in ALLOWED_TRADE_MODES['BUY'] : sys.exit('BUY_MODE not allowed')
 
-    if sMODE not in tradeMode['SELL'] : sys.exit('sMODE not allowed')
+    if SELL_MODE not in ALLOWED_TRADE_MODES['SELL'] : sys.exit('SELL_MODE not allowed')
 
-    if targetExitMode not in targetExitAllowedMode : sys.exit('targetExitMode not allowed')
+    if TARGET_EXIT_MODE not in ALLOWED_TARGET_EXIT_MODES : sys.exit('TARGET_EXIT_MODE not allowed')
 
-    if stopLossExitMode not in stopLossExitAllowedMode : sys.exit('stopLossExitMode not allowed')
+    if STOP_LOSS_EXIT_MODE not in ALLOWED_STOPLOSS_EXIT_MODES : sys.exit('STOP_LOSS_EXIT_MODE not allowed')
 
-    if dragBackExitMode not in dragBackExitAllowedMode : sys.exit('dragBackExitMode not allowed')
+    if DRAG_BACK_EXIT_MODE not in ALLOWED_DRAG_BACK_EXIT_MODES : sys.exit('DRAG_BACK_EXIT_MODE not allowed')
 
-    if stopLossExitMode == 'WHEN_EXPIRE' and not expireByKlCount : sys.exit('Expired by Kl count is off for stopLossExitMode')
+    if STOP_LOSS_EXIT_MODE == 'WHEN_EXPIRE' and not EXPIRE_BY_KLINES : sys.exit('Expired by Kl count is off for STOP_LOSS_EXIT_MODE')
 
-    if dragBackExitMode == 'HOLD_WHEN_EXPIRE' and not expireByKlCount : sys.exit('Expired by Kl count is off for dragBackExitMode')
+    if DRAG_BACK_EXIT_MODE == 'HOLD_WHEN_EXPIRE' and not EXPIRE_BY_KLINES : sys.exit('Expired by Kl count is off for DRAG_BACK_EXIT_MODE')
 
-    if dragBackExitMode == 'MITIGATE_WHEN_EXPIRE' and not expireByKlCount : sys.exit('Expired by Kl count is off for dragBackExitMode')
+    if DRAG_BACK_EXIT_MODE == 'MITIGATE_WHEN_EXPIRE' and not EXPIRE_BY_KLINES : sys.exit('Expired by Kl count is off for DRAG_BACK_EXIT_MODE')
 
-    if swipingActive and simultaneousSniffers <= 1 : sys.exit('simultaneousSniffers has to be greater than 1')
+    if SWIPING_ACTIVE and SIMULTANEOUS_SNIFFERS <= 1 : sys.exit('SIMULTANEOUS_SNIFFERS has to be greater than 1')
 

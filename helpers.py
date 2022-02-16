@@ -5,8 +5,9 @@ from random import randint
 from datetime import timedelta
 from datetime import datetime as dt
 
-from config.config import dynamicTrailStopMargin
-from config.config import quoteAssets, tradeInterval, allIntervals
+from config.assets.cft import QUOTE_ASSETS
+from config.trade.cft import DYNAMIC_TRAIL_STOP_MARGIN
+from config.indicators.cft import TRADE_INTERVAL, ALL_INTERVALS
 
 
 class Stamp(object):
@@ -112,31 +113,31 @@ class Helper(object):
 
       usefulIntervals = []
 
-      for interval in allIntervals:
+      for interval in ALL_INTERVALS:
 
-        if interval != tradeInterval:
+        if interval != TRADE_INTERVAL:
 
           usefulIntervals.append(interval)
 
       return usefulIntervals
 
-    return allIntervals
+    return ALL_INTERVALS
 
   def GetAboveIntervals():
 
-    allIntervals = Helper.GetUsefulIntervals(True)
+    ALL_INTERVALS = Helper.GetUsefulIntervals(True)
 
-    if tradeInterval in allIntervals:
+    if TRADE_INTERVAL in ALL_INTERVALS:
 
-      tradingIntervalIndex = allIntervals.index(tradeInterval)
+      tradingIntervalIndex = ALL_INTERVALS.index(TRADE_INTERVAL)
 
-      if tradingIntervalIndex < len(allIntervals) - 1:
+      if tradingIntervalIndex < len(ALL_INTERVALS) - 1:
 
         aboveIntervals = []
 
-        for i in range(tradingIntervalIndex + 1 , len(allIntervals)):
+        for i in range(tradingIntervalIndex + 1 , len(ALL_INTERVALS)):
 
-          aboveIntervals.append(allIntervals[i])
+          aboveIntervals.append(ALL_INTERVALS[i])
 
         return aboveIntervals
 
@@ -158,7 +159,7 @@ class Helper(object):
 
     return params
 
-  def GetQuoteAsset(market, quoteAssets = quoteAssets):
+  def GetQuoteAsset(market, quoteAssets = QUOTE_ASSETS):
 
     for quoteAsset in quoteAssets:
 
@@ -170,7 +171,7 @@ class Helper(object):
 
     return False
 
-  def GetBaseAsset(market, quoteAssets = quoteAssets):
+  def GetBaseAsset(market, quoteAssets = QUOTE_ASSETS):
 
     for quoteAsset in quoteAssets:
 
@@ -198,9 +199,9 @@ class Helper(object):
 
   def TransformRegistryForDynamicTrailIdx(registries):
 
-    if registries >= len(dynamicTrailStopMargin) - 1:
+    if registries >= len(DYNAMIC_TRAIL_STOP_MARGIN) - 1:
 
-      registries = len(dynamicTrailStopMargin) - 1
+      registries = len(DYNAMIC_TRAIL_STOP_MARGIN) - 1
 
     return registries
 

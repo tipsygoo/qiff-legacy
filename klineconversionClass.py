@@ -2,7 +2,7 @@ import pandas as pd
 
 from helpers import Stamp
 
-from config import reSampleTime
+from config.indicators.cft import RESAMPLE_TIME
 
 
 def setTimeIndex(tradeDf):
@@ -45,7 +45,7 @@ class KlineConvertion(object):
 
     tradeDf = setTimeIndex(tradeDf)
 
-    convertedKlines = tradeDf.resample(reSampleTime).agg({
+    convertedKlines = tradeDf.resample(RESAMPLE_TIME).agg({
                                                           'Open Time':'first',
                                                           'Open Price':'first',
                                                           'High Price':'max',

@@ -13,7 +13,7 @@ from snifforderFunctions import SniffOrderRead
 from sniffexchangeFunctions import SniffExchangeRead
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from config.exchange.binance import BINANCE_TRADING_FEE
+from config.exchange.binance import TRADING_FEE
 
 
 class Trade(object):
@@ -116,7 +116,7 @@ class Trade(object):
 
     boughtPrice = SniffOrderRead.BuyOrderPrice(sniffData)
 
-    profitReference =  round(boughtPrice * (1 + 2 * BINANCE_TRADING_FEE), 8)
+    profitReference =  round(boughtPrice * (1 + 2 * TRADING_FEE), 8)
 
     return profitReference
 
@@ -205,9 +205,9 @@ class Trade(object):
 
         sellAmount = sellPrice * buyQty
 
-      buyFee = buyInvestment * BINANCE_TRADING_FEE
+      buyFee = buyInvestment * TRADING_FEE
 
-      sellFee = sellAmount * BINANCE_TRADING_FEE
+      sellFee = sellAmount * TRADING_FEE
 
       totalFee = buyFee + sellFee
 
@@ -226,7 +226,7 @@ class Trade(object):
 
       buyInvestment = buyPrice * buyQty
 
-      buyFee = buyInvestment * BINANCE_TRADING_FEE
+      buyFee = buyInvestment * TRADING_FEE
 
       returnedAmount = buyInvestment - buyFee
 

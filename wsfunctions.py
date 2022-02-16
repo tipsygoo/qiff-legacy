@@ -7,7 +7,7 @@ from notify import Notify
 
 from connections import binanceSocket
 
-from config import tradeInterval
+from config.indicators.cft import TRADE_INTERVAL
 
 
 class WSFunction(object):
@@ -26,15 +26,15 @@ class WSFunction(object):
 
         if n < totalMarkets - 1:
 
-          stream = stream + market + '@kline_' + tradeInterval + '/'
+          stream = stream + market + '@kline_' + TRADE_INTERVAL + '/'
 
         else:
 
-          stream = stream + market + '@kline_' + tradeInterval
+          stream = stream + market + '@kline_' + TRADE_INTERVAL
 
     elif totalMarkets:
 
-      stream = markets[0].lower() + '@kline_' + tradeInterval
+      stream = markets[0].lower() + '@kline_' + TRADE_INTERVAL
 
     return stream
 

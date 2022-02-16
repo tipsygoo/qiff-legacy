@@ -5,7 +5,7 @@ from topassets import Tops
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
-from config import simultaneousSniffers
+from config.strategy.cft import SIMULTANEOUS_SNIFFERS
 
 
 def marketsToSwept(markets):
@@ -31,13 +31,13 @@ class Swiping(object):
 
     totalMarkets = len(sweepMarkets)
 
-    nsMain.swipingPositions = math.ceil(totalMarkets / simultaneousSniffers)
+    nsMain.swipingPositions = math.ceil(totalMarkets / SIMULTANEOUS_SNIFFERS)
 
     for position in range(nsMain.swipingPositions):
 
-      start = position * simultaneousSniffers
+      start = position * SIMULTANEOUS_SNIFFERS
 
-      endIdx = start + simultaneousSniffers
+      endIdx = start + SIMULTANEOUS_SNIFFERS
 
       end = endIdx if endIdx < totalMarkets else totalMarkets
 

@@ -1,4 +1,4 @@
-from config.config import sMODE
+from config.strategy.cft import SELL_MODE
 
 from trade import Trade
 
@@ -59,7 +59,7 @@ class Handle():
 
     elif sellStatus == 2:  ## OPENED FOR LIMIT_WAIT || TARGET SET FOR WAIT_MARKET [LOGGING]
 
-      if sMODE == 'LIMIT_WAIT':
+      if SELL_MODE == 'LIMIT_WAIT':
 
         if not SniffTradeRead.TargetReached(sniff.data):
 

@@ -1,12 +1,13 @@
 from filemanager import JsonFile
 
 from config.directories.cft import BASE_INDICATORS_FOLDER
-from config import baseMarket, baseIntervals
+from config.indicators.cft import BASE_INTERVALS
+from config.assets.cft import BASE_MARKET
 
 
 def arrangeBaseData(baseData):
 
-  for baseInterval in baseIntervals:
+  for baseInterval in BASE_INTERVALS:
 
     rsiLastValue = baseData['intervals'][baseInterval]['indicators']['rsi']['last_value']
     rsiDirection = baseData['intervals'][baseInterval]['indicators']['rsi']['direction_flag']['level']
@@ -46,11 +47,11 @@ class BaseData(object):
 
   def Get():
 
-    fileName = baseMarket + '.json'
+    fileName = BASE_MARKET + '.json'
 
     baseDict = JsonFile.Load(fileName, BASE_INDICATORS_FOLDER)
 
-    baseData = arrangeBaseData(baseDict[baseMarket])
+    baseData = arrangeBaseData(baseDict[BASE_MARKET])
 
     return baseData
 
