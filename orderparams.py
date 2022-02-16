@@ -1,16 +1,17 @@
 
 from trade import Trade
-from helpers import Helper
+from utilities.helpers import Helper
 from binance import Binance
 from indicatorsdigest import Digest
 
 from snifforderFunctions import SniffOrderRead
 
-from config import tradeAmount, tradingFee
-from config import profitMargin, stdProfitInc
-from config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
+from config.config import tradeAmount, tradingFee
+from config.config import profitMargin, stdProfitInc
+from config.config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
 
-from divergenceConfig import DVG_QUOTE_ASSETS, DVG_TRADE_AMOUNT
+from config.trade.pdt import DVG_TRADE_AMOUNT
+from config.assets.pdt import DVG_QUOTE_ASSETS
 
 
 class BuyOrderParams(object):
