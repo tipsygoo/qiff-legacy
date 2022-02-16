@@ -1,12 +1,12 @@
-from config import sMODE
+from config.config import sMODE
 
 from trade import Trade
 
 from snifforderFunctions import SniffOrderRead
 from snifftradeFunctions import SniffTradeRead
 
-from tradeSignal import SignalTrade
-from signalFunctionsOrder import SignalOrderRead
+from strategy.trade.trade_signal import SignalTrade
+from controllers.signals.orders import SignalOrderRead
 
 from apinotifications import FilterNotification, RejectionNotification, SubmitFailureNotification
 
