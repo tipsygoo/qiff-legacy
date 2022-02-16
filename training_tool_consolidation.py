@@ -3,7 +3,7 @@ import pandas as pd
 
 from getopt import getopt
 
-from helpers import Helper, Stamp
+from utilities.helpers import Helper, Stamp
 from filemanager import listDir
 
 from training_ktheaders import trainingDataHeaders

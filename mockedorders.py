@@ -3,7 +3,7 @@ from orders import OrderId
 
 from snifforderFunctions import SniffOrderRead
 
-from helpers import Helper
+from utilities.helpers import Helper
 
 class MockedOrder():
 

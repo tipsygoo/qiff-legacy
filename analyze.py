@@ -1,4 +1,4 @@
-from helpers import Helper
+from utilities.helpers import Helper
 from unpackfunctions import Unpack
 from indicatorsdigest import Digest, MACDData, IndicatorFlag
 

@@ -1,4 +1,4 @@
-from formatting import Text
+from utilities.formatting import Text
 
 from filemanager import FileHandling
 

@@ -4,8 +4,8 @@ import pandas as pd
 from time import sleep
 from multiprocessing import Process, Manager
 
-from helpers import Stamp
-from formatting import Text
+from utilities.helpers import Stamp
+from utilities.formatting import Text
 
 from strategy import Strategy
 

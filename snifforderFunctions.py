@@ -1,4 +1,4 @@
-from helpers import Helper
+from utilities.helpers import Helper
 
 
 class SniffOrderUpdate(object):

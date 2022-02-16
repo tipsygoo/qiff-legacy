@@ -3,9 +3,9 @@ import json
 
 import pandas as pd
 
-from helpers import Helper, Stamp
+from utilities.helpers import Helper, Stamp
 
-from formatting import Text
+from utilities.formatting import Text
 
 from exchangeinfo import Exchange
 from unpackfunctions import Unpack

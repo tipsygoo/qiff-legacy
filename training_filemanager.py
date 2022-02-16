@@ -1,4 +1,4 @@
-from helpers import Stamp
+from utilities.helpers import Stamp
 from cmdfunctions import CMD
 
 from training_config import csniffersFolder, csniffActiveFolder

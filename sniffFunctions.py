@@ -1,6 +1,6 @@
 import json
 
-from helpers import Helper, Stamp
+from utilities.helpers import Helper, Stamp
 
 from filemanager import listDir
 

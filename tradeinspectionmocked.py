@@ -1,5 +1,5 @@
-from helpers import Stamp
-from formatting import FormatString
+from utilities.helpers import Stamp
+from utilities.formatting import FormatString
 
 from indicatorsdigest import Digest
 

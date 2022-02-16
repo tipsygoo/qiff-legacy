@@ -1,8 +1,7 @@
 import os
 
-from formatting import Text
-
-from helpers import Stamp
+from utilities.helpers import Stamp
+from utilities.formatting import Text
 
 path = os.getcwd() + '/logs/'
 

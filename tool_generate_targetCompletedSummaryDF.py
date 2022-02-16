@@ -6,9 +6,9 @@ import json
 
 import pandas as pd
 
-from formatting import Text
+from utilities.formatting import Text
 
-from helpers import Stamp, DateTime, Helper
+from utilities.helpers import Stamp, DateTime, Helper
 
 from filemanager import listDir
 

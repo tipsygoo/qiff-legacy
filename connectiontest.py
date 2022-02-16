@@ -1,6 +1,6 @@
 from time import sleep
 
-from formatting import Text
+from utilities.formatting import Text
 from cmdfunctions import CMD
 
 ##

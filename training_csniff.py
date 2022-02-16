@@ -1,7 +1,7 @@
 import json
 
-from helpers import Stamp
-from formatting import Text
+from utilities.helpers import Stamp
+from utilities.formatting import Text
 
 from filemanager import listDir
 
