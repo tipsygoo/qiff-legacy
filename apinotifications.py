@@ -1,17 +1,17 @@
 from notify import Notify
-from helpers import Helper
+from utilities.helpers import Helper
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 
-from config import buyStatus, sellStatus
+from config.config import buyStatus, sellStatus
 
-from signalFunctions import Signal
-from signalFunctionsArbitrage import SignalArbitrageRead
-from signalFunctionsOrder import SignalOrderUpdate, SignalOrderRead
+from controllers.signals.signal import Signal
+from controllers.signals.arbitrage import SignalArbitrageRead
+from controllers.signals.orders import SignalOrderUpdate, SignalOrderRead
 
-from divergenceConfig import ORDER_STAGE
+from config.strategy.pdt import ORDER_STAGE
 
 
 class FilterNotification(object):
