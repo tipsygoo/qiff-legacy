@@ -4,7 +4,7 @@ from notify import Notify
 
 from klines import GetValue
 
-from helpers import Helper, Stamp
+from utilities.helpers import Helper, Stamp
 
 from filemanager import FileHandling
 
@@ -13,7 +13,7 @@ from snifforderFunctions import SniffOrderRead
 from sniffexchangeFunctions import SniffExchangeRead
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from config import tradingFee
+from config.exchange.binance import BINANCE_TRADING_FEE
 
 
 class Trade(object):
@@ -116,7 +116,7 @@ class Trade(object):
 
     boughtPrice = SniffOrderRead.BuyOrderPrice(sniffData)
 
-    profitReference =  round(boughtPrice * (1 + 2 * tradingFee), 8)
+    profitReference =  round(boughtPrice * (1 + 2 * BINANCE_TRADING_FEE), 8)
 
     return profitReference
 
@@ -205,9 +205,9 @@ class Trade(object):
 
         sellAmount = sellPrice * buyQty
 
-      buyFee = buyInvestment * tradingFee
+      buyFee = buyInvestment * BINANCE_TRADING_FEE
 
-      sellFee = sellAmount * tradingFee
+      sellFee = sellAmount * BINANCE_TRADING_FEE
 
       totalFee = buyFee + sellFee
 
@@ -226,7 +226,7 @@ class Trade(object):
 
       buyInvestment = buyPrice * buyQty
 
-      buyFee = buyInvestment * tradingFee
+      buyFee = buyInvestment * BINANCE_TRADING_FEE
 
       returnedAmount = buyInvestment - buyFee
 
