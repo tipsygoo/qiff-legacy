@@ -12,5 +12,6 @@ tools/
 /training/
 
 *cache*
+*checkpoints*
 
 credentials.py
