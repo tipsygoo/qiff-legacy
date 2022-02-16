@@ -16,7 +16,7 @@ from filemanager import verifyIfFileExists, FileHandling, FolderHandling
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
-from config import assetPriceThreshold
+from config.assets.cft import MINIMUN_ASSET_PRICE
 from config.directories.cft import TEMP_SNIFF_DATA_PATH
 
 
@@ -301,7 +301,7 @@ class Filter(object):
       for n in range(0, quoteAssetDF.shape[0]):
 
         if (
-            quoteAssetDF.iloc[n][LBL.lastP] > assetPriceThreshold[quoteAsset]
+            quoteAssetDF.iloc[n][LBL.lastP] > MINIMUN_ASSET_PRICE[quoteAsset]
             and quoteAssetDF.iloc[n][LBL.lastP] < quoteAssetDF.iloc[n][LBL.askP]
             and quoteAssetDF.iloc[n][LBL.baV] > baseVolLowTh
             and quoteAssetDF.iloc[n][LBL.qaV] > quoteVolLowTh
@@ -359,7 +359,7 @@ class Filter(object):
       for n in range(0, quoteAssetDF.shape[0]):
 
         if (
-            quoteAssetDF.iloc[n][LBL.lastP] > assetPriceThreshold[quoteAsset]
+            quoteAssetDF.iloc[n][LBL.lastP] > MINIMUN_ASSET_PRICE[quoteAsset]
             and quoteAssetDF.iloc[n][LBL.lastP] < quoteAssetDF.iloc[n][LBL.askP]
             and quoteAssetDF.iloc[n][LBL.baV] > baseVolLowTh
             and quoteVolHighTh > quoteAssetDF.iloc[n][LBL.qaV] > quoteVolLowTh

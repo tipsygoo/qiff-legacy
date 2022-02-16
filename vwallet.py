@@ -1,14 +1,14 @@
 from account import BinanceWallet
 
-from config import quoteAssets
-from divergenceConfig import DVG_QUOTE_ASSETS
+from config.assets.cft import QUOTE_ASSETS
+from config.assets.pdt import DVG_QUOTE_ASSETS
 
 
 class VirtualWallet():
 
   def __init__(self):
 
-    self.assets = set(a for a in quoteAssets + DVG_QUOTE_ASSETS)
+    self.assets = set(a for a in QUOTE_ASSETS + DVG_QUOTE_ASSETS)
 
     self.balance = dict((asset, 0) for asset in self.assets)
 

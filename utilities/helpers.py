@@ -5,8 +5,9 @@ from random import randint
 from datetime import timedelta
 from datetime import datetime as dt
 
+from config.assets.cft import QUOTE_ASSETS
 from config.config import dynamicTrailStopMargin
-from config.config import quoteAssets, tradeInterval, allIntervals
+from config.config import tradeInterval, allIntervals
 
 
 class Stamp(object):
@@ -158,7 +159,7 @@ class Helper(object):
 
     return params
 
-  def GetQuoteAsset(market, quoteAssets = quoteAssets):
+  def GetQuoteAsset(market, quoteAssets = QUOTE_ASSETS):
 
     for quoteAsset in quoteAssets:
 
@@ -170,7 +171,7 @@ class Helper(object):
 
     return False
 
-  def GetBaseAsset(market, quoteAssets = quoteAssets):
+  def GetBaseAsset(market, quoteAssets = QUOTE_ASSETS):
 
     for quoteAsset in quoteAssets:
 
@@ -186,7 +187,7 @@ class Helper(object):
 
     # baseMarkets = []
 
-    # for asset in quoteAssets:
+    # for asset in QUOTE_ASSETS:
 
     #   if asset != 'USDT':
 

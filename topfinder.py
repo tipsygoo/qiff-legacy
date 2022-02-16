@@ -10,7 +10,7 @@ from blacklisting import BlackList, WhiteList
 from sniffFunctions import Sniff
 from sniffexchangeFunctions import SniffExchangeUpdate
 
-from config import quoteAssets
+from config.assets.cft import QUOTE_ASSETS
 
 
 def controlListsData():
@@ -73,8 +73,8 @@ class TopFinder():
 
     blkMarkets, blkObject, whtMarkets = controlListsData()
 
-    # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
-    currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
+    # currentAssets = Filter.HighVols(df, blkMarkets, QUOTE_ASSETS)
+    currentAssets = Filter.QuoteVolWindow(df, blkMarkets, QUOTE_ASSETS)
 
     if currentAssets:
 
@@ -84,8 +84,8 @@ class TopFinder():
 
         blkMarkets = processBlackMarkets(blkMarkets, newBlkItemFlag)
 
-        # currentAssets = Filter.HighVols(df, blkMarkets, quoteAssets)
-        currentAssets = Filter.QuoteVolWindow(df, blkMarkets, quoteAssets)
+        # currentAssets = Filter.HighVols(df, blkMarkets, QUOTE_ASSETS)
+        currentAssets = Filter.QuoteVolWindow(df, blkMarkets, QUOTE_ASSETS)
 
         TopObject.Dump(topData, currentAssets)
 
