@@ -4,17 +4,17 @@ from helpers import Helper, Stamp
 
 from filemanager import listDir
 
-from sniffbasedataprocessing import BaseData
+# from sniffbasedataprocessing import BaseData
 
-from config import activeSniffFolder, allIntervals
-from config import baseMarket, baseIntervals
+from config.config import activeSniffFolder, allIntervals
+from config.config import baseMarket, baseIntervals
 
 
 class Sniff():
 
   def Construct(market):
 
-    baseData = BaseData.Get()
+    # baseData = BaseData.Get()
 
     intervalDict = {}
 
@@ -72,8 +72,8 @@ class Sniff():
                         'exchange' : {},
                         'base_data' : {
                                         'market' : baseMarket,
-                                        'updated_on' : baseData['updated_on'] ,
-                                        'price' : baseData['price'],
+                                        'updated_on' : '', # baseData['updated_on'] ,
+                                        'price' :  '', # baseData['price'],
                                         'interval' : baseIntervals[-1]
                                       },
                         'intervals' : intervalDict,
@@ -140,7 +140,7 @@ class Sniff():
 
     for baseInterval in baseIntervals:
 
-      sniff[market]['intervals'][baseInterval] = baseData['intervals'][baseInterval]
+      sniff[market]['intervals'][baseInterval] = '' #baseData['intervals'][baseInterval]
 
     return sniff
 
