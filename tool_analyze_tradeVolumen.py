@@ -5,14 +5,14 @@ import pandas as pd
 
 from binance import Binance
 
-from config import analysisDfsFolder
+from config.directories.tools import DF_ANALYSIS_PATH
 
 
 def loadAndFormatDf(fileName):
 
   try:
 
-    df = pd.read_csv(analysisDfsFolder + '/' + fileName).drop('Unnamed: 0', axis=1)
+    df = pd.read_csv(DF_ANALYSIS_PATH + '/' + fileName).drop('Unnamed: 0', axis=1)
 
   except Exception as e:
 

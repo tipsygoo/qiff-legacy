@@ -7,7 +7,7 @@ from formatting import Text
 
 from filemanager import listDir
 
-from config import wrappedSniffFolder
+from config.directories.cft import WRAPPED_SNIFF_PATH
 
 
 allowedArgs = ('default', 'training')
@@ -20,9 +20,9 @@ classes = {
 
 def getFiles(cl):
 
-  completedFiles = listDir(wrappedSniffFolder + '/' + classes[cl][0])
+  completedFiles = listDir(WRAPPED_SNIFF_PATH + '/' + classes[cl][0])
 
-  expiredFiles = listDir(wrappedSniffFolder + '/' + classes[cl][1])
+  expiredFiles = listDir(WRAPPED_SNIFF_PATH + '/' + classes[cl][1])
 
   return completedFiles, expiredFiles
 
@@ -40,7 +40,7 @@ def readFile(folder, fileName, classs):
 
   location = classs + '/' + folder + '/'
 
-  path = os.getcwd() + '/' + wrappedSniffFolder + '/' + location
+  path = os.getcwd() + '/' + WRAPPED_SNIFF_PATH + '/' + location
 
   try:
 

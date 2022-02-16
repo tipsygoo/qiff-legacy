@@ -2,7 +2,7 @@ from binance import Binance
 
 from binaryfiles import saveBinary, readBinary
 
-from config.config import exInfoPath
+from config.directories.cft import EXCHANGE_INFO_PATH
 
 
 def constructRateLimitsDict(rateLimits):
@@ -149,8 +149,8 @@ class Exchange(object):
 
     if connFlag:
 
-      saveBinary(ExchangeInfo.Symbols(exInfo), exInfoPath, 'symbols')
-      saveBinary(ExchangeInfo.Exchange(exInfo), exInfoPath, 'exchange')
+      saveBinary(ExchangeInfo.Symbols(exInfo), EXCHANGE_INFO_PATH, 'symbols')
+      saveBinary(ExchangeInfo.Exchange(exInfo), EXCHANGE_INFO_PATH, 'exchange')
 
       return 'Exchange information updated'
 
@@ -158,11 +158,11 @@ class Exchange(object):
 
   def Symbols():
 
-    return readBinary(exInfoPath, 'symbols')
+    return readBinary(EXCHANGE_INFO_PATH, 'symbols')
 
   def Info():
 
-    return readBinary(exInfoPath, 'exchange')
+    return readBinary(EXCHANGE_INFO_PATH, 'exchange')
 
   def MarketFilters(market, exInfo):
 

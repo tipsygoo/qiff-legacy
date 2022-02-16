@@ -17,7 +17,7 @@ from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
 from config import assetPriceThreshold
-from config import tempBinSniffDataFolder
+from config.directories.cft import TEMP_SNIFF_DATA_PATH
 
 
 class TopObject(object):
@@ -249,9 +249,9 @@ class Tops(object):
 
           message = Text.CYAN + 'Ghost market eliminated ' + market + Text.END
 
-        if verifyIfFileExists(market, tempBinSniffDataFolder):
+        if verifyIfFileExists(market, TEMP_SNIFF_DATA_PATH):
 
-          FolderHandling.RemoveFolderRecursively(market, tempBinSniffDataFolder)
+          FolderHandling.RemoveFolderRecursively(market, TEMP_SNIFF_DATA_PATH)
 
           message = Text.CYAN + 'Ghost market and temp data eliminated ' + market + Text.END
 

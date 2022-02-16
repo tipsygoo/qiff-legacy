@@ -5,7 +5,7 @@ from utilities.helpers import Stamp
 from utilities.formatting import Text
 from cmdfunctions import CMD
 
-from config.config import activeSniffFolder, wrappedSniffFolder
+from config.directories.cft import ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH
 
 
 def listDir(directoryPath):
@@ -56,7 +56,7 @@ def createRelocationFolder(market, destFolder):
 
   cmd = ['mkdir', newFolderName]
 
-  cmdFlag = CMD.Call([cmd], wrappedSniffFolder + '/' + destFolder)
+  cmdFlag = CMD.Call([cmd], WRAPPED_SNIFF_PATH + '/' + destFolder)
 
   return cmdFlag, newFolderName
 
@@ -139,17 +139,17 @@ class FileHandling(object):
 
   def RelocateActiveSniff(market, destFolder):
 
-    if verifyIfFileExists(destFolder, wrappedSniffFolder):
+    if verifyIfFileExists(destFolder, WRAPPED_SNIFF_PATH):
 
       createdFlag, newFolder = createRelocationFolder(market, destFolder)
 
       if createdFlag:
 
-        destPath = '../../' + wrappedSniffFolder + '/' + destFolder + '/' + newFolder
+        destPath = '../../' + WRAPPED_SNIFF_PATH + '/' + destFolder + '/' + newFolder
 
         sniffFile = market + '.json'
 
-        if moveFile(sniffFile, activeSniffFolder, destPath):
+        if moveFile(sniffFile, ACTIVE_SNIFF_PATH, destPath):
 
           return True 
 
@@ -168,9 +168,9 @@ class FileHandling(object):
 
     fileName = market + '.json'
 
-    if verifyIfFileExists(fileName, activeSniffFolder):
+    if verifyIfFileExists(fileName, ACTIVE_SNIFF_PATH):
 
-      if removeFile(fileName, activeSniffFolder):
+      if removeFile(fileName, ACTIVE_SNIFF_PATH):
 
         return True
 

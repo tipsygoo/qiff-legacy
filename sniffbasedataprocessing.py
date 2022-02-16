@@ -1,6 +1,7 @@
 from filemanager import JsonFile
 
-from config import baseIndicatorsFolder, baseMarket, baseIntervals
+from config.directories.cft import BASE_INDICATORS_FOLDER
+from config import baseMarket, baseIntervals
 
 
 def arrangeBaseData(baseData):
@@ -47,7 +48,7 @@ class BaseData(object):
 
     fileName = baseMarket + '.json'
 
-    baseDict = JsonFile.Load(fileName, baseIndicatorsFolder)
+    baseDict = JsonFile.Load(fileName, BASE_INDICATORS_FOLDER)
 
     baseData = arrangeBaseData(baseDict[baseMarket])
 

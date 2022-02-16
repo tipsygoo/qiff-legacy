@@ -6,7 +6,8 @@ from filemanager import listDir
 
 # from sniffbasedataprocessing import BaseData
 
-from config.config import activeSniffFolder, allIntervals
+from config.directories.cft import ACTIVE_SNIFF_PATH
+from config.config import allIntervals
 from config.config import baseMarket, baseIntervals
 
 
@@ -146,7 +147,7 @@ class Sniff():
 
   def GetList():
 
-    sniffList = listDir(activeSniffFolder)
+    sniffList = listDir(ACTIVE_SNIFF_PATH)
 
     sniffList = Helper.RemoveJsonExtension(sniffList)
 
@@ -160,7 +161,7 @@ class Sniff():
 
     try:
 
-      with open(activeSniffFolder + '/' + filename, 'w') as f:
+      with open(ACTIVE_SNIFF_PATH + '/' + filename, 'w') as f:
 
         f.write(dump)
 
@@ -178,7 +179,7 @@ class Sniff():
 
     try:
 
-      with open(activeSniffFolder + '/' + filename, 'w') as f:
+      with open(ACTIVE_SNIFF_PATH + '/' + filename, 'w') as f:
 
         f.write(dump)
 
@@ -190,7 +191,7 @@ class Sniff():
 
     try:
 
-      with open(activeSniffFolder + '/' + fileName) as f:
+      with open(ACTIVE_SNIFF_PATH + '/' + fileName) as f:
 
         jsonData = json.load(f)
 

@@ -1,11 +1,11 @@
 from binaryfiles import readBinary
 
-from config import modelsFolder
+from config.directories.cft import MODELS_PATH
 
 
-tradeModel = readBinary(modelsFolder, 'trade')
+tradeModel = readBinary(MODELS_PATH, 'trade')
 
-trailModel = readBinary(modelsFolder, 'trail')
+trailModel = readBinary(MODELS_PATH, 'trail')
 
 
 class Oracle(object):

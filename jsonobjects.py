@@ -1,7 +1,7 @@
 import os
 import json
 
-from config import jsonObjectsFolder
+from config.directories.cft import JSON_OBJECTS_FOLDER
 
 objectsList = ['top', 'blk', 'wht', 'strategy', 'exInfo']
 
@@ -14,7 +14,7 @@ class JsonObjects(object):
 
       fileName = objectName + '.json'
 
-      path = os.getcwd() + '/' + jsonObjectsFolder + '/' + fileName
+      path = os.getcwd() + '/' + JSON_OBJECTS_FOLDER + '/' + fileName
 
       try: 
 
@@ -40,7 +40,7 @@ class JsonObjects(object):
 
       filename = objectName + '.json'    
 
-      path = os.getcwd() + '/' + jsonObjectsFolder +'/'
+      path = os.getcwd() + '/' + JSON_OBJECTS_FOLDER +'/'
 
       dump = json.dumps(objectData)
 
@@ -79,7 +79,7 @@ class JsonObjects(object):
                    'exInfo' : {}
                   }
   
-      path = os.getcwd() + '/' + jsonObjectsFolder + '/'
+      path = os.getcwd() + '/' + JSON_OBJECTS_FOLDER + '/'
 
       filename = objectName + '.json'
 

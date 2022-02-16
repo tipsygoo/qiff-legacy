@@ -13,7 +13,8 @@ from normalization import Normalize
 from ktheaders import klinesCustomHeaders
 from basemarketindicators import MarketIndicators
 
-from config import baseIndicatorsFolder, baseIntervals, macdFlagLevels, rsiFlagLevels
+from config.directories.cft import BASE_INDICATORS_FOLDER
+from config import baseIntervals, macdFlagLevels, rsiFlagLevels
 
 
 class BaseIndicator(object):
@@ -80,7 +81,7 @@ class BaseIndicator(object):
 
   def Save(market, data):
 
-    path = os.getcwd() + '/' + baseIndicatorsFolder + '/'
+    path = os.getcwd() + '/' + BASE_INDICATORS_FOLDER + '/'
 
     filename = market + '.json'
 
@@ -127,7 +128,7 @@ class BaseIndicator(object):
     
     fileName = baseMarket + '.json'  
               
-    path = os.getcwd() + '/' + baseIndicatorsFolder + '/' + fileName
+    path = os.getcwd() + '/' + BASE_INDICATORS_FOLDER + '/' + fileName
 
     try: 
     

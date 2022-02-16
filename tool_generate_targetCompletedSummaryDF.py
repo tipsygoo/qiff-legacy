@@ -15,7 +15,8 @@ from filemanager import listDir
 from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 
-from config import wrappedSniffFolder, analysisDfsFolder
+from config.directories.cft import WRAPPED_SNIFF_PATH
+from config.directories.tools import DF_ANALYSIS_PATH
 
 
 quoteAssets = ['BTC', 'BNB', 'ETH', 'USDT', 'BUSD']
@@ -27,7 +28,7 @@ df = pd.DataFrame(columns = headers)
 
 def listFoldersWithTargetCategory():
 
-  directory = wrappedSniffFolder + '/' + 'target'
+  directory = WRAPPED_SNIFF_PATH + '/' + 'target'
 
   foldersWithTargetCategory = listDir(directory)
 
@@ -49,7 +50,7 @@ def filterByDate(folders, daysToProcess):
 
 def readTargetWrappedSniffFile(folder, fileName):
 
-  path = os.getcwd() + '/' + wrappedSniffFolder + '/' + 'target' + '/' + folder + '/'
+  path = os.getcwd() + '/' + WRAPPED_SNIFF_PATH + '/' + 'target' + '/' + folder + '/'
 
   try:
     
@@ -125,7 +126,7 @@ def main(daysToProcess):
 
   fileName = str(daysToProcess) + 'days_targetCompletedSummary_' + Stamp.CurrentISO().replace(' ', '_')
 
-  summarizedDf.to_csv(analysisDfsFolder + '/' + fileName + '.csv')
+  summarizedDf.to_csv(DF_ANALYSIS_PATH + '/' + fileName + '.csv')
 
 
 def extractArguments(argv):

@@ -24,7 +24,7 @@ from filemanager import verifyIfFileExists, FolderHandling
 
 from config import swipingActive
 from config import tradeInterval, upperInterval
-from config import tempBinSniffDataFolder
+from config.directories.cft import TEMP_SNIFF_DATA_PATH
 
 from binaryfiles import readBinary, saveBinary
 
@@ -143,7 +143,7 @@ class SniffClass:
 
   def Initialize(self, ns):
 
-    if not verifyIfFileExists(self.market, tempBinSniffDataFolder):
+    if not verifyIfFileExists(self.market, TEMP_SNIFF_DATA_PATH):
 
       self.InitializeData(ns)
 
@@ -173,21 +173,21 @@ class SniffClass:
 
   def LoadData(self, ns):
 
-    path = tempBinSniffDataFolder + '/' + self.market
+    path = TEMP_SNIFF_DATA_PATH + '/' + self.market
 
     ns.df = readBinary(path, 'ns-df')
     ns.u_df = readBinary(path, 'ns-u_df')
 
   def EraseData(self):
 
-    FolderHandling.RemoveFolderRecursively(self.market, tempBinSniffDataFolder)
+    FolderHandling.RemoveFolderRecursively(self.market, TEMP_SNIFF_DATA_PATH)
 
   def StoreData(self, ns):
 
-    if FolderHandling.CreateNewFolder(self.market, tempBinSniffDataFolder):
+    if FolderHandling.CreateNewFolder(self.market, TEMP_SNIFF_DATA_PATH):
 
-      saveBinary(ns.df, tempBinSniffDataFolder + '/' + self.market, 'ns-df')
-      saveBinary(ns.u_df, tempBinSniffDataFolder + '/' + self.market, 'ns-u_df')
+      saveBinary(ns.df, TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-df')
+      saveBinary(ns.u_df, TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-u_df')
 
   def ProcessIndicators(self, ns):
 

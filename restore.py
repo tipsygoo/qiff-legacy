@@ -1,14 +1,14 @@
 from formatting import Text
 from filemanager import listDir, FolderHandling
 
-from config import tempBinSniffDataFolder
+from config.directories.cft import TEMP_SNIFF_DATA_PATH
 
 
 class CleanUp(object):
 
   def TempSniffData():
 
-    folderList = listDir(tempBinSniffDataFolder)
+    folderList = listDir(TEMP_SNIFF_DATA_PATH)
 
     if folderList:
 
@@ -16,7 +16,7 @@ class CleanUp(object):
 
       for f in folderList:
 
-        FolderHandling.RemoveFolderRecursively(f, tempBinSniffDataFolder)
+        FolderHandling.RemoveFolderRecursively(f, TEMP_SNIFF_DATA_PATH)
 
     else:
 
