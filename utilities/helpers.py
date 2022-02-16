@@ -5,8 +5,8 @@ from random import randint
 from datetime import timedelta
 from datetime import datetime as dt
 
-from config import dynamicTrailStopMargin
-from config import quoteAssets, tradeInterval, allIntervals
+from config.config import dynamicTrailStopMargin
+from config.config import quoteAssets, tradeInterval, allIntervals
 
 
 class Stamp(object):

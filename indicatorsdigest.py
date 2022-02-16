@@ -3,7 +3,7 @@ import numpy as np
 from unpackfunctions import Unpack
 from labels import Indi, LBL, nToLabel
 
-from config import macdFlagLevels, rsiFlagLevels
+from config.config import macdFlagLevels, rsiFlagLevels
 
 
 class MACDData(object):

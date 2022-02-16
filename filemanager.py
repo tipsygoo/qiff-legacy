@@ -1,11 +1,11 @@
 import os
 import json
 
-from helpers import Stamp
-from formatting import Text
+from utilities.helpers import Stamp
+from utilities.formatting import Text
 from cmdfunctions import CMD
 
-from config import activeSniffFolder, wrappedSniffFolder
+from config.config import activeSniffFolder, wrappedSniffFolder
 
 
 def listDir(directoryPath):

@@ -2,7 +2,7 @@ from binance import Binance
 
 from binaryfiles import saveBinary, readBinary
 
-from config import exInfoPath
+from config.config import exInfoPath
 
 
 def constructRateLimitsDict(rateLimits):
