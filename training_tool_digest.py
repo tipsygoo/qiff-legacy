@@ -12,7 +12,7 @@ from training_tool_digest_datatrailClass import TrainingTrail
 from training_ktheaders import tradePointsHeaders
 
 from training_config import tradingFee, profitMargin
-from training_config import csniffTargetFolder, trainingIntervals
+from config.training.directories import CSNIFF_TARGET_PATH, trainingIntervals
 from training_config import stopLossMargin, dragBackMargin, fixedTrailStopMargin
 
 
@@ -79,11 +79,11 @@ def initData():
 
   targets = {}
 
-  folders = listDir(csniffTargetFolder)
+  folders = listDir(CSNIFF_TARGET_PATH)
 
   for folder in folders:
 
-    if digestDoesntExist(csniffTargetFolder, folder):
+    if digestDoesntExist(CSNIFF_TARGET_PATH, folder):
 
       klines = {}
 
@@ -91,7 +91,7 @@ def initData():
       
       fileName = market + '.json'
 
-      completePath = csniffTargetFolder + '/' + folder
+      completePath = CSNIFF_TARGET_PATH + '/' + folder
 
       jsonData = JsonFile.Load(fileName, completePath)
 
@@ -106,7 +106,7 @@ def initData():
         'klines' : klines
       }
 
-    elif tdataDoesntExist(csniffTargetFolder, folder):
+    elif tdataDoesntExist(CSNIFF_TARGET_PATH, folder):
 
       market, baseMarket = marketInfoFromFolder(folder)
 
@@ -116,7 +116,7 @@ def initData():
 
       print('tdata saved ' + folder)
 
-    elif ttrailDoesntExist(csniffTargetFolder, folder):
+    elif ttrailDoesntExist(CSNIFF_TARGET_PATH, folder):
 
       market, baseMarket = marketInfoFromFolder(folder)
 
@@ -214,7 +214,7 @@ def main(arg):
 
     PPdf = discoverPPs(targets[folder]['klines'])
 
-    PPdf.to_csv(csniffTargetFolder + '/' + folder + '/' + 'digest')
+    PPdf.to_csv(CSNIFF_TARGET_PATH + '/' + folder + '/' + 'digest')
 
     print('digest save ' + folder)
 

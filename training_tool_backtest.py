@@ -21,13 +21,13 @@ from training_config import tradingFee, profitMargin
 from training_config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
 
 from training_config import modelName, trailModelName
-from training_config import csniffTargetFolder, backtestModelFolder
+from config.training.directories import CSNIFF_TARGET_PATH, BACKTEST_MODEL_PATH
 from training_config import amountOfTestFolders, randomFolderLowerIndex
 
 
-model = readBinary(backtestModelFolder, modelName)
+model = readBinary(BACKTEST_MODEL_PATH, modelName)
 
-trailModel = readBinary(backtestModelFolder, trailModelName)
+trailModel = readBinary(BACKTEST_MODEL_PATH, trailModelName)
 
 
 def extractArguments(argv):
@@ -141,8 +141,8 @@ def testInstance():
 
   instances = {}
 
-  # folders = ExploreDirectory.GetFiles(csniffTargetFolder)
-  folders = listDir(csniffTargetFolder)
+  # folders = ExploreDirectory.GetFiles(CSNIFF_TARGET_PATH)
+  folders = listDir(CSNIFF_TARGET_PATH)
 
   if folders:
 
@@ -162,7 +162,7 @@ def testInstance():
 
       fileName = market + '.json'
 
-      completePath = csniffTargetFolder + '/' + folder
+      completePath = CSNIFF_TARGET_PATH + '/' + folder
 
       jsonData = JsonFile.Load(fileName, completePath)
 

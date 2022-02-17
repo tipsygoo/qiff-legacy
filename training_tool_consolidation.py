@@ -8,7 +8,7 @@ from filemanager import listDir
 
 from training_ktheaders import trainingDataHeaders
 
-from training_config import csniffTargetFolder, dataConsolidationPath
+from config.training.directories import CSNIFF_TARGET_PATH, DATA_CONSOLIDATION_PATH
 
 
 def extractArguments(argv):
@@ -85,7 +85,7 @@ def main(argv):
 
   split = validateScriptArguments(opts, args)
 
-  folders = listDir(csniffTargetFolder)
+  folders = listDir(CSNIFF_TARGET_PATH)
 
   if folders:
 
@@ -105,25 +105,25 @@ def main(argv):
 
           market = marketFromFolder(folder)
 
-          path = csniffTargetFolder + '/' + folder
+          path = CSNIFF_TARGET_PATH + '/' + folder
 
           if Helper.GetQuoteAsset(market) == quoteAsset:
 
-            if not tdataDoesntExist(csniffTargetFolder, folder):
+            if not tdataDoesntExist(CSNIFF_TARGET_PATH, folder):
 
               loadedDf = pd.read_csv(path + '/' + 'tdata').drop('Unnamed: 0', axis=1)
 
               df = pd.concat([df, loadedDf], sort=False)
 
-            if not ttrailDoesntExist(csniffTargetFolder, folder):
+            if not ttrailDoesntExist(CSNIFF_TARGET_PATH, folder):
 
               loadedDf = pd.read_csv(path + '/' + 'ttrail').drop('Unnamed: 0', axis=1)
 
               df_trail = pd.concat([df_trail, loadedDf], sort=False)
 
-        df.to_csv(dataConsolidationPath + '/' + quoteAsset + '_' + Stamp.CurrentISO())
+        df.to_csv(DATA_CONSOLIDATION_PATH + '/' + quoteAsset + '_' + Stamp.CurrentISO())
 
-        df_trail.to_csv(dataConsolidationPath + '/' + quoteAsset + '_TRAIL_'+ Stamp.CurrentISO())
+        df_trail.to_csv(DATA_CONSOLIDATION_PATH + '/' + quoteAsset + '_TRAIL_'+ Stamp.CurrentISO())
 
         print('Splitted data saved')
 
@@ -135,23 +135,23 @@ def main(argv):
 
       for folder in folders:
 
-        path = csniffTargetFolder + '/' + folder
+        path = CSNIFF_TARGET_PATH + '/' + folder
 
-        if not tdataDoesntExist(csniffTargetFolder, folder):
+        if not tdataDoesntExist(CSNIFF_TARGET_PATH, folder):
 
           loadedDf = pd.read_csv(path + '/' + 'tdata').drop('Unnamed: 0', axis=1)
 
           df = pd.concat([df, loadedDf], sort=False)
 
-        if not ttrailDoesntExist(csniffTargetFolder, folder):
+        if not ttrailDoesntExist(CSNIFF_TARGET_PATH, folder):
 
           loadedDf = pd.read_csv(path + '/' + 'ttrail').drop('Unnamed: 0', axis=1)
 
           df_trail = pd.concat([df_trail, loadedDf], sort=False)
 
-      df.to_csv(dataConsolidationPath + '/' + 'ALL' + '_' + Stamp.CurrentISO())
+      df.to_csv(DATA_CONSOLIDATION_PATH + '/' + 'ALL' + '_' + Stamp.CurrentISO())
 
-      df_trail.to_csv(dataConsolidationPath + '/' + 'ALL' + '_TRAIL_'+ Stamp.CurrentISO())
+      df_trail.to_csv(DATA_CONSOLIDATION_PATH + '/' + 'ALL' + '_TRAIL_'+ Stamp.CurrentISO())
 
       print('All data saved')
 

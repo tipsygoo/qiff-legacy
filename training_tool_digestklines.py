@@ -8,7 +8,7 @@ from training_tool_tradepointsClass import TradePoints
 from training_tool_trainingdataClass import TrainingData
 
 from training_config import digestTrailType
-from training_config import csniffTargetFolder
+from config.training.directories import CSNIFF_TARGET_PATH
 from training_config import trainingIntervals, tradeInterval
 
 
@@ -41,7 +41,7 @@ def loadTrainingKlines(klinesPath):
 
 def main():
 
-  folders = listDir(csniffTargetFolder)
+  folders = listDir(CSNIFF_TARGET_PATH)
 
   for folder in folders[-3:]:
 
@@ -49,7 +49,7 @@ def main():
 
     market = folder.split(' ')[2]
 
-    marketPath = csniffTargetFolder + '/' + folder
+    marketPath = CSNIFF_TARGET_PATH + '/' + folder
 
     klines = loadTrainingKlines(marketPath)
 

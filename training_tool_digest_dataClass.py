@@ -4,7 +4,7 @@ from training_predictiondata import Append
 
 from training_ktheaders import trainingDataHeaders
 
-from training_config import csniffTargetFolder
+from config.training.directories import CSNIFF_TARGET_PATH
 
 
 def lossPoints(digest):
@@ -35,11 +35,11 @@ class TrainingData(object):
     self.market = market
     self.baseMarket = baseMarket
 
-    self.df3m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
-    self.df5m  = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl5m').drop('Unnamed: 0', axis=1)
-    self.df15m = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
+    self.df3m  = pd.read_csv(CSNIFF_TARGET_PATH + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
+    self.df5m  = pd.read_csv(CSNIFF_TARGET_PATH + '/' + directory + '/' + 'kl5m').drop('Unnamed: 0', axis=1)
+    self.df15m = pd.read_csv(CSNIFF_TARGET_PATH + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
 
-    digest = pd.read_csv(csniffTargetFolder + '/' + directory + '/' + 'digest').drop('Unnamed: 0', axis=1)
+    digest = pd.read_csv(CSNIFF_TARGET_PATH + '/' + directory + '/' + 'digest').drop('Unnamed: 0', axis=1)
 
     TPs = tradingPoints(digest)
     LPs = lossPoints(digest)
@@ -81,7 +81,7 @@ class TrainingData(object):
           trainingData += Append.IntervalIndicators(self.market, df, '15m')
 
           ## Base indicator
-          completePath = csniffTargetFolder + '/' + self.directory
+          completePath = CSNIFF_TARGET_PATH + '/' + self.directory
           trainingData += Append.BaseIndicators(completePath, self.market, self.baseMarket)
 
           trainingData.append(category)
@@ -92,4 +92,4 @@ class TrainingData(object):
 
           trainingData = []
 
-    trainingDF.to_csv(csniffTargetFolder + '/' + self.directory + '/' + 'tdata')
+    trainingDF.to_csv(CSNIFF_TARGET_PATH + '/' + self.directory + '/' + 'tdata')

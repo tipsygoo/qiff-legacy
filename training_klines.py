@@ -7,7 +7,7 @@ from ktheaders import klinesOriginalHeaders
 
 from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate
 
-from training_config import csniffActiveFolder
+from config.training.directories import ACTIVE_CSNIFF_PATH
 
 
 def countClosedWithRtDF(rt_df):
@@ -75,7 +75,7 @@ class TrainingKlines(object):
 
       df = DataFrame.Construct(response, klinesOriginalHeaders)
 
-      path = csniffActiveFolder + '/' + market + '/'
+      path = ACTIVE_CSNIFF_PATH + '/' + market + '/'
 
       dfName = 'kl' + interval
 
