@@ -12,7 +12,7 @@ from training_predictiondata import Append
 from training_ktheaders import predictionHeaders
 
 from config.training.directories import CSNIFF_TARGET_PATH
-from training_config import amountOfTestPoints, randomTestPointLowerIndex
+from config.training.backtest import AMOUNT_OF_TEST_POINTS, RANDOM_TEST_POINT_LOWER_INDEX
 
 
 def listOfRandomNumbers(size, a, b):
@@ -63,9 +63,9 @@ class BacktestData(object):
 
     predictionDF = pd.DataFrame(columns = predictionHeaders) 
 
-    size = checkAmountOfTestPointsSize(amountOfTestPoints, self.df3m.shape[0])
+    size = checkAmountOfTestPointsSize(AMOUNT_OF_TEST_POINTS, self.df3m.shape[0])
 
-    testPoints = listOfRandomNumbers(size, randomTestPointLowerIndex, self.df3m.shape[0] - 1)
+    testPoints = listOfRandomNumbers(size, RANDOM_TEST_POINT_LOWER_INDEX, self.df3m.shape[0] - 1)
 
     for x in testPoints:
 

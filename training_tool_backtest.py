@@ -18,17 +18,17 @@ from training_ktheaders import tradePointsHeaders
 from config.training.trade import PROFIT_MARGIN
 from config.training.trade import DYNAMIC_TRAIL_STOP_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
 
-from training_config import modelName, trailModelName
-from training_config import amountOfTestFolders, randomFolderLowerIndex
+from config.training.backtest import TRADE_MODEL, TRAIL_MODEL
+from config.training.backtest import AMOUNT_OF_TEST_FOLDERS, RANDOM_FOLDER_LOWER_INDEX
 
 from config.exchange.binance import TRADING_FEE
 
 from config.training.indicators import TRAINING_INTERVALS
 from config.training.directories import CSNIFF_TARGET_PATH, BACKTEST_MODEL_PATH
 
-model = readBinary(BACKTEST_MODEL_PATH, modelName)
+model = readBinary(BACKTEST_MODEL_PATH, TRADE_MODEL)
 
-trailModel = readBinary(BACKTEST_MODEL_PATH, trailModelName)
+trailModel = readBinary(BACKTEST_MODEL_PATH, TRAIL_MODEL)
 
 
 def extractArguments(argv):
@@ -147,9 +147,9 @@ def testInstance():
 
   if folders:
 
-    size = checkAmountOfFoldersSize(amountOfTestFolders, folders)
+    size = checkAmountOfFoldersSize(AMOUNT_OF_TEST_FOLDERS, folders)
 
-    testFoldersIdxs = listOfRandomNumbers(size, randomFolderLowerIndex, len(folders) - 1)
+    testFoldersIdxs = listOfRandomNumbers(size, RANDOM_FOLDER_LOWER_INDEX, len(folders) - 1)
 
   # if folders:
 
