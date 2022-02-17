@@ -11,33 +11,36 @@ from training_tool_digest_datatrailClass import TrainingTrail
 
 from training_ktheaders import tradePointsHeaders
 
-from training_config import tradingFee, profitMargin
+from config.training.trade import PROFIT_MARGIN
+from config.training.trade import DYNAMIC_TRAIL_STOP_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
+
+from config.exchange.binance import TRADING_FEE
+
 from config.training.indicators import TRAINING_INTERVALS
 from config.training.directories import CSNIFF_TARGET_PATH
-from training_config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
 
 
 def sellParams(price):
 
-  target = price * (1 + profitMargin + 2 * tradingFee)
-  stopLoss = price * (1 - stopLossMargin + 2 * tradingFee)
-  dragBack = stopLoss * (1 - dragBackMargin)
+  target = price * (1 + PROFIT_MARGIN + 2 * TRADING_FEE)
+  stopLoss = price * (1 - STOP_LOSS_MARGIN + 2 * TRADING_FEE)
+  dragBack = stopLoss * (1 - DRAG_BACK_MARGIN)
 
   return target, stopLoss, dragBack
 
 def reSizeRegister(register):
 
-  if register >= len(dynamicTrailStopMargin):
+  if register >= len(DYNAMIC_TRAIL_STOP_MARGIN):
 
-    register = len(dynamicTrailStopMargin) - 1
+    register = len(DYNAMIC_TRAIL_STOP_MARGIN) - 1
 
   return register
 
 def trailParams(reachedTarget, basePrice, register):
   
-  newTarget = reachedTarget * (1 + profitMargin)
-  price = reachedTarget * (1 + 2 * profitMargin)
-  stopLimit = basePrice * (1 + dynamicTrailStopMargin[reSizeRegister(register)])
+  newTarget = reachedTarget * (1 + PROFIT_MARGIN)
+  price = reachedTarget * (1 + 2 * PROFIT_MARGIN)
+  stopLimit = basePrice * (1 + DYNAMIC_TRAIL_STOP_MARGIN[reSizeRegister(register)])
 
   return newTarget, price, stopLimit, reachedTarget
 

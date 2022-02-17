@@ -5,7 +5,7 @@ from training_tool_klineprocessorClass import KlineProcessor
 from training_ktheaders import reducedTrainingDataHeaders
 
 from config.training.indicators import TRADE_INTERVAL
-from training_config import profitMargin, stopLossMargin
+from config.training.trade import PROFIT_MARGIN, STOP_LOSS_MARGIN
 
 from training_config import percentThForTrailing
 from training_config import startingIdxToComputeIndicators
@@ -13,7 +13,7 @@ from training_config import startingIdxToComputeIndicators
 
 def profitPoints(df):
 
-  profitPoints = df[df['Percent'] >= profitMargin * 100].drop_duplicates('Sell Point')
+  profitPoints = df[df['Percent'] >= PROFIT_MARGIN * 100].drop_duplicates('Sell Point')
   profitPoints = profitPoints[profitPoints['Purchase Point'] != profitPoints['Sell Point']]
   profitPoints = profitPoints[profitPoints['Purchase Point'] >= startingIdxToComputeIndicators]
 
@@ -21,7 +21,7 @@ def profitPoints(df):
 
 def lossPoints(df):
 
-  lossPoints = df[df['Percent'] < stopLossMargin * -100]
+  lossPoints = df[df['Percent'] < STOP_LOSS_MARGIN * -100]
   lossPoints = lossPoints[lossPoints['Purchase Point'] >= startingIdxToComputeIndicators].drop_duplicates('Sell Point')
 
   return lossPoints

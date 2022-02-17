@@ -11,25 +11,28 @@ from training_tool_digest_datatrailClass import TrainingTrail
 
 from training_ktheaders import tradePointsHeaders
 
-from training_config import tradingFee, profitMargin
+from config.exchange.binance import TRADING_FEE
+
+from config.training.trade import PROFIT_MARGIN
+from config.training.trade import FIXED_TRAIL_STOP_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
+
 from config.training.indicators import TRAINING_INTERVALS
 from config.training.directories import CSNIFF_TARGET_PATH
-from training_config import stopLossMargin, dragBackMargin, fixedTrailStopMargin
 
 
 def sellParams(price):
 
-  target = price * (1 + profitMargin + 2 * tradingFee)
-  stopLoss = price * (1 - stopLossMargin + 2 * tradingFee)
-  dragBack = stopLoss * (1 - dragBackMargin)
+  target = price * (1 + PROFIT_MARGIN + 2 * TRADING_FEE)
+  stopLoss = price * (1 - STOP_LOSS_MARGIN + 2 * TRADING_FEE)
+  dragBack = stopLoss * (1 - DRAG_BACK_MARGIN)
 
   return target, stopLoss, dragBack
 
 def trailParams(reachedTarget, basePrice):
   
-  newTarget = reachedTarget * (1 + profitMargin)
-  price = reachedTarget * (1 + 2 * profitMargin)
-  stopLimit = basePrice * (1 + fixedTrailStopMargin)
+  newTarget = reachedTarget * (1 + PROFIT_MARGIN)
+  price = reachedTarget * (1 + 2 * PROFIT_MARGIN)
+  stopLimit = basePrice * (1 + FIXED_TRAIL_STOP_MARGIN)
 
   return newTarget, price, stopLimit, reachedTarget
 

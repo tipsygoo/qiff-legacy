@@ -9,9 +9,10 @@ from baseindicator import BaseIndicator
 
 from training_filemanager import TrainingFolderHandling
 
+from config.exchange.binance import TRADING_FEE
+
 from config.training.directories import ACTIVE_CSNIFF_PATH
-from training_config import tradingFee, profitMargin
-from training_config import stopLossMargin, dragBackMargin
+from config.training.trade import PROFIT_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
 
 
 class CompactSniff(object):
@@ -147,13 +148,13 @@ class CompactSniff(object):
 
     price = csniff['price']
 
-    target = price * (1 + profitMargin + 2 * tradingFee)
+    target = price * (1 + PROFIT_MARGIN + 2 * TRADING_FEE)
 
-    stopLoss = price * (1 - stopLossMargin + 2 * tradingFee)
+    stopLoss = price * (1 - STOP_LOSS_MARGIN + 2 * TRADING_FEE)
 
-    limit = price * (1 - stopLossMargin - 8 * tradingFee)
+    limit = price * (1 - STOP_LOSS_MARGIN - 8 * TRADING_FEE)
     
-    dragBack = stopLoss * (1 - dragBackMargin)
+    dragBack = stopLoss * (1 - DRAG_BACK_MARGIN)
     
     return target, stopLoss, limit, dragBack
 
