@@ -8,7 +8,7 @@ bin/exinfo/
 jsonobjects/
 /signals/
 /sniffers/
-tools/
+/tools/
 /training/
 
 *cache*
