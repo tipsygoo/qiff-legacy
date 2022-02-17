@@ -1,7 +1,7 @@
 from account import BinanceWallet
 
 from config.cft.assets import QUOTE_ASSETS
-from config.assets.pdt import DVG_QUOTE_ASSETS
+from config.pdt.assets import DVG_QUOTE_ASSETS
 
 
 class VirtualWallet():

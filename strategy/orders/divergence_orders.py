@@ -4,7 +4,7 @@ from orders import Parse
 
 from controllers.signals.orders import SignalOrderUpdate, SignalOrderRead
 
-from config.strategy.pdt import ORDER_STAGE
+from config.pdt.strategy import ORDER_STAGE
 
 
 class StageDisplacement():

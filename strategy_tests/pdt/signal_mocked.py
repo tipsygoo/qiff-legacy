@@ -7,7 +7,7 @@ from controllers.signals.trade import SignalTradeUpdate, SignalTradeRead
 from .inspection_mocked import testTradeParams, mergeAndComplete
 from .inspection_mocked import buyMarketInspection, sellMarketInspection, swapMarketInspection
 
-from config.strategy.pdt import TRADE_STAGE
+from config.pdt.strategy import TRADE_STAGE
 
 
 class SignalClass:

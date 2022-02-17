@@ -13,7 +13,7 @@ from controllers.signals.exchange import SignalExchangeRead
 from controllers.signals.arbitrage import SignalArbitrageRead
 
 from config.exchange.binance import TRADING_FEE
-from config.directories.pdt import ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER
+from config.pdt.directories import ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER
 
 
 class Filters():

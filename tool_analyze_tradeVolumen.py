@@ -5,7 +5,7 @@ import pandas as pd
 
 from binance import Binance
 
-from config.directories.tools import DF_ANALYSIS_PATH
+from config.tools.directories import DF_ANALYSIS_PATH
 
 
 def loadAndFormatDf(fileName):

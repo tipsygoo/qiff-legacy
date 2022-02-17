@@ -4,7 +4,7 @@ from utilities.helpers import Helper, Stamp
 
 from filemanager import listDir
 
-from config.directories.pdt import ACTIVE_SIGNAL_PATH
+from config.pdt.directories import ACTIVE_SIGNAL_PATH
 
 
 class Signal():

@@ -4,8 +4,8 @@ from exchangeinfo import Exchange
 
 from .signal_processing import RawSignalProcessing
 
-from config.trade.pdt import DVG_PROFIT_MARGIN
-from config.assets.pdt import DVG_QUOTE_ASSETS, DVG_STABLE_COINS, DVG_PRICE_REF_QUOTE_ASSET
+from config.pdt.trade import DVG_PROFIT_MARGIN
+from config.pdt.assets import DVG_QUOTE_ASSETS, DVG_STABLE_COINS, DVG_PRICE_REF_QUOTE_ASSET
 
 
 class DivergenceDataFrame():

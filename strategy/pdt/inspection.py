@@ -15,7 +15,7 @@ from controllers.signals.arbitrage import SignalArbitrageRead
 from controllers.signals.orders import SignalOrderUpdate, SignalOrderRead
 from controllers.signals.trade import SignalTradeUpdate, SignalTradeRead
 
-from config.strategy.pdt import TEST_STAGE, ORDER_STAGE
+from config.pdt.strategy import TEST_STAGE, ORDER_STAGE
 
 
 def testTradeParams(signal):

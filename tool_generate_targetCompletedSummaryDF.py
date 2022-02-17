@@ -16,7 +16,7 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 
 from config.cft.directories import WRAPPED_SNIFF_PATH
-from config.directories.tools import DF_ANALYSIS_PATH
+from config.tools.directories import DF_ANALYSIS_PATH
 
 
 quoteAssets = ['BTC', 'BNB', 'ETH', 'USDT', 'BUSD']

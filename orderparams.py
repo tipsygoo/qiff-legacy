@@ -10,8 +10,8 @@ from config.cft.trade import TRADE_AMOUNT
 from config.cft.trade import PROFIT_MARGIN, STD_PROFIT_INC
 from config.cft.trade import STOP_LOSS_MARGIN, DYNAMIC_TRAIL_STOP_MARGIN, DRAG_BACK_MARGIN
 
-from config.trade.pdt import DVG_TRADE_AMOUNT
-from config.assets.pdt import DVG_QUOTE_ASSETS
+from config.pdt.trade import DVG_TRADE_AMOUNT
+from config.pdt.assets import DVG_QUOTE_ASSETS
 
 from config.exchange.binance import TRADING_FEE
 
