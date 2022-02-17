@@ -2,7 +2,7 @@ import pandas as pd
 
 from utilities.helpers import Stamp
 
-from config.indicators.cft import RESAMPLE_TIME
+from config.cft.indicators import RESAMPLE_TIME
 
 
 def setTimeIndex(tradeDf):

@@ -13,8 +13,8 @@ from normalization import Normalize
 from ktheaders import klinesCustomHeaders
 from basemarketindicators import MarketIndicators
 
-from config.directories.cft import BASE_INDICATORS_FOLDER
-from config.indicators.cft import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS, BASE_INTERVALS
+from config.cft.directories import BASE_INDICATORS_FOLDER
+from config.cft.indicators import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS, BASE_INTERVALS
 
 
 class BaseIndicator(object):

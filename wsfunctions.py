@@ -7,7 +7,7 @@ from notify import Notify
 
 from connections import binanceSocket
 
-from config.indicators.cft import TRADE_INTERVAL
+from config.cft.indicators import TRADE_INTERVAL
 
 
 class WSFunction(object):

@@ -1,6 +1,6 @@
 from binaryfiles import readBinary
 
-from config.directories.cft import MODELS_PATH
+from config.cft.directories import MODELS_PATH
 
 
 tradeModel = readBinary(MODELS_PATH, 'trade')

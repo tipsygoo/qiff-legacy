@@ -1,4 +1,4 @@
-from config.indicators.cft import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS
+from config.cft.indicators import MACD_FLAG_LEVELS, RSI_FLAG_LEVELS
 
 
 class Normalize():

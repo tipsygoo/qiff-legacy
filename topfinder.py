@@ -10,7 +10,7 @@ from blacklisting import BlackList, WhiteList
 from sniffFunctions import Sniff
 from sniffexchangeFunctions import SniffExchangeUpdate
 
-from config.assets.cft import QUOTE_ASSETS
+from config.cft.assets import QUOTE_ASSETS
 
 
 def controlListsData():

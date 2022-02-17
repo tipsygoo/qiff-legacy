@@ -7,7 +7,7 @@ from analyze import AnalyzeMarket, AnalyzeIndicator
 
 from sniffintervalFunctions import SniffIntervalUpdate
 
-from config.indicators.cft import TRADE_INTERVAL, UPPER_INTERVAL 
+from config.cft.indicators import TRADE_INTERVAL, UPPER_INTERVAL 
 
 
 class Append(object):

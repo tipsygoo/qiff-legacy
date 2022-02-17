@@ -7,7 +7,7 @@ from utilities.formatting import Text
 
 from filemanager import listDir
 
-from config.directories.cft import WRAPPED_SNIFF_PATH
+from config.cft.directories import WRAPPED_SNIFF_PATH
 
 
 allowedArgs = ('default', 'training')

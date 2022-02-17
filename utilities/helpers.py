@@ -5,9 +5,9 @@ from random import randint
 from datetime import timedelta
 from datetime import datetime as dt
 
-from config.assets.cft import QUOTE_ASSETS
-from config.trade.cft import DYNAMIC_TRAIL_STOP_MARGIN
-from config.indicators.cft import TRADE_INTERVAL, ALL_INTERVALS
+from config.cft.assets import QUOTE_ASSETS
+from config.cft.trade import DYNAMIC_TRAIL_STOP_MARGIN
+from config.cft.indicators import TRADE_INTERVAL, ALL_INTERVALS
 
 
 class Stamp(object):

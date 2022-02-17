@@ -2,7 +2,7 @@ from binance import Binance
 
 from binaryfiles import saveBinary, readBinary
 
-from config.directories.cft import EXCHANGE_INFO_PATH
+from config.cft.directories import EXCHANGE_INFO_PATH
 
 
 def constructRateLimitsDict(rateLimits):

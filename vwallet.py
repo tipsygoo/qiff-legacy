@@ -1,6 +1,6 @@
 from account import BinanceWallet
 
-from config.assets.cft import QUOTE_ASSETS
+from config.cft.assets import QUOTE_ASSETS
 from config.assets.pdt import DVG_QUOTE_ASSETS
 
 

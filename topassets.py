@@ -16,8 +16,8 @@ from filemanager import verifyIfFileExists, FileHandling, FolderHandling
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
-from config.assets.cft import MINIMUN_ASSET_PRICE
-from config.directories.cft import TEMP_SNIFF_DATA_PATH
+from config.cft.assets import MINIMUN_ASSET_PRICE
+from config.cft.directories import TEMP_SNIFF_DATA_PATH
 
 
 class TopObject(object):

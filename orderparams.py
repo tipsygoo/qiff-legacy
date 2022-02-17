@@ -6,9 +6,9 @@ from indicatorsdigest import Digest
 
 from snifforderFunctions import SniffOrderRead
 
-from config.trade.cft import TRADE_AMOUNT
-from config.trade.cft import PROFIT_MARGIN, STD_PROFIT_INC
-from config.trade.cft import STOP_LOSS_MARGIN, DYNAMIC_TRAIL_STOP_MARGIN, DRAG_BACK_MARGIN
+from config.cft.trade import TRADE_AMOUNT
+from config.cft.trade import PROFIT_MARGIN, STD_PROFIT_INC
+from config.cft.trade import STOP_LOSS_MARGIN, DYNAMIC_TRAIL_STOP_MARGIN, DRAG_BACK_MARGIN
 
 from config.trade.pdt import DVG_TRADE_AMOUNT
 from config.assets.pdt import DVG_QUOTE_ASSETS

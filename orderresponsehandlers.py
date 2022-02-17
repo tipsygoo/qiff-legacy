@@ -1,4 +1,4 @@
-from config.strategy.cft import SELL_MODE
+from config.cft.strategy import SELL_MODE
 
 from trade import Trade
 

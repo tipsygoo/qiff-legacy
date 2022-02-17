@@ -17,9 +17,9 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderUpdate, SniffOrderRead
 from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
-from config.strategy.cft import BUY_MODE, SELL_MODE
-from config.strategy.cft import EXPIRE_BY_KLINES, KLINES_TH
-from config.strategy.cft import TARGET_EXIT_MODE, STOP_LOSS_EXIT_MODE, DRAG_BACK_EXIT_MODE
+from config.cft.strategy import BUY_MODE, SELL_MODE
+from config.cft.strategy import EXPIRE_BY_KLINES, KLINES_TH
+from config.cft.strategy import TARGET_EXIT_MODE, STOP_LOSS_EXIT_MODE, DRAG_BACK_EXIT_MODE
 
 
 def marketInspection(sniff, ns):

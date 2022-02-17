@@ -1,10 +1,10 @@
 import sys
 
-from config.strategy.cft import EXPIRE_BY_KLINES
-from config.strategy.cft import SWIPING_ACTIVE, SIMULTANEOUS_SNIFFERS
-from config.strategy.cft import ALLOWED_TRADE_MODES, BUY_MODE, SELL_MODE
-from config.strategy.cft import TARGET_EXIT_MODE, STOP_LOSS_EXIT_MODE, DRAG_BACK_EXIT_MODE
-from config.strategy.cft import ALLOWED_TARGET_EXIT_MODES, ALLOWED_STOPLOSS_EXIT_MODES, ALLOWED_DRAG_BACK_EXIT_MODES
+from config.cft.strategy import EXPIRE_BY_KLINES
+from config.cft.strategy import SWIPING_ACTIVE, SIMULTANEOUS_SNIFFERS
+from config.cft.strategy import ALLOWED_TRADE_MODES, BUY_MODE, SELL_MODE
+from config.cft.strategy import TARGET_EXIT_MODE, STOP_LOSS_EXIT_MODE, DRAG_BACK_EXIT_MODE
+from config.cft.strategy import ALLOWED_TARGET_EXIT_MODES, ALLOWED_STOPLOSS_EXIT_MODES, ALLOWED_DRAG_BACK_EXIT_MODES
 
 
 class Validate(object):

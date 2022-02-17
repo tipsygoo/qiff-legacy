@@ -29,7 +29,7 @@ from validations import Validate
 
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
-from config.strategy.cft import TOP_FINDER_WAIT_TIME, SWIPING_ACTIVE
+from config.cft.strategy import TOP_FINDER_WAIT_TIME, SWIPING_ACTIVE
 
 from sniffClass import SniffClass
 

@@ -5,7 +5,7 @@ from topassets import Tops
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
-from config.strategy.cft import SIMULTANEOUS_SNIFFERS
+from config.cft.strategy import SIMULTANEOUS_SNIFFERS
 
 
 def marketsToSwept(markets):

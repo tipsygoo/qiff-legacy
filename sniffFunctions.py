@@ -6,9 +6,9 @@ from filemanager import listDir
 
 # from sniffbasedataprocessing import BaseData
 
-from config.directories.cft import ACTIVE_SNIFF_PATH
-from config.indicators.cft import ALL_INTERVALS, BASE_INTERVALS
-from config.assets.cft import BASE_MARKET
+from config.cft.directories import ACTIVE_SNIFF_PATH
+from config.cft.indicators import ALL_INTERVALS, BASE_INTERVALS
+from config.cft.assets import BASE_MARKET
 
 
 class Sniff():

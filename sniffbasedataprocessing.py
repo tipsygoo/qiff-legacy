@@ -1,8 +1,8 @@
 from filemanager import JsonFile
 
-from config.directories.cft import BASE_INDICATORS_FOLDER
-from config.indicators.cft import BASE_INTERVALS
-from config.assets.cft import BASE_MARKET
+from config.cft.directories import BASE_INDICATORS_FOLDER
+from config.cft.indicators import BASE_INTERVALS
+from config.cft.assets import BASE_MARKET
 
 
 def arrangeBaseData(baseData):

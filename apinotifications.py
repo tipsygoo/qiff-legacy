@@ -10,7 +10,7 @@ from controllers.signals.arbitrage import SignalArbitrageRead
 from controllers.signals.orders import SignalOrderUpdate, SignalOrderRead
 
 from config.strategy.pdt import ORDER_STAGE
-from config.strategy.cft import BUY_ORDER_STAGE, SELL_ORDER_STAGE
+from config.cft.strategy import BUY_ORDER_STAGE, SELL_ORDER_STAGE
 
 
 class FilterNotification(object):

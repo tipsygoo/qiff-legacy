@@ -1,7 +1,7 @@
 import os
 import json
 
-from config.directories.cft import JSON_OBJECTS_FOLDER
+from config.cft.directories import JSON_OBJECTS_FOLDER
 
 objectsList = ['top', 'blk', 'wht', 'strategy', 'exInfo']
 

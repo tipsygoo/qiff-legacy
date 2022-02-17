@@ -22,9 +22,9 @@ from snifftradeFunctions import SniffTradeRead, SniffTradeUpdate
 
 from filemanager import verifyIfFileExists, FolderHandling
 
-from config.strategy.cft import SWIPING_ACTIVE
-from config.directories.cft import TEMP_SNIFF_DATA_PATH
-from config.indicators.cft import TRADE_INTERVAL, UPPER_INTERVAL
+from config.cft.strategy import SWIPING_ACTIVE
+from config.cft.directories import TEMP_SNIFF_DATA_PATH
+from config.cft.indicators import TRADE_INTERVAL, UPPER_INTERVAL
 
 from binaryfiles import readBinary, saveBinary
 
