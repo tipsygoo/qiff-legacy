@@ -4,7 +4,7 @@ from training_tool_klineprocessorClass import KlineProcessor
 
 from training_ktheaders import reducedTrainingDataHeaders
 
-from training_config import tradeInterval
+from config.training.indicators import TRADE_INTERVAL
 from training_config import profitMargin, stopLossMargin
 
 from training_config import percentThForTrailing
@@ -51,11 +51,11 @@ class TrainingData():
 
           trainingData = []
 
-          closeTime = self.klines[tradeInterval].loc[points.iloc[i]['Purchase Point']]['Close Time']
+          closeTime = self.klines[TRADE_INTERVAL].loc[points.iloc[i]['Purchase Point']]['Close Time']
 
           for interval in self.intervals:
 
-            if interval == tradeInterval:
+            if interval == TRADE_INTERVAL:
 
               kl = self.klines[interval]
 

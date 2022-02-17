@@ -15,15 +15,14 @@ from training_tool_backtest_backtestClass import BacktestData
 
 from training_ktheaders import tradePointsHeaders
 
-from training_config import trainingIntervals
-
 from training_config import tradingFee, profitMargin
 from training_config import dynamicTrailStopMargin, stopLossMargin, dragBackMargin
 
 from training_config import modelName, trailModelName
-from config.training.directories import CSNIFF_TARGET_PATH, BACKTEST_MODEL_PATH
 from training_config import amountOfTestFolders, randomFolderLowerIndex
 
+from config.training.indicators import TRAINING_INTERVALS
+from config.training.directories import CSNIFF_TARGET_PATH, BACKTEST_MODEL_PATH
 
 model = readBinary(BACKTEST_MODEL_PATH, modelName)
 
@@ -166,7 +165,7 @@ def testInstance():
 
       jsonData = JsonFile.Load(fileName, completePath)
 
-      for interval in trainingIntervals:
+      for interval in TRAINING_INTERVALS:
 
         ds = 'kl' + interval
 

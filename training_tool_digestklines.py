@@ -9,7 +9,7 @@ from training_tool_trainingdataClass import TrainingData
 
 from training_config import digestTrailType
 from config.training.directories import CSNIFF_TARGET_PATH
-from training_config import trainingIntervals, tradeInterval
+from config.training.indicators import TRAINING_INTERVALS, TRADE_INTERVAL
 
 
 def pathVerification(marketPath):
@@ -24,7 +24,7 @@ def loadTrainingKlines(klinesPath):
 
   klines = {}
 
-  for interval in trainingIntervals:
+  for interval in TRAINING_INTERVALS:
 
     kl = 'kl' + interval
 
@@ -65,8 +65,8 @@ def main():
 
         print(dynamicTrail)
 
-        tradepts = TradePoints.Discover(klines[tradeInterval], dynamicTrail)
-        traindata = TrainingData(market, klines, trainingIntervals, tradepts).GenerateTrainingData()
+        tradepts = TradePoints.Discover(klines[TRADE_INTERVAL], dynamicTrail)
+        traindata = TrainingData(market, klines, TRAINING_INTERVALS, tradepts).GenerateTrainingData()
 
         tradepts.to_csv(digestedDataPath + '/' + 'tradepts')
         traindata.to_csv(digestedDataPath + '/' + 'traindata')
@@ -74,7 +74,7 @@ def main():
       elif not verifyIfFileExists('traindata', digestedDataPath):
 
         tradepts = pd.read_csv(digestedDataPath + '/' + 'tradepts').drop('Unnamed: 0', axis=1)
-        traindata = TrainingData(market, klines, trainingIntervals, tradepts).GenerateTrainingData()
+        traindata = TrainingData(market, klines, TRAINING_INTERVALS, tradepts).GenerateTrainingData()
 
         traindata.to_csv(digestedDataPath + '/' + 'traindata')
 

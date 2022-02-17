@@ -12,7 +12,8 @@ from training_tool_digest_datatrailClass import TrainingTrail
 from training_ktheaders import tradePointsHeaders
 
 from training_config import tradingFee, profitMargin
-from config.training.directories import CSNIFF_TARGET_PATH, trainingIntervals
+from config.training.indicators import TRAINING_INTERVALS
+from config.training.directories import CSNIFF_TARGET_PATH
 from training_config import stopLossMargin, dragBackMargin, fixedTrailStopMargin
 
 
@@ -95,7 +96,7 @@ def initData():
 
       jsonData = JsonFile.Load(fileName, completePath)
 
-      for interval in trainingIntervals:
+      for interval in TRAINING_INTERVALS:
 
         ds = 'kl' + interval
 

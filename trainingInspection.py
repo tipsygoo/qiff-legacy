@@ -6,7 +6,7 @@ from training_klines import TrainingKlines
 from training_filemanager import TrainingFolderHandling
 from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
 
-from training_config import klTh, trainingIntervals
+from config.training.indicators import klTh, TRAINING_INTERVALS
 
 
 def inspection(self, ns): 
@@ -122,7 +122,7 @@ def logKlines(self, ns):
 
   Err = False
 
-  for interval in trainingIntervals:
+  for interval in TRAINING_INTERVALS:
 
     if not TrainingKlines.SaveToDF(self.market, interval):
 
