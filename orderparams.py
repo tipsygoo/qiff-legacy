@@ -1,6 +1,6 @@
 
 from trade import Trade
-from utilities.helpers import Helper
+from common.helpers import Helper
 from binance import Binance
 from indicatorsdigest import Digest
 

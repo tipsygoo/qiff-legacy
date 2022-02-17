@@ -3,8 +3,8 @@ from datetime import datetime as dt
 from labels import LBL
 from notify import Notify
 
-from utilities.formatting import Text
-from utilities.helpers import Stamp
+from common.formatting import Text
+from common.helpers import Stamp
 from binance import Binance
 
 from jsonobjects import JsonObjects

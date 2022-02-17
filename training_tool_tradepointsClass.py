@@ -1,6 +1,6 @@
 import pandas as pd
 
-from utilities.helpers import Helper
+from common.helpers import Helper
 
 from training_ktheaders import tradePointsHeaders
 

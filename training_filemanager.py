@@ -1,4 +1,4 @@
-from utilities.helpers import Stamp
+from common.helpers import Stamp
 from cmdfunctions import CMD
 
 from config.training.directories import CSNIFF_PATH, ACTIVE_CSNIFF_PATH

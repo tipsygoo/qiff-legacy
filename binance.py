@@ -3,7 +3,7 @@ import hmac, hashlib
 import urllib3, certifi
 
 from orders import OrderId
-from utilities.helpers import Stamp
+from common.helpers import Stamp
 from credentials import Key, Secret
 
 from connections import readTimeOut, connectTimeOut

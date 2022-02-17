@@ -1,6 +1,6 @@
 from time import sleep
 
-from utilities.helpers import Stamp
+from common.helpers import Stamp
 
 from binance import BinanceOrder
 from orderparams import SignalOrdersParams

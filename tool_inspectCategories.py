@@ -3,7 +3,7 @@ import sys
 
 import json
 
-from utilities.formatting import Text
+from common.formatting import Text
 
 from filemanager import listDir
 

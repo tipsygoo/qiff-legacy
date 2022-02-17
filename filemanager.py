@@ -1,8 +1,8 @@
 import os
 import json
 
-from utilities.helpers import Stamp
-from utilities.formatting import Text
+from common.helpers import Stamp
+from common.formatting import Text
 from cmdfunctions import CMD
 
 from config.cft.directories import ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH

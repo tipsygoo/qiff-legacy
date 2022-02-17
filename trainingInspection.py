@@ -1,4 +1,4 @@
-from utilities.helpers import Time
+from common.helpers import Time
 
 from indicatorsdigest import Digest
 

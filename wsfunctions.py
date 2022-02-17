@@ -2,7 +2,7 @@ import ssl
 import json
 import websocket
 
-from utilities.formatting import Text
+from common.formatting import Text
 from notify import Notify
 
 from connections import binanceSocket

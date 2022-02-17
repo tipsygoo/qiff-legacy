@@ -1,4 +1,4 @@
-from utilities.formatting import Text
+from common.formatting import Text
 from filemanager import listDir, FolderHandling
 
 from config.cft.directories import TEMP_SNIFF_DATA_PATH

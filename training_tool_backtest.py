@@ -6,7 +6,7 @@ from random import randint
 
 from binaryfiles import readBinary
 
-# from utilities.helpers import Helper
+# from common.helpers import Helper
 from unpackfunctions import Unpack
 
 from filemanager import listDir, JsonFile

@@ -1,5 +1,5 @@
 from notify import Notify
-from utilities.helpers import Helper
+from common.helpers import Helper
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead

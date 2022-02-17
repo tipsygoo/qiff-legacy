@@ -1,6 +1,6 @@
 import pandas as pd
 
-from utilities.helpers import Stamp
+from common.helpers import Stamp
 
 from config.cft.indicators import RESAMPLE_TIME
 

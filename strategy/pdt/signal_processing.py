@@ -1,4 +1,4 @@
-from utilities.helpers import Helper
+from common.helpers import Helper
 
 from controllers.signals.signal import Signal, RawSignal
 from controllers.signals.trade import SignalTradeUpdate

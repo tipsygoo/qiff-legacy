@@ -7,8 +7,8 @@ from time import sleep
 import multiprocessing as mp
 from multiprocessing import Process, Manager
 
-from utilities.formatting import Text
-from utilities.helpers import Stamp
+from common.formatting import Text
+from common.helpers import Stamp
 
 from topfinder import TopFinder
 from topassets import TopObject, Tops
