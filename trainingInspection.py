@@ -6,7 +6,8 @@ from training_klines import TrainingKlines
 from training_filemanager import TrainingFolderHandling
 from training_csniff import CompactSniff, CompactSniffRead, CompactSniffUpdate, CompactSniffSet
 
-from config.training.indicators import klTh, TRAINING_INTERVALS
+from config.training.strategy import KLINES_TH
+from config.training.indicators import TRAINING_INTERVALS
 
 
 def inspection(self, ns): 
@@ -36,7 +37,7 @@ def sniffLogging(self, ns):
 
   print('Sniffing... ' + self.market, totalClosedKl)
 
-  if totalClosedKl < klTh:
+  if totalClosedKl < KLINES_TH:
 
     target, stopLoss, dragBack = CompactSniffRead.Thresholds(self.data)
 

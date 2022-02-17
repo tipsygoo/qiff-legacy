@@ -7,14 +7,14 @@ from filemanager import listDir, verifyIfFileExists, FolderHandling
 from training_tool_tradepointsClass import TradePoints
 from training_tool_trainingdataClass import TrainingData
 
-from training_config import digestTrailType
+from config.training.strategy import DIGEST_TRAIL_TYPE
 from config.training.directories import CSNIFF_TARGET_PATH
 from config.training.indicators import TRAINING_INTERVALS, TRADE_INTERVAL
 
 
 def pathVerification(marketPath):
 
-  for trailType in digestTrailType:  
+  for trailType in DIGEST_TRAIL_TYPE:  
 
     if not verifyIfFileExists(trailType, marketPath):
 
@@ -55,7 +55,7 @@ def main():
 
     pathVerification(marketPath)
 
-    for trailType in digestTrailType:
+    for trailType in DIGEST_TRAIL_TYPE:
 
       digestedDataPath = marketPath + '/' + trailType
 

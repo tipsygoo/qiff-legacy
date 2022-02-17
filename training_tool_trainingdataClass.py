@@ -7,22 +7,21 @@ from training_ktheaders import reducedTrainingDataHeaders
 from config.training.indicators import TRADE_INTERVAL
 from config.training.trade import PROFIT_MARGIN, STOP_LOSS_MARGIN
 
-from training_config import percentThForTrailing
-from training_config import startingIdxToComputeIndicators
+from config.training.strategy import START_IDX_TO_COMPUTE_INDICATORS, PERCENT_TH_FOR_TRAILING
 
 
 def profitPoints(df):
 
   profitPoints = df[df['Percent'] >= PROFIT_MARGIN * 100].drop_duplicates('Sell Point')
   profitPoints = profitPoints[profitPoints['Purchase Point'] != profitPoints['Sell Point']]
-  profitPoints = profitPoints[profitPoints['Purchase Point'] >= startingIdxToComputeIndicators]
+  profitPoints = profitPoints[profitPoints['Purchase Point'] >= START_IDX_TO_COMPUTE_INDICATORS]
 
   return profitPoints
 
 def lossPoints(df):
 
   lossPoints = df[df['Percent'] < STOP_LOSS_MARGIN * -100]
-  lossPoints = lossPoints[lossPoints['Purchase Point'] >= startingIdxToComputeIndicators].drop_duplicates('Sell Point')
+  lossPoints = lossPoints[lossPoints['Purchase Point'] >= START_IDX_TO_COMPUTE_INDICATORS].drop_duplicates('Sell Point')
 
   return lossPoints
 
@@ -75,7 +74,7 @@ class TrainingData():
               processor.ComputeIndicators()
               trainingData += processor.PredictionData()
 
-          if category == 'trade' and points.iloc[i]['Percent'] > percentThForTrailing:
+          if category == 'trade' and points.iloc[i]['Percent'] > PERCENT_TH_FOR_TRAILING:
 
             trainingData += ['trail']
 
