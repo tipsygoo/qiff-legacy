@@ -1,39 +1,35 @@
-import sys
-from getopt import getopt
+import sys, getopt
+
+
+def usage():
+  print('[-h | --help][-d <days to process> | --days=<days to process>]')
 
 
 class Report():
 
   def parseOptions(argv):
+    options = {}
 
     try:
+      opts, _ = getopt.getopt(argv, 'hd:', ['help','days='])
 
-      opts, _ = getopt(argv, 'hd:v', ['help','days='])
+    except getopt.GetoptError as err:
+      print(err)
+      usage()
+      sys.exit(2)
 
-    except Exception as e:
+    for o, a in opts:
+      if o in ('-h', '--help'):
+        usage()
+        sys.exit(2)
 
-      sys.exit('[-h | --help][-d <days to process> | --days=<days to process>]')
+      elif o in ('-d', '--days'):
+        try:
+          days = int(a)
+          options['days'] = days
 
-    return opts
+        except:
+          print('Amount of days has to be an integer')
+          sys.exit(2)
 
-  def evaluateOptions(opts):
-
-    if not opts:
-
-      sys.exit('Amount of days to process is missing [-d <days to process> | --days=<days to process>]')
-
-    elif opts[0][0] == '-h' or opts[0][0] == '--help':
-
-      sys.exit('[-h | --help][-d <days to process> | --days=<days to process>]')
-
-    elif opts[0][0] == '-d' or opts[0][0] == '--days':
-
-      try:
-
-        days = int(opts[0][1])
-
-        return days
-
-      except:
-
-        sys.exit('Amount of days to process has to be an integer')
+    return options

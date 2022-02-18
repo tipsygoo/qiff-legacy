@@ -38,6 +38,4 @@ if __name__ == '__main__':
 
   opts = Report.parseOptions(sys.argv[1:])
 
-  daysToProcess = Report.evaluateOptions(opts)
-
-  main(daysToProcess)
+  main(opts['days'])
