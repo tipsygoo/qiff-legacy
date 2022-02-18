@@ -1,3 +1,10 @@
+#!/usr/bin/env python3
+
+import os, sys
+current = os.path.dirname(os.path.realpath(__file__))
+parent = os.path.dirname(current)
+sys.path.append(os.path.dirname(parent))
+
 from exchangeinfo import Exchange
 
 from sniffFunctions import Sniff
