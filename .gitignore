@@ -10,6 +10,7 @@ jsonobjects/
 /sniffers/
 /tools/
 /training/
+/modeling/
 
 *cache*
 *checkpoints*
