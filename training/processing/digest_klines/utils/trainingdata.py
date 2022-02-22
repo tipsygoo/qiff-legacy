@@ -1,6 +1,6 @@
 import pandas as pd
 
-from training_tool_klineprocessorClass import KlineProcessor
+from training.processing.digest_klines.utils.klineprocessor import KlineProcessor
 
 from config.training.headers import reducedTrainingDataHeaders
 
@@ -85,4 +85,3 @@ class TrainingData():
           trainingDf.loc[trainingDf.shape[0]] = trainingData
 
     return trainingDf
-

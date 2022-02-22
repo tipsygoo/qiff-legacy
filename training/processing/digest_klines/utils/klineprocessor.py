@@ -6,7 +6,7 @@ from subprocesses import SubProcess
 from predictiondata import Append
 
 
-class KlineProcessor():
+class KlineProcessor(object):
 
   def __init__(self, market, kldf):
 
@@ -30,4 +30,3 @@ class KlineProcessor():
     predictionData = Append.Sequence(self.df, [])
 
     return predictionData
-

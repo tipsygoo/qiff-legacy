@@ -1,11 +1,17 @@
-import sys
+#!/usr/bin/env python3
+
+import os, sys
+current = os.path.dirname(os.path.realpath(__file__))
+subDir = os.path.dirname(os.path.dirname(current))
+parent = os.path.dirname(subDir)
+sys.path.append(parent)
 
 import pandas as pd
 
 from filemanager import listDir, verifyIfFileExists, FolderHandling
 
-from training_tool_tradepointsClass import TradePoints
-from training_tool_trainingdataClass import TrainingData
+from training.processing.digest_klines.utils.tradepoints import TradePoints
+from training.processing.digest_klines.utils.trainingdata import TrainingData
 
 from config.training.strategy import DIGEST_TRAIL_TYPE
 from config.training.directories import CSNIFF_TARGET_PATH
@@ -81,4 +87,3 @@ def main():
 if __name__ == "__main__":
 
   main()
-
