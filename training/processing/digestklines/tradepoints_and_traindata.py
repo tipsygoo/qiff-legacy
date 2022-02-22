@@ -10,8 +10,8 @@ import pandas as pd
 
 from filemanager import listDir, verifyIfFileExists, FolderHandling
 
-from training.processing.digest_klines.utils.tradepoints import TradePoints
-from training.processing.digest_klines.utils.trainingdata import TrainingData
+from training.processing.digestklines.utils.tradepoints import TradePoints
+from training.processing.digestklines.utils.trainingdata import TrainingData
 
 from config.training.strategy import DIGEST_TRAIL_TYPE
 from config.training.directories import CSNIFF_TARGET_PATH
