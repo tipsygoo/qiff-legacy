@@ -2,7 +2,7 @@ import pandas as pd
 
 from training_tool_klineprocessorClass import KlineProcessor
 
-from training_ktheaders import reducedTrainingDataHeaders
+from config.training.headers import reducedTrainingDataHeaders
 
 from config.training.indicators import TRADE_INTERVAL
 from config.training.trade import PROFIT_MARGIN, STOP_LOSS_MARGIN

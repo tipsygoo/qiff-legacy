@@ -6,7 +6,7 @@ from getopt import getopt
 from common.helpers import Helper, Stamp
 from filemanager import listDir
 
-from training_ktheaders import trainingDataHeaders
+from config.training.headers import trainingDataHeaders
 
 from config.training.directories import CSNIFF_TARGET_PATH, DATA_CONSOLIDATION_PATH
 

@@ -9,7 +9,7 @@ from filemanager import listDir, JsonFile
 from training_tool_digest_dataClass import TrainingData
 from training_tool_digest_datatrailClass import TrainingTrail
 
-from training_ktheaders import tradePointsHeaders
+from config.training.headers import tradePointsHeaders
 
 from config.exchange.binance import TRADING_FEE
 

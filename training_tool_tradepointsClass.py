@@ -2,7 +2,7 @@ import pandas as pd
 
 from common.helpers import Helper
 
-from training_ktheaders import tradePointsHeaders
+from config.training.headers import tradePointsHeaders
 
 from config.exchange.binance import TRADING_FEE
 

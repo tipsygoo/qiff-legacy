@@ -27,4 +27,3 @@ predictionHeaders = (
                       'bPrice', 'bTradeSentiment', 'bTradeLevel', 'bRSIValue', 'bRSIFlagLevel', 'bMACDCicle', 'bMACDCrossLevel', 'bMACDFlagLevel',
                       'mkt%∆', 'testPoint'
                     )
-

@@ -13,7 +13,7 @@ from filemanager import listDir, JsonFile
 
 from training_tool_backtest_backtestClass import BacktestData
 
-from training_ktheaders import tradePointsHeaders
+from config.training.headers import tradePointsHeaders
 
 from config.training.trade import PROFIT_MARGIN
 from config.training.trade import DYNAMIC_TRAIL_STOP_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN

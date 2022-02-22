@@ -9,7 +9,7 @@ from klineconversionClass import KlineConvertion
 
 from training_predictiondata import Append
 
-from training_ktheaders import predictionHeaders
+from config.training.headers import predictionHeaders
 
 from config.training.directories import CSNIFF_TARGET_PATH
 from config.training.backtest import AMOUNT_OF_TEST_POINTS, RANDOM_TEST_POINT_LOWER_INDEX

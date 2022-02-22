@@ -2,7 +2,7 @@ import pandas as pd
 
 from training_predictiondata import Append
 
-from training_ktheaders import trainingDataHeaders
+from config.training.headers import trainingDataHeaders
 
 from config.training.directories import CSNIFF_TARGET_PATH
 
