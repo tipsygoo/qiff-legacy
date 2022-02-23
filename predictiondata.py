@@ -90,7 +90,7 @@ class Append(object):
 
     return predictionData
 
-  def Sequence(df, predictionData, sniffData = False, interval=False):
+  def Sequence(df, predictionData, sniffData=False, interval=False):
 
     macdDataAll = Digest.MACD(df)
 
