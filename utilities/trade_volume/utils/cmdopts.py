@@ -5,7 +5,7 @@ def usage():
   print('[-h | --help][-d <days to process> | --days=<days to process>]')
 
 
-class Report():
+class ReportOpts():
 
   def parseOptions(argv):
     options = {}
