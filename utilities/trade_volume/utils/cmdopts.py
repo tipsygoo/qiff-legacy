@@ -5,7 +5,7 @@ def usage():
   print('[-h | --help][-d <days to process> | --days=<days to process>]')
 
 def parseOptions(argv):
-  options = {}
+  options = {'days': 30}
 
   try:
     opts, _ = getopt.getopt(argv, 'hd:', ['help','days='])
