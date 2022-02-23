@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 
-import os, sys
-current = os.path.dirname(os.path.realpath(__file__))
-subDir = os.path.dirname(os.path.dirname(current))
-parent = os.path.dirname(subDir)
+import sys
+from os.path import realpath, dirname
+current = dirname(realpath(__file__))
+parent = dirname(dirname(dirname(current)))
 sys.path.append(parent)
 
 import pandas as pd
 
 from filemanager import listDir, verifyIfFileExists, FolderHandling
 
-from training.processing.digestklines.utils.tradepoints import TradePoints
-from training.processing.digestklines.utils.trainingdata import TrainingData
+from training.tools.digestklines.utils.tradepoints import TradePoints
+from training.tools.digestklines.utils.trainingdata import TrainingData
 
 from config.training.strategy import DIGEST_TRAIL_TYPE
 from config.training.directories import CSNIFF_TARGET_PATH

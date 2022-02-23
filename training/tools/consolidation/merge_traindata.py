@@ -12,7 +12,7 @@ from filemanager import listDir, verifyIfFileExists
 
 from common.helpers import Helper, Stamp
 
-from training.processing.consolidation.cmdopts import parseOptions
+from training.tools.consolidation.cmdopts import parseOptions
 
 from config.training.headers import trainingDataHeaders
 from config.training.directories import CSNIFF_TARGET_PATH, DATA_CONSOLIDATION_PATH

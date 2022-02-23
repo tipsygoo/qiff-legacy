@@ -1,6 +1,6 @@
 import pandas as pd
 
-from training.params.trade import ModelingParams
+from tradeparams import ModelingParams
 from config.training.headers import tradePointsHeaders
 
 

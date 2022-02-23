@@ -1,6 +1,6 @@
 import pandas as pd
 
-from training.processing.digestklines.utils.klineprocessor import KlineProcessor
+from klineprocessor import KlineProcessor
 
 from config.training.headers import reducedTrainingDataHeaders
 
