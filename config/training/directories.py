@@ -20,7 +20,7 @@ CSNIFF_TARGET_PATH = 'training/csniffers/target'
 # Path to save dataframes during data consolidation 
 # @var=string
 ##
-DATA_CONSOLIDATION_PATH = 'training/data/merged'
+DATA_CONSOLIDATION_PATH = 'training/processing/consolidation/exports'
 
 ##
 # Models directory path to use during backtesting data
