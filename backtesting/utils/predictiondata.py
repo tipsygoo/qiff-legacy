@@ -6,8 +6,9 @@ import pandas as pd
 from random import randint
 
 from klineconversionClass import KlineConvertion
+from klineprocessor import KlineProcessor
 
-from training_predictiondata import Append
+# from training_predictiondata import Append
 
 from config.training.headers import predictionHeaders
 
@@ -24,11 +25,11 @@ def listOfRandomNumbers(size, a, b):
     number = randint(a, b)
 
     if number not in random:
-        
+
       random.append(number)
-    
+
     else: 
-    
+
       n-=1
 
   return random
@@ -42,13 +43,13 @@ def checkAmountOfTestPointsSize(amount, elements):
   return amount
 
 class BacktestData(object):
-    
+
   def __init__(self, directory, market, baseMarket):
-      
+
     self.directory = directory
     self.market = market
     self.baseMarket = baseMarket
-    
+
     self.df3m  = pd.read_csv(CSNIFF_TARGET_PATH + '/' + directory + '/' + 'kl3m').drop('Unnamed: 0', axis=1)
 
     klConverstionObject = KlineConvertion(self.df3m, '15min')
@@ -58,7 +59,7 @@ class BacktestData(object):
     # self.live_df15m = pd.read_csv(CSNIFF_TARGET_PATH + '/' + directory + '/' + 'kl15m').drop('Unnamed: 0', axis=1)
 
   def PredictionData(self):
-      
+
     predictionData = []
 
     predictionDF = pd.DataFrame(columns = predictionHeaders) 
@@ -71,7 +72,10 @@ class BacktestData(object):
 
       ## Trade interval
       df = self.df3m.loc[:x]
-      predictionData += Append.IntervalIndicators(self.market, df, '3m')
+      processor = KlineProcessor(self.market, df)
+      processor.ComputeIndicators()
+      predictionData += processor.PredictionData()
+      # predictionData += Append.IntervalIndicators(self.market, df, '3m')
 
       ## Upper intervals
       closeTime = self.df3m.loc[x]['Close Time']
@@ -93,11 +97,14 @@ class BacktestData(object):
       # print(self.live_df15m[['Open Price', 'Close Price', 'Number Of Trades']].iloc[lP15m])
 
       df = self.df15m.loc[:P15m]
-      predictionData += Append.IntervalIndicators(self.market, df, '15m')
+      processor = KlineProcessor(self.market, df)
+      processor.ComputeIndicators()
+      predictionData += processor.PredictionData()
+      # predictionData += Append.IntervalIndicators(self.market, df, '15m')
 
       ## Base indicator
-      completePath = CSNIFF_TARGET_PATH + '/' + self.directory
-      predictionData += Append.BaseIndicators(completePath, self.market, self.baseMarket)
+      # completePath = CSNIFF_TARGET_PATH + '/' + self.directory
+      # predictionData += Append.BaseIndicators(completePath, self.market, self.baseMarket)
 
       ## Test Point
       predictionData.append(x)
@@ -107,5 +114,5 @@ class BacktestData(object):
       predictionDF.loc[idx] = predictionData
 
       predictionData = []
-                
+
     return predictionDF

@@ -1,7 +1,13 @@
+#!/usr/bin/env python3
+
 import sys
+from os.path import realpath, dirname
+current = dirname(realpath(__file__))
+parent = dirname(current)
+sys.path.append(parent)
+
 import pandas as pd
 
-from getopt import getopt
 from random import randint
 
 from binaryfiles import readBinary
@@ -11,7 +17,8 @@ from unpackfunctions import Unpack
 
 from filemanager import listDir, JsonFile
 
-from training_tool_backtest_backtestClass import BacktestData
+from backtesting.utils.cmdopts import parseOptions
+from backtesting.utils.predictiondata import BacktestData
 
 from config.training.headers import tradePointsHeaders
 
@@ -30,47 +37,6 @@ model = readBinary(BACKTEST_MODEL_PATH, TRADE_MODEL)
 
 trailModel = readBinary(BACKTEST_MODEL_PATH, TRAIL_MODEL)
 
-
-def extractArguments(argv):
-
-  try:
-
-    opts, args = getopt(argv, 'hte', ['help','trail','expire'])
-
-  except:
-
-    print('backtesting.py [-h | --help][-t | --trail][-e | --expire]')
-
-    sys.exit(2)
-
-  return opts, args
-
-def validateScriptArguments(opts, args):
-
-  trailing = False
-
-  stopLoss = True
-
-  for opt, arg in opts:
-
-    if opt == '-h' or opt == '--help':
-
-      print('backtesting.py [-h | --help][-t | --trail][-e | --expire]')
-      print('-h Print this help')
-      print('-t Test with trail prediction')
-      print('-e Do not close trade when reaching stop loss, let it expire')
-
-      sys.exit(2)
-
-    if opt == '-t' or opt == '--trail':
-
-      trailing = True
-
-    if opt == '-e' or opt == 'expire':
-
-      stopLoss = False
-
-  return trailing, stopLoss
 
 def sellParams(price):
 
@@ -308,11 +274,7 @@ def tradeAnalysis(klines, results, allowStopLoss):
 
   return df
 
-def main(argv):
-
-  opts, args = extractArguments(argv)
-
-  predictTrail, allowStopLoss = validateScriptArguments(opts, args)
+def main(predictTrail=False, allowStopLoss=True):
 
   instances = testInstance()
 
@@ -334,6 +296,9 @@ def main(argv):
 
       print(tradePerformanceDF)
 
+
 if __name__ == "__main__":
 
-  main(sys.argv[1:])
+  opts = parseOptions(sys.argv[1:])
+
+  main(opts['trailing'], not opts['expire'])
