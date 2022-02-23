@@ -5,7 +5,7 @@ current = os.path.dirname(os.path.realpath(__file__))
 parent = os.path.dirname(current)
 sys.path.append(os.path.dirname(parent))
 
-from utilities.trade_volume.utils.cmd_options import Report
+from utilities.trade_volume.utils.cmdopts import Report
 
 from utilities.trade_volume.utils.analysis import Analysis
 from utilities.trade_volume.utils.summary import GenerateSummary
