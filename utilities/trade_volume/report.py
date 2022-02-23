@@ -5,7 +5,7 @@ current = os.path.dirname(os.path.realpath(__file__))
 parent = os.path.dirname(current)
 sys.path.append(os.path.dirname(parent))
 
-from utilities.trade_volume.utils.cmdopts import ReportOpts
+from utilities.trade_volume.utils.cmdopts import parseOptions
 
 from utilities.trade_volume.utils.analysis import Analysis
 from utilities.trade_volume.utils.summary import GenerateSummary
@@ -36,6 +36,6 @@ def main(days):
 
 if __name__ == '__main__':
 
-  opts = ReportOpts.parseOptions(sys.argv[1:])
+  opts = parseOptions(sys.argv[1:])
 
   main(opts['days'])
