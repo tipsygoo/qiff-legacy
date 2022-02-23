@@ -6,13 +6,20 @@ bin/models/
 bin/exinfo/
 
 jsonobjects/
+
+/resources/
 /signals/
 /sniffers/
-/tools/
-/training/
-/modeling/
+
+/predictionmodel
+
+training/analysis
+training/csniffers
 
 *cache*
 *checkpoints*
+
+*exports*
+*deprecated*
 
 credentials.py
