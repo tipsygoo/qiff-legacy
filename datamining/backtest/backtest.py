@@ -20,18 +20,18 @@ from filemanager import listDir, JsonFile
 from backtesting.utils.cmdopts import parseOptions
 from backtesting.utils.predictiondata import BacktestData
 
-from config.training.headers import tradePointsHeaders
+from config.datamining.headers import tradePointsHeaders
 
-from config.training.trade import PROFIT_MARGIN
-from config.training.trade import DYNAMIC_TRAIL_STOP_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
+from config.datamining.trade import PROFIT_MARGIN
+from config.datamining.trade import DYNAMIC_TRAIL_STOP_MARGIN, STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
 
-from config.training.backtest import TRADE_MODEL, TRAIL_MODEL
-from config.training.backtest import AMOUNT_OF_TEST_FOLDERS, RANDOM_FOLDER_LOWER_INDEX
+from config.datamining.backtest import TRADE_MODEL, TRAIL_MODEL
+from config.datamining.backtest import AMOUNT_OF_TEST_FOLDERS, RANDOM_FOLDER_LOWER_INDEX
 
 from config.exchange.binance import TRADING_FEE
 
-from config.training.indicators import TRAINING_INTERVALS
-from config.training.directories import CSNIFF_TARGET_PATH, BACKTEST_MODEL_PATH
+from config.datamining.indicators import TRAINING_INTERVALS
+from config.datamining.directories import CSNIFF_TARGET_PATH, BACKTEST_MODEL_PATH
 
 model = readBinary(BACKTEST_MODEL_PATH, TRADE_MODEL)
 

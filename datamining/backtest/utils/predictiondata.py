@@ -10,10 +10,10 @@ from klineprocessor import KlineProcessor
 
 # from training_predictiondata import Append
 
-from config.training.headers import predictionHeaders
+from config.datamining.headers import predictionHeaders
 
-from config.training.directories import CSNIFF_TARGET_PATH
-from config.training.backtest import AMOUNT_OF_TEST_POINTS, RANDOM_TEST_POINT_LOWER_INDEX
+from config.datamining.directories import CSNIFF_TARGET_PATH
+from config.datamining.backtest import AMOUNT_OF_TEST_POINTS, RANDOM_TEST_POINT_LOWER_INDEX
 
 
 def listOfRandomNumbers(size, a, b):
