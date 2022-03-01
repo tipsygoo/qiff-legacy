@@ -3,19 +3,19 @@
 import sys
 from os.path import realpath, dirname
 current = dirname(realpath(__file__))
-parent = dirname(dirname(dirname(current)))
+parent = dirname(dirname(current))
 sys.path.append(parent)
 
 import pandas as pd
 
-from filemanager import listDir, verifyIfFileExists, FolderHandling
+from filemanager import listDir, verifyIfFileExists, SystemCommand
 
-from training.tools.digestklines.utils.tradepoints import TradePoints
-from training.tools.digestklines.utils.trainingdata import TrainingData
+from datamining.digestklines.utils.tradepoints import TradePoints
+from datamining.digestklines.utils.trainingdata import TrainingData
 
-from config.training.strategy import DIGEST_TRAIL_TYPE
-from config.training.directories import CSNIFF_TARGET_PATH
-from config.training.indicators import TRAINING_INTERVALS, TRADE_INTERVAL
+from config.datamining.strategy import DIGEST_TRAIL_TYPE
+from config.datamining.directories import CSNIFF_TARGET_PATH
+from config.datamining.indicators import TRAINING_INTERVALS, TRADE_INTERVAL
 
 
 def pathVerification(marketPath):
@@ -24,7 +24,7 @@ def pathVerification(marketPath):
 
     if not verifyIfFileExists(trailType, marketPath):
 
-      FolderHandling.CreateNewFolder(trailType, marketPath)
+      SystemCommand.MakeDirectory(trailType, marketPath)
 
 def loadTrainingKlines(klinesPath):
 

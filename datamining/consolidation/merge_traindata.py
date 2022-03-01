@@ -3,7 +3,7 @@
 import sys
 from os.path import realpath, dirname
 current = dirname(realpath(__file__))
-parent = dirname(dirname(dirname(current)))
+parent = dirname(dirname(current))
 sys.path.append(parent)
 
 import pandas as pd
@@ -12,10 +12,10 @@ from filemanager import listDir, verifyIfFileExists
 
 from common.helpers import Helper, Stamp
 
-from training.tools.consolidation.cmdopts import parseOptions
+from datamining.consolidation.cmdopts import parseOptions
 
-from config.training.headers import trainingDataHeaders
-from config.training.directories import CSNIFF_TARGET_PATH, DATA_CONSOLIDATION_PATH
+from config.datamining.headers import trainingDataHeaders
+from config.datamining.directories import CSNIFF_TARGET_PATH, DATA_CONSOLIDATION_PATH
 
 
 def exractQuoteAssets(folders):

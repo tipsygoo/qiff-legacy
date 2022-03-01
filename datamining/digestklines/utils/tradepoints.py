@@ -1,7 +1,7 @@
 import pandas as pd
 
 from tradeparams import ModelingParams
-from config.training.headers import tradePointsHeaders
+from config.datamining.headers import tradePointsHeaders
 
 
 class TradePoints():

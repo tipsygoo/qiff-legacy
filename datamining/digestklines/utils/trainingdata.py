@@ -2,12 +2,12 @@ import pandas as pd
 
 from klineprocessor import KlineProcessor
 
-from config.training.headers import reducedTrainingDataHeaders
+from config.datamining.headers import reducedTrainingDataHeaders
 
-from config.training.indicators import TRADE_INTERVAL
-from config.training.trade import PROFIT_MARGIN, STOP_LOSS_MARGIN
+from config.datamining.indicators import TRADE_INTERVAL
+from config.datamining.trade import PROFIT_MARGIN, STOP_LOSS_MARGIN
 
-from config.training.strategy import START_IDX_TO_COMPUTE_INDICATORS, PERCENT_TH_FOR_TRAILING
+from config.datamining.strategy import START_IDX_TO_COMPUTE_INDICATORS, PERCENT_TH_FOR_TRAILING
 
 
 def profitPoints(df):
