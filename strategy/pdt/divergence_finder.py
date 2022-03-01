@@ -2,7 +2,7 @@ from common.helpers import Helper
 
 from exchangeinfo import Exchange
 
-from .signal_processing import RawSignalProcessing
+from strategy.pdt.signal_processing import RawSignalProcessing
 
 from config.pdt.trade import DVG_PROFIT_MARGIN
 from config.pdt.assets import DVG_QUOTE_ASSETS, DVG_STABLE_COINS, DVG_PRICE_REF_QUOTE_ASSET
