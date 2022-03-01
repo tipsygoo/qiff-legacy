@@ -1,8 +1,8 @@
 import time
 
-from random import randint
+import random
 
-from datetime import timedelta
+# from datetime import timedelta
 from datetime import datetime as dt
 
 from config.cft.assets import QUOTE_ASSETS
@@ -41,28 +41,24 @@ class Stamp(object):
     return dt.fromtimestamp(timeStamp/1000).strftime('%Y-%m-%d %H:%M:%S')
 
 
-class Time(object):
+# class Time(object):
 
-  def CountDown(timeStamp, sec):
+#   def CountDown(timeStamp, sec):
 
-    startTime = dt.fromtimestamp(timeStamp/1000)
+#     startTime = dt.fromtimestamp(timeStamp/1000)
 
-    endTime = startTime + timedelta(seconds=sec)
+#     endTime = startTime + timedelta(seconds=sec)
 
-    if dt.now() > endTime:
-
-      return True
-
-    return False
+#     return True if dt.now() > endTime else False
 
 
-class DateTime():
+# class DateTime():
 
-  def DeltaDaysFromNowISO(date):
+#   def DeltaDaysFromNowISO(date):
 
-    days = (dt.strptime(date, '%Y%m%d') - dt.now()).days
+#     days = (dt.strptime(date, '%Y%m%d') - dt.now()).days
 
-    return days
+#     return days
 
 
 class Helper(object):
@@ -85,27 +81,29 @@ class Helper(object):
 
     for x in range(0, 4):
 
-      number = number + str(randint(1, 99))
+      number = number + str(random.randint(1, 99))
 
     return number
 
-  def ListOfRandomNumbers(size, a, b):
+  # def ListOfRandomNumbers(a, b, size):
 
-    random = []
+  #   return random.sample(range(a,b), size)
 
-    for n in range(size):
+  #   random = []
 
-      number = randint(a, b)
+  #   for n in range(size):
 
-      if number not in random:
+  #     number = randint(a, b)
 
-        random.append(number)
+  #     if number not in random:
 
-      else: 
+  #       random.append(number)
 
-          n-=1
+  #     else: 
 
-    return random
+  #         n-=1
+
+  #   return random
 
   def GetUsefulIntervals(getAll = False):
 
@@ -232,4 +230,3 @@ class Helper(object):
       newList.append(''.join(list(file)[:-5]))
 
     return newList
-
