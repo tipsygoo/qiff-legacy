@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
 
-import os, sys
-current = os.path.dirname(os.path.realpath(__file__))
-parent = os.path.dirname(current)
-sys.path.append(os.path.dirname(parent))
-
-from common.formatting import Text
+import sys
+from os.path import dirname, realpath
+current = dirname(realpath(__file__))
+parent = dirname(dirname(current))
+sys.path.append(parent)
 
 from filemanager import FileHandling
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
+
+from config.cft.directories import ACTIVE_SNIFF_PATH
 
 
 def main():
@@ -23,7 +24,7 @@ def main():
 
     if SniffTradeRead.Status(sniffData) == 0:
 
-      FileHandling.RemoveActiveSniff(market) and print(Text.CYAN + 'Ghost market eliminated ' + market + Text.END)
+      FileHandling.RemoveJsonFile(market, ACTIVE_SNIFF_PATH) and print('Ghost market eliminated ' + market)
 
 if __name__ == "__main__":
 

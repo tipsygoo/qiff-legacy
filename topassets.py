@@ -11,13 +11,13 @@ from jsonobjects import JsonObjects
 
 from blacklisting import daysThreshold, BlackList, WhiteList
 
-from filemanager import verifyIfFileExists, FileHandling, FolderHandling
+from filemanager import verifyIfFileExists, SystemCommand, FileHandling
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
 from config.cft.assets import MINIMUN_ASSET_PRICE
-from config.cft.directories import TEMP_SNIFF_DATA_PATH
+from config.cft.directories import ACTIVE_SNIFF_PATH, TEMP_SNIFF_DATA_PATH
 
 
 class TopObject(object):
@@ -243,7 +243,7 @@ class Tops(object):
 
         message = ''
 
-        if FileHandling.RemoveActiveSniff(market):
+        if FileHandling.RemoveJsonFile(market, ACTIVE_SNIFF_PATH):
 
           removedMarkets.append(market)
 
@@ -251,7 +251,7 @@ class Tops(object):
 
         if verifyIfFileExists(market, TEMP_SNIFF_DATA_PATH):
 
-          FolderHandling.RemoveFolderRecursively(market, TEMP_SNIFF_DATA_PATH)
+          SystemCommand.RemoveFolderRecursively(market, TEMP_SNIFF_DATA_PATH)
 
           message = Text.CYAN + 'Ghost market and temp data eliminated ' + market + Text.END
 

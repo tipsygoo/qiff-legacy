@@ -1,8 +1,9 @@
 import pandas as pd
+from datetime import datetime as dt
 
 from filemanager import JsonFile, listDir
 
-from common.helpers import Stamp, DateTime, Helper
+from common.helpers import Stamp, Helper
 
 from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
@@ -52,7 +53,7 @@ class GenerateSummary():
 
     for idx, folder in enumerate(folders):
 
-      deltaDays = DateTime.DeltaDaysFromNowISO(folder.split(' ')[0])
+      deltaDays = (dt.strptime(folder.split(' ')[0], '%Y%m%d') - dt.now()).days
 
       if deltaDays >= -daysToProcess:
 

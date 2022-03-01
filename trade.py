@@ -15,6 +15,8 @@ from snifftradeFunctions import SniffTradeUpdate, SniffTradeRead
 
 from config.exchange.binance import TRADING_FEE
 
+from config.cft.directories import ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH
+
 
 class Trade(object):
 
@@ -273,13 +275,13 @@ class Trade(object):
 
         Notify.Ticket(sniff.market, Sniff.ReadSummaryPercent(sniff.data), Sniff.ReadSummaryDuration(sniff.data))
 
-      if FileHandling.RelocateActiveSniff(sniff.market, category):
+      if FileHandling.RelocateJsonFile(sniff.market, ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH, category):
 
         print('Sniff wrapped ' + sniff.market)
 
     else:
 
-      if FileHandling.RemoveActiveSniff(sniff.market):
+      if FileHandling.RemoveJsonFile(sniff.market, ACTIVE_SNIFF_PATH):
 
         print('Sniff eliminated ' + sniff.market)
 
@@ -319,4 +321,3 @@ class TradeLabel(object):
     sniffData = SniffTradeUpdate.Label(sniffData, label)
 
     return sniffData
-

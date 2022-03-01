@@ -1,5 +1,5 @@
 from common.formatting import Text
-from filemanager import listDir, FolderHandling
+from filemanager import listDir, SystemCommand
 
 from config.cft.directories import TEMP_SNIFF_DATA_PATH
 
@@ -16,7 +16,7 @@ class CleanUp(object):
 
       for f in folderList:
 
-        FolderHandling.RemoveFolderRecursively(f, TEMP_SNIFF_DATA_PATH)
+        SystemCommand.RemoveFolderRecursively(f, TEMP_SNIFF_DATA_PATH)
 
     else:
 

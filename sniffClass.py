@@ -20,7 +20,7 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 from snifftradeFunctions import SniffTradeRead, SniffTradeUpdate
 
-from filemanager import verifyIfFileExists, FolderHandling
+from filemanager import verifyIfFileExists, SystemCommand
 
 from config.cft.strategy import SWIPING_ACTIVE
 from config.cft.directories import TEMP_SNIFF_DATA_PATH
@@ -180,11 +180,11 @@ class SniffClass:
 
   def EraseData(self):
 
-    FolderHandling.RemoveFolderRecursively(self.market, TEMP_SNIFF_DATA_PATH)
+    SystemCommand.RemoveFolderRecursively(self.market, TEMP_SNIFF_DATA_PATH)
 
   def StoreData(self, ns):
 
-    if FolderHandling.CreateNewFolder(self.market, TEMP_SNIFF_DATA_PATH):
+    if SystemCommand.MakeDirectory(self.market, TEMP_SNIFF_DATA_PATH):
 
       saveBinary(ns.df, TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-df')
       saveBinary(ns.u_df, TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-u_df')

@@ -2,10 +2,9 @@ import os
 import json
 
 from common.helpers import Stamp
-from common.formatting import Text
 from cmdfunctions import CMD
 
-from config.cft.directories import ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH
+# from config.cft.directories import ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH
 
 
 def listDir(directoryPath):
@@ -13,13 +12,11 @@ def listDir(directoryPath):
   try:
 
     files = os.listdir(directoryPath)
-
     return files
 
   except Exception as e:
 
-    print(Text.RED + str(e) + Text.END)
-
+    print(e)
     return []
 
 def verifyIfFileExists(fileName, directory):
@@ -32,170 +29,169 @@ def verifyIfFileExists(fileName, directory):
 
   return False
 
-def moveFile(filename, sourceFolder, destPath):
+# def moveFile(filename, sourceFolder, destPath):
 
-  cmd = ['mv', '-f', filename, destPath]
+#   cmd = ['mv', '-f', filename, destPath]
 
-  cmdFlag = CMD.Call([cmd], sourceFolder)
+#   cmdFlag = CMD.Call([cmd], sourceFolder)
 
-  return cmdFlag
+#   return cmdFlag
 
-def removeFile(filename, sourceFolder):
+# def removeFile(filename, sourceFolder):
 
-  cmd = ['rm', filename]
+#   cmd = ['rm', filename]
 
-  cmdFlag = CMD.Call([cmd], sourceFolder)
+#   cmdFlag = CMD.Call([cmd], sourceFolder)
 
-  return cmdFlag
+#   return cmdFlag
 
-def createRelocationFolder(market, destFolder):
+# def createRelocationFolder(market, destFolder):
 
-  relocTimeStamp = Stamp.CurrentISO()
+#   relocTimeStamp = Stamp.CurrentISO()
 
-  newFolderName = str(relocTimeStamp) + ' ' + market
+#   newFolderName = str(relocTimeStamp) + ' ' + market
 
-  cmd = ['mkdir', newFolderName]
+#   cmd = ['mkdir', newFolderName]
 
-  cmdFlag = CMD.Call([cmd], WRAPPED_SNIFF_PATH + '/' + destFolder)
+#   cmdFlag = CMD.Call([cmd], WRAPPED_SNIFF_PATH + '/' + destFolder)
 
-  return cmdFlag, newFolderName
+#   return cmdFlag, newFolderName
 
 
 class SystemCommand():
 
-  def RemoveFile(filename, sourcePath):
+  def RemoveFile(filename, cwd):
 
     cmd = ['rm', filename]
-
-    cmdFlag = CMD.Call([cmd], sourcePath)
+    cmdFlag = CMD.Call([cmd], cwd)
 
     return cmdFlag
 
-  def MoveFile(filename, sourceFolder, destPath):
+  def RemoveFolderRecursively(folderName, cwd):
+
+    cmd = ['rm', '-r', folderName]
+    cmdFlag = CMD.Call([cmd], cwd)
+
+    return cmdFlag
+
+  def MoveFile(filename, destPath, cwd):
 
     cmd = ['mv', '-f', filename, destPath]
-
-    cmdFlag = CMD.Call([cmd], sourceFolder)
+    cmdFlag = CMD.Call([cmd], cwd)
 
     return cmdFlag
 
-  def MakeDirectory(file, destinationPath, destFolder):
+  def MakeDirectory(dirName, cwd):
 
-    relocTimeStamp = Stamp.CurrentISO()
+    cmd = ['mkdir', dirName]
+    cmdFlag = CMD.Call([cmd], cwd)
 
-    newFolderName = str(relocTimeStamp) + ' ' + file
+    return cmdFlag
 
-    cmd = ['mkdir', newFolderName]
-
-    cmdFlag = CMD.Call([cmd], destinationPath + '/' + destFolder)
-
-    return newFolderName, cmdFlag
 
 class FileHandling(object):
 
-  def RelocateFile(file, sourcePath, destPath, destFolder):
+  def RelocateFolder(folderName, sourcePath, destPath):
+
+    if verifyIfFileExists(folderName, sourcePath):
+
+      newFolder = str(Stamp.CurrentISO()) + ' ' + folderName
+      completeDest = os.getcwd() + '/' + destPath + '/' + newFolder
+
+      return True if SystemCommand.MoveFile(folderName, completeDest, sourcePath) else False
+
+    print('Location on disk: ' + folderName + ' does not exist' )
+    return False
+
+  def RelocateJsonFile(file, sourcePath, destPath, destFolder):
 
     if verifyIfFileExists(destFolder, destPath):
 
-      newFolder, cmdFlag = SystemCommand.MakeDirectory(file, destPath, destFolder)
+      newFolder = str(Stamp.CurrentISO()) + ' ' + file
 
-      if cmdFlag:
+      if SystemCommand.MakeDirectory(newFolder, destPath + '/' + destFolder):
 
         fileName = file + '.json'
+        completeDest = os.getcwd() + '/' + destPath + '/' + destFolder + '/' + newFolder
 
-        completeDestPath = '../../' + destPath + '/' + destFolder + '/' + newFolder
+        return True if SystemCommand.MoveFile(fileName, completeDest, sourcePath) else False
 
-        return True if SystemCommand.MoveFile(fileName, sourcePath, completeDestPath) else False
-
-    else:
-
-      print('Location on disk: ' + destFolder + ' does not exist' )
-
+    print('Location on disk: ' + destFolder + ' does not exist' )
     return False
 
-  def RemoveFile(file, sourcePath):
+  def RemoveJsonFile(file, sourcePath):
 
     fileName = file + '.json'
 
     if verifyIfFileExists(fileName, sourcePath):
 
-      return True if removeFile(fileName, sourcePath) else False
+      return True if SystemCommand.RemoveFile(fileName, sourcePath) else False
 
     print('File not deleted: ' + file)
-
     return False
 
-  def RemoveSwapData(file, sourcePath):
+  def RemoveSwapFile(file, sourcePath):
 
     fileName = file + '.swap'
 
     if verifyIfFileExists(fileName, sourcePath):
 
-      return True if removeFile(fileName, sourcePath) else False
+      return True if SystemCommand.RemoveFile(fileName, sourcePath) else False
 
     print('File not deleted: ' + file)
-
     return False
 
-  def RelocateActiveSniff(market, destFolder):
+  # def RelocateActiveSniff(market, destFolder):
 
-    if verifyIfFileExists(destFolder, WRAPPED_SNIFF_PATH):
+  #   if verifyIfFileExists(destFolder, WRAPPED_SNIFF_PATH):
 
-      createdFlag, newFolder = createRelocationFolder(market, destFolder)
+  #     newFolder = str(Stamp.CurrentISO()) + ' ' + market
 
-      if createdFlag:
+  #     if SystemCommand.MakeDirectory(newFolder, WRAPPED_SNIFF_PATH + '/' + destFolder):
 
-        destPath = '../../' + WRAPPED_SNIFF_PATH + '/' + destFolder + '/' + newFolder
+  #       sniffFile = market + '.json'
+  #       destPath = os.getcwd() + '/' + WRAPPED_SNIFF_PATH + '/' + destFolder + '/' + newFolder
 
-        sniffFile = market + '.json'
+  #       return True if SystemCommand.MoveFile(sniffFile, destPath, ACTIVE_SNIFF_PATH) else False
 
-        if moveFile(sniffFile, ACTIVE_SNIFF_PATH, destPath):
+  #     print(Text.RED + 'error: New folder not created: ' + newFolder + Text.END)
+  #     return False
 
-          return True 
+  #   print(Text.RED + 'error: Location on disk: ' + destFolder + ' does not exist' + Text.END)
+  #   return False
 
-        else:
+  # def RemoveActiveSniff(market):
 
-          print(Text.RED + 'error: File not relocated to ' + newFolder + ': ' + market + Text.END)
-          return False
+  #   fileName = market + '.json'
 
-      print(Text.RED + 'error: New folder not created: ' + newFolder + Text.END)
-      return False
+  #   if verifyIfFileExists(fileName, ACTIVE_SNIFF_PATH):
 
-    print(Text.RED + 'error: Location on disk: ' + destFolder + ' does not exist' + Text.END)
-    return False
+  #     if SystemCommand.RemoveFile(fileName, ACTIVE_SNIFF_PATH):
 
-  def RemoveActiveSniff(market):
+  #       return True
 
-    fileName = market + '.json'
+  #     print(Text.RED + 'error: Sniff file not deleted ' + market + Text.END)
 
-    if verifyIfFileExists(fileName, ACTIVE_SNIFF_PATH):
-
-      if removeFile(fileName, ACTIVE_SNIFF_PATH):
-
-        return True
-
-      print(Text.RED + 'error: Sniff file not deleted ' + market + Text.END)
-
-    return False
+  #   return False
 
 
-class FolderHandling(object):
+# class FolderHandling(object):
 
-  def CreateNewFolder(folderName, destPath):
+  # def CreateNewFolder(folderName, destPath):
 
-    cmd = ['mkdir', folderName]
+  #   cmd = ['mkdir', folderName]
 
-    cmdFlag = CMD.Call([cmd], destPath)
+  #   cmdFlag = CMD.Call([cmd], destPath)
 
-    return cmdFlag
+  #   return cmdFlag
 
-  def RemoveFolderRecursively(folderName, pathToFolder):
+  # def RemoveFolderRecursively(folderName, pathToFolder):
 
-    cmd = ['rm', '-r', folderName]
+  #   cmd = ['rm', '-r', folderName]
 
-    cmdFlag = CMD.Call([cmd], pathToFolder)
+  #   cmdFlag = CMD.Call([cmd], pathToFolder)
 
-    return cmdFlag
+  #   return cmdFlag
 
 
 class JsonFile(object):
@@ -214,5 +210,20 @@ class JsonFile(object):
 
     except Exception as e:
 
-      print(Text.RED + str(e) + Text.END)
+      print(e)
 
+  def Save(objectData, path):
+
+    filename = objectData + '.json'    
+
+    try:
+
+      dump = json.dumps(objectData)
+
+      with open(path + '/' + filename, "w") as f:
+
+        f.write(dump)  
+
+    except Exception as e:
+
+      print(e)

@@ -135,7 +135,7 @@ class SignalTrade():
 
   def WrapUp(signal, category):
 
-    FileHandling.RemoveSwapData(signal.pair, ACTIVE_SIGNAL_PATH)
+    FileHandling.RemoveSwapFile(signal.pair, ACTIVE_SIGNAL_PATH)
 
     if category != 'eliminate':
 
@@ -153,13 +153,13 @@ class SignalTrade():
                             Signal.ReadSummaryDuration(signal.data)
                            )
 
-      if FileHandling.RelocateFile(signal.pair, ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER, category):
+      if FileHandling.RelocateJsonFile(signal.pair, ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER, category):
 
         print('Signal closed ' + signal.pair)
 
     else:
 
-      if FileHandling.RemoveFile(signal.pair, ACTIVE_SIGNAL_PATH):
+      if FileHandling.RemoveJsonFile(signal.pair, ACTIVE_SIGNAL_PATH):
 
         print('Signal eliminated ' + signal.pair)
 
