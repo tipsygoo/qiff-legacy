@@ -1,11 +1,4 @@
 ##
-# Threshold for number of klines before expiration
-# base interval * klTh (30m * 12 = 360m => 6h)
-# @var=int
-##
-KLINES_TH = 120
-
-##
 # How to process data when finding trading points
 # Dynamic Trail 'dtrail'
 # Fixed Trail 'ftrail'
