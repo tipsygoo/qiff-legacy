@@ -1,4 +1,10 @@
 ##
+# Base interval to track during live trading
+# @var=string
+##
+TRADE_INTERVAL = '3m'
+
+##
 # How to process data when finding trading points
 # Dynamic Trail 'dtrail'
 # Fixed Trail 'ftrail'
@@ -8,13 +14,13 @@
 DIGEST_TRAIL_TYPE = ['dtrail', 'ftrail']
 
 ##
-# Start analyzing data after starting idx to have enough data for indicators calculation
+# Start analyzing indicators from this index
 # @var=int
 ##
-START_IDX_TO_COMPUTE_INDICATORS = 100
+INDI_IDX_SHIFT = 100
 
 ##
-# Threashold to tag a trade point as trailing
+# Threashold to tag a trade point as a trailing trade
 # @var=int
 ##
-PERCENT_TH_FOR_TRAILING = 3.5
+TRAILING_PCT_TH = 0.04
