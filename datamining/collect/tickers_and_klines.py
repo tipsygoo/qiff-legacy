@@ -14,7 +14,7 @@ from datetime import datetime as dt
 
 from common.formatting import Text
 
-from datamining.collect.utils import markets, windows, tickers, klines
+from datamining.collect.utils import windows, tickers, klines
 from datamining.collect.utils.cmdopts import parseOptions
 from datamining.collect.utils.filesystem import createWindowDirStructure
 
@@ -64,8 +64,6 @@ def frameControl(nsMain):
         print('Tickers loaded...')
 
         mkts = tickers.analyzeTickers24h(frameTickers)
-        mkts = markets.reduceFlatMarkets(mkts)
-
         windowDir = createWindowDirStructure(mkts, wIdx[0], wIdx[1])
 
         if not windowDir:
@@ -75,15 +73,7 @@ def frameControl(nsMain):
         else:
 
           print('Dumping klines...')
-
-          dumpSubProcess = []
-
-          for cat in mkts.keys():
-
-            dumpSubProcess.append(Process(name = 'p[dumpKlines]', target = klines.dumpKlines, args = [mkts[cat], cat, windowDir]))
-
-          [dump.start() for dump in dumpSubProcess]
-          [dump.join() for dump in dumpSubProcess]
+          klines.dumpKlines(mkts, windowDir)
 
     explorationDelta = FRAME_DURATION - elapsedTime.seconds
     sleepTime = explorationDelta if explorationDelta > 0 else FRAME_DURATION

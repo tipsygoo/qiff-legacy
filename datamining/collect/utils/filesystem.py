@@ -1,10 +1,10 @@
 from filemanager import SystemCommand
 
-from config.datamining.collect import KLINES_CAT
+from config.datamining.collect import MARKET_MOVES
 from config.datamining.directories import MINING_DATA_PATH, KLINES_FOLDER
 
 
-def createWindowDirStructure(markets, fistFrame, lastFrame):
+def createWindowDirWithCategories(markets, fistFrame, lastFrame):
 
   window = fistFrame + '-' + lastFrame
   path = MINING_DATA_PATH + '/' + KLINES_FOLDER
@@ -13,13 +13,26 @@ def createWindowDirStructure(markets, fistFrame, lastFrame):
 
     flags = []
 
-    for category in KLINES_CAT:
+    for move in MARKET_MOVES:
 
-      if SystemCommand.MakeDirectory(category, path + '/' + window):
+      if SystemCommand.MakeDirectory(move, path + '/' + window):
 
-        for market in markets[category]:
+        for market in markets[move]:
 
-          flags.append(SystemCommand.MakeDirectory(market, path + '/' + window + '/' + category) )
+          flags.append(SystemCommand.MakeDirectory(market, path + '/' + window + '/' + move) )
+
+    return window if all(flags) else False
+
+  return False
+
+def createWindowDirStructure(markets, fistFrame, lastFrame):
+
+  window = fistFrame + '-' + lastFrame
+  path = MINING_DATA_PATH + '/' + KLINES_FOLDER
+
+  if SystemCommand.MakeDirectory(window, path):
+
+    flags =  [SystemCommand.MakeDirectory(market, path + '/' + window) for market in markets]
 
     return window if all(flags) else False
 
