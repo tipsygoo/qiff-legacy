@@ -1,9 +1,9 @@
 ##
 # Number of ticker-frames to complete one analysis window
-# Default 3
+# Default 12
 # @var=int
 ##
-WINDOW_FRAMES_QTY = 3
+WINDOW_FRAMES_QTY = 12
 
 ##
 # Time in seconds for the duration of each frame. New ticker data every x amount of seconds
@@ -17,21 +17,27 @@ FRAME_DURATION =  3600
 # Default 0.03 (3%)
 # @var=float
 ##
-BUY_POSITION_TH = 0.03
+BUY_MOVE_TH = 0.03
 
 ##
 # Threashold to consider a sell position
 # Default -0.06 (-6%)
 # @var=float
 ##
-SELL_POSITION_TH = -0.06
+SELL_MOVE_TH = -0.06
 
 ##
-# Range to consider a flat move
+# Range to consider a flat move.
 # Default (-3%, 2%)
-# @var=tuple
+# @var=list
 ##
 FLAT_MOVE_TH = [-0.03, 0.02]
+
+##
+# Movements to detect to store market's klines data
+# @var=list
+##
+MARKET_MOVES = ['buy', 'sell']
 
 ##
 # Intervals to store for further analysis. [interval, limit (amount of records)]
@@ -39,12 +45,6 @@ FLAT_MOVE_TH = [-0.03, 0.02]
 # @var=nested lists
 ##
 COLLECT_INTERVALS = [['3m', 1000], ['1d', 500]]
-
-##
-# Categories to store klines depending on the trade type detected
-# @var=tuple
-##
-KLINES_CAT = ['buy', 'sell', 'flat']
 
 ##
 # Reduce the amount of klines stored for flat markets by randomly choosing some of them
