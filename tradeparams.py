@@ -2,9 +2,9 @@ from common.helpers import Helper
 
 from config.exchange.binance import TRADING_FEE
 
-from config.datamining.trade import PROFIT_MARGIN
-from config.datamining.trade import STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
-from config.datamining.trade import FIXED_TRAIL_STOP_MARGIN, DYNAMIC_TRAIL_STOP_MARGIN
+from config.datamining.tradeparams import PROFIT_MARGIN
+from config.datamining.tradeparams import STOP_LOSS_MARGIN, DRAG_BACK_MARGIN
+from config.datamining.tradeparams import FIXED_TRAIL_STOP_MARGIN, DYNAMIC_TRAIL_STOP_MARGIN
 
 
 class ModelingParams():
