@@ -201,8 +201,6 @@ class CreateDataFrame():
                                tickerNumericHeaders
                               )
 
-      df = DataFrame.NormPrices(df)
-
       return df, submit
 
     print(Stamp.CurrentISO() + ' ' + response + ' ' + '@CreateDataFrames.Tickers24')

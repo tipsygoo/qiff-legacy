@@ -12,7 +12,7 @@ from common.helpers import Stamp
 
 from topfinder import TopFinder
 from topassets import TopObject, Tops
-from dataframes import CreateDataFrame
+from dataframes import DataFrame, CreateDataFrame
 
 from notify import Notify
 
@@ -109,7 +109,7 @@ class Qiff(object):
         if submit:
 
           ## Divergence Trading Sub Process Here
-
+          df = DataFrame.NormPrices(df)
           TopFinder.Explore(df)
 
           nsMain.topMarkets = TopObject.GetMarketsList()
