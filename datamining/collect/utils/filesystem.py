@@ -5,35 +5,27 @@ from config.datamining.directories import MINING_DATA_PATH, KLINES_FOLDER
 
 
 def createWindowDirWithCategories(markets, fistFrame, lastFrame):
+    path = MINING_DATA_PATH + '/' + KLINES_FOLDER
+    window = fistFrame + '-' + lastFrame
 
-  window = fistFrame + '-' + lastFrame
-  path = MINING_DATA_PATH + '/' + KLINES_FOLDER
+    if SystemCommand.MakeDirectory(window, path):
+        flags = []
 
-  if SystemCommand.MakeDirectory(window, path):
+        for move in MARKET_MOVES:
+            if SystemCommand.MakeDirectory(move, path + '/' + window):
+                flags = [SystemCommand.MakeDirectory(market, path + '/' + window + '/' + move) for market in markets[move]]
 
-    flags = []
+        return window if all(flags) else False
 
-    for move in MARKET_MOVES:
-
-      if SystemCommand.MakeDirectory(move, path + '/' + window):
-
-        for market in markets[move]:
-
-          flags.append(SystemCommand.MakeDirectory(market, path + '/' + window + '/' + move) )
-
-    return window if all(flags) else False
-
-  return False
+    return False
 
 def createWindowDirStructure(markets, fistFrame, lastFrame):
+    path = MINING_DATA_PATH + '/' + KLINES_FOLDER
+    window = fistFrame + '-' + lastFrame
 
-  window = fistFrame + '-' + lastFrame
-  path = MINING_DATA_PATH + '/' + KLINES_FOLDER
+    if SystemCommand.MakeDirectory(window, path):
+        flags = [SystemCommand.MakeDirectory(market, path + '/' + window) for market in markets]
 
-  if SystemCommand.MakeDirectory(window, path):
+        return window if all(flags) else False
 
-    flags =  [SystemCommand.MakeDirectory(market, path + '/' + window) for market in markets]
-
-    return window if all(flags) else False
-
-  return False
+    return False

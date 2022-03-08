@@ -8,51 +8,38 @@ from config.datamining.directories import MINING_DATA_PATH, TICKERS_FOLDER
 
 
 def getWindowFrames(reverse=False):
+    frames = listDir(MINING_DATA_PATH + '/' + TICKERS_FOLDER)
+    frames.sort()
 
-  frames = listDir(MINING_DATA_PATH + '/' + TICKERS_FOLDER)
-  frames.sort()
+    if not reverse:
+        return frames[-WINDOW_FRAMES_QTY:]
 
-  if not reverse:
-    return frames[-WINDOW_FRAMES_QTY:]
-
-  frames.reverse()
-  return frames[:WINDOW_FRAMES_QTY]
+    frames.reverse()
+    return frames[:WINDOW_FRAMES_QTY]
 
 def loadFrameTickers():
+    tickersPath = MINING_DATA_PATH + '/' + TICKERS_FOLDER
+    wFrames = getWindowFrames()
+    frameTickers = {i:pd.read_csv(tickersPath + '/' + frame) for i, frame in enumerate(wFrames)}
 
-  frameTickers = {}
-
-  tickersPath = MINING_DATA_PATH + '/' + TICKERS_FOLDER
-  wFrames = getWindowFrames()
-
-  for i, frame in enumerate(wFrames):
-
-    df = pd.read_csv(tickersPath + '/' + frame).drop('Unnamed: 0', axis=1)
-    frameTickers[i] = df
-
-  return frameTickers, (wFrames[0], wFrames[-1])
+    return frameTickers, (wFrames[0], wFrames[-1])
 
 def isWindowComplete():
+    wFrames = getWindowFrames(reverse = True)
 
-  wFrames = getWindowFrames(reverse = True)
+    if len(wFrames) >= WINDOW_FRAMES_QTY:
+        deltaTotal = 0
 
-  if len(wFrames) >= WINDOW_FRAMES_QTY:
+        for i, timeString in enumerate(wFrames):
+            if i < len(wFrames) -1:
+                delta = dt.strptime(timeString, '%Y%m%d %H%M%S') - dt.strptime(wFrames[i+1], '%Y%m%d %H%M%S')
+                deltaTotal += delta.seconds
 
-    deltaTotal = 0
+        windowSize = FRAME_DURATION * (WINDOW_FRAMES_QTY - 1)
 
-    for i, timeString in enumerate(wFrames):
+        if round(deltaTotal/windowSize, 1) <= 1:
+            print('Window complete')
+            return True
 
-      if i < len(wFrames) -1:
-
-        delta = dt.strptime(timeString, '%Y%m%d %H%M%S') - dt.strptime(wFrames[i+1], '%Y%m%d %H%M%S')
-        deltaTotal += delta.seconds
-
-    windowSize = FRAME_DURATION * (WINDOW_FRAMES_QTY - 1)
-
-    if round(deltaTotal/windowSize, 1) <= 1:
-
-      print('Window complete')
-      return True
-
-  print('Pending window')
-  return False
+    print('Pending window')
+    return False
