@@ -14,7 +14,7 @@ def dumpTickers24h(dumpTime):
     if submit:
         completePath = MINING_DATA_PATH + '/' + TICKERS_FOLDER
         fileName = dumpTime.strftime('%Y%m%d %H%M%S')
-        df.to_csv(completePath + '/' + fileName)
+        df.to_csv(completePath + '/' + fileName, index=False)
 
         return True
 

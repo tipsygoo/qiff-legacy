@@ -21,7 +21,7 @@ def dumpKlinesWithCategories(markets, category, windowDir):
                 klinesPath = MINING_DATA_PATH + '/' + KLINES_FOLDER
                 path = klinesPath + '/' + windowDir + '/' + category + '/' + market
                 fileName =  'kl' + interval 
-                df.to_csv(path + '/' + fileName)
+                df.to_csv(path + '/' + fileName, index=False)
 
 def dumpKlines(markets, windowDir):
     for i, market in enumerate(markets):
@@ -35,4 +35,4 @@ def dumpKlines(markets, windowDir):
                 klinesPath = MINING_DATA_PATH + '/' + KLINES_FOLDER
                 path = klinesPath + '/' + windowDir + '/' + market
                 fileName =  'kl' + interval 
-                df.to_csv(path + '/' + fileName)
+                df.to_csv(path + '/' + fileName, index=False)
