@@ -12,6 +12,8 @@ def listDir(directoryPath):
   try:
 
     files = os.listdir(directoryPath)
+    '.DS_Store' in files and files.remove('.DS_Store')  #Remove OSX hidden file
+
     return files
 
   except Exception as e:
