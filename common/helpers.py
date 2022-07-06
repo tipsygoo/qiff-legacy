@@ -230,3 +230,15 @@ class Helper(object):
       newList.append(''.join(list(file)[:-5]))
 
     return newList
+
+  def isLaveragedToken(market):
+    """
+    Retuns True if market contains the strings 'UPUSDT' or 'DOWNUSDT'
+
+    Args:
+      market (str): name of the market
+
+    Returns:
+      bool
+    """
+    return  market.find('UPUSDT') != -1 or market.find('DOWNUSDT') != -1
