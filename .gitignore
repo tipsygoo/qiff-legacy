@@ -7,19 +7,19 @@ bin/exinfo/
 
 jsonobjects/
 
-/resources/
-/signals/
-/sniffers/
+resources/
+signals/
+sniffers/
 
-/predictionmodel
-
-training/analysis
-training/csniffers
+datamining/data
+datamining/notebooks
 
 *cache*
 *checkpoints*
 
-*exports*
 *deprecated*
 
 credentials.py
+
+# OSX hidden files
+.DS_Store
