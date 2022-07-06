@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import sys
-from os.path import dirname, realpath
+from os.path import dirname, realpath, basename
 current = dirname(realpath(__file__))
 parent = dirname(dirname(current))
 sys.path.append(parent)
@@ -14,20 +14,23 @@ from datetime import datetime as dt
 
 from common.formatting import Text
 
-from exchangeinfo import Exchange
-from pretreat.dataframes import processTickers24h
+from datamining.collect.utils import window, tickers, klines
+from datamining.collect.utils.cliopts import parseOptions
+from datamining.collect.utils.fs import createWindowDirStructure
 
-from datamining.collect.utils import windows, tickers, klines
-from datamining.collect.utils.cmdopts import parseOptions
-from datamining.collect.utils.filesystem import createWindowDirStructure
-
-from config.datamining.assets import QUOTE_ASSETS
-from config.datamining.collect import FRAME_DURATION
+from config.datamining.collect import FRAME_DURATION, WINDOW_FRAMES_QTY
 
 
 def bootstrap():
+    """
+    Get initial current tickers time.
+    If delta time with last stored tickers is longer than FRAME_DURATION dump new tickers.
+
+    Returns:
+        datetime
+    """
     currentTime = dt.now()
-    frames = windows.getWindowFrames()
+    frames = window.windowedTickers()
 
     if frames:
         lastFrameTime = frames[-1]
@@ -43,6 +46,12 @@ def bootstrap():
     return currentTime
 
 def frameControl(nsMain):
+    """
+    Identify if a window is complete then analyze tickers
+
+    Args:
+        nsMain (NamespaceProxy): Control variables
+    """
     frameTime = nsMain.initTime
 
     while nsMain.alive:
@@ -52,51 +61,65 @@ def frameControl(nsMain):
             frameTime = dt.now()
             tickers.dumpTickers24h(frameTime)
 
-            if windows.isWindowComplete():
-                frameTickers, wIdx = windows.loadFrameTickers()
-                frameTickers = {key:processTickers24h(frameTickers[key], Exchange.Symbols(), QUOTE_ASSETS) for key in frameTickers.keys()}
+            if window.isSpacedWindowComplete():
+                wTickers, wIdxs = window.windowedTickersDfs()
+                wTickers = {key:tickers.processTickers24hDf(wTickers[key]) for key in wTickers.keys()}
+                wTickers = tickers.keepCommonSymbols(wTickers)
                 print('Tickers loaded...')
 
-                mkts = tickers.analyzeTickers24h(frameTickers)
-                windowDir = createWindowDirStructure(mkts, wIdx[0], wIdx[1])
+                mkts = tickers.analyzeTickers24h(wTickers)
+                windowDir = createWindowDirStructure(mkts, wIdxs['init'], wIdxs['end'])
 
                 if not windowDir:
-                    print('Directory structure not created correctly ', wIdx[0], wIdx[1])
-
+                    print('Directory structure not created correctly ', wIdxs['init'], wIdxs['end'])
                 else:
                     print('Dumping klines...')
-                    klines.dumpKlines(mkts, windowDir)
+                    klines.dumpKlines(windowDir, mkts)
 
         explorationDelta = FRAME_DURATION - elapsedTime.seconds
         sleepTime = explorationDelta if explorationDelta > 0 else FRAME_DURATION
         nsMain.alive and sleep(sleepTime)
 
 def trackDuration(nsMain, duration):
+    """
+    Subprocess to track execution duration of the script
+
+    Args:
+        nsMain (NamespaceProxy): Control variables
+        duration (int): total duration in seconds to run the script
+    """
     while nsMain.alive:
         elapsedTime = dt.now() - nsMain.initTime
 
-        if elapsedTime.seconds / 3600 > duration:
+        if elapsedTime.seconds > duration:
             nsMain.alive = False
         sleep(60)
 
-def main(hours):
-    nsMain = Manager().Namespace()
+def main(opts):
+    """
+    Initialize and manage subprocess
 
+    Args:
+        opts (dict): cli user options
+    """
+    nsMain = Manager().Namespace()
     nsMain.alive = True
     nsMain.initTime = bootstrap()
+
+    print(Text.PURPLE + 'WINDOW HAS {} FRAMES OF {}s EACH'.format(WINDOW_FRAMES_QTY, FRAME_DURATION))
 
     frameControl_p = Process(name = 'p[frameControl]', target = frameControl, args = [nsMain])
     frameControl_p.start()
     print(Text.PURPLE + 'Frame control started, PID => {}'.format(frameControl_p.pid) + Text.END)
 
-    trackDuration(nsMain, hours)
+    trackDuration(nsMain, opts['sec'])
     frameControl_p.join()
 
     print(Text.PURPLE + 'Tickers24h and  Klines collection completed!' + Text.END)
 
-
 if __name__ == "__main__":
     mp.set_start_method('fork')
 
-    opts = parseOptions(sys.argv[1:])
-    main(opts['hours'])
+    opts = parseOptions(sys.argv[1:], basename(__file__))
+
+    main(opts['sec'])
