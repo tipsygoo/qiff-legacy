@@ -1,17 +1,23 @@
 # #
-# Complete path to store log files
+# Complete path used to store log files
 # @var=str
 # #
-LOGS_PATH = 'sys/logs'
+LOGS_PATH = 'system/logs'
 
 # #
-# Valid log error categories
+# Valid log categories
 # @var = list
 # #
-LOG_ERROR_CAT = ['INFO', 'WARNING', 'TRACE', 'EVENT', 'NETWORK', 'FS']
+LOG_CATS = ['ERROR', 'INFO', 'WARNING', 'TRACE', 'EVENT', 'NETWORK', 'FS', 'SYS']
 
 # #
 # Number of days to keep log files stored
 # @var=int
 # # 
 RETAIN_LOGS_FOR = 30
+
+# #
+# Base directory to use when constructing log instance
+# @var=str
+# #
+BASE_DIR = 'qiff'
