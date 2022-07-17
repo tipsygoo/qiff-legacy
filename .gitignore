@@ -14,7 +14,7 @@ sniffers/
 datamining/data
 datamining/notebooks
 
-sys/logs
+system/logs
 
 *cache*
 *checkpoints*
