@@ -1,6 +1,6 @@
 def usage(file, mergeFiles):
     """
-    Print script's help
+    Print script's help.
 
     Args:
         file (str): name of the file
@@ -8,6 +8,6 @@ def usage(file, mergeFiles):
     """
     print(file)
     print('[-h | --help] prints this help')
-    print('[-d <dirname> | --dir=<dirname>]')
+    print('[-d <merged data dirname> | --dir=<merged data dirname>]')
     print('[-D <{0} or {1}> | --dataset=<{0} or {1}>]'.format(mergeFiles['trade'], mergeFiles['trail']))
     print('[-b <model basename> | --basename=<model basename>]')
