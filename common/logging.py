@@ -3,9 +3,7 @@ from datetime import datetime as dt
 
 from os.path import basename
 
-from filemanager import listDir, SystemCommand
-
-from config.logging import LOGS_PATH, LOG_CATS, RETAIN_LOGS_FOR, BASE_DIR
+from config.logging import LOGS_PATH, LOG_CATS, BASE_DIR
 
 
 class LogAgent(object):
@@ -106,15 +104,3 @@ class LogAgent(object):
         """Append message to log file."""
         with open(LOGS_PATH + '/' + self.date + '.log', 'a') as file:
             file.write(self.text())
-
-
-def cleanup():
-    """Remove old log files from system."""
-    logs = listDir(LOGS_PATH)
-
-    for log in logs:
-        date = log.split('.')[0]
-
-        timedelta = dt.now() - dt.strptime(date, '%Y%m%d')
-        if timedelta.days > RETAIN_LOGS_FOR:
-            SystemCommand.RemoveFile(log, LOGS_PATH)
