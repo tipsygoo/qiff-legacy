@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 
-import os, sys
-current = os.path.dirname(os.path.realpath(__file__))
-parent = os.path.dirname(current)
-sys.path.append(os.path.dirname(parent))
+import sys
+from os.path import realpath, dirname
+current = dirname(realpath(__file__))
+parent = dirname(dirname(dirname(current)))
+sys.path.append(parent)
 
 from exchangeinfo import Exchange
 

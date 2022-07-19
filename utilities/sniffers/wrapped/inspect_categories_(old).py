@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 
-import os, sys
-current = os.path.dirname(os.path.realpath(__file__))
-parent = os.path.dirname(current)
-sys.path.append(os.path.dirname(parent))
+import sys
+from os.path import realpath, dirname
+current = dirname(realpath(__file__))
+parent = dirname(dirname(dirname(current)))
+sys.path.append(parent)
 
 import json
 
 from common.formatting import Text
 
-from filemanager import listDir
+from filesystem.interface import listDir
 
 from config.cft.directories import WRAPPED_SNIFF_PATH
 
@@ -44,7 +45,7 @@ def readFile(folder, fileName, classs):
 
   location = classs + '/' + folder + '/'
 
-  path = os.getcwd() + '/' + WRAPPED_SNIFF_PATH + '/' + location
+  path = WRAPPED_SNIFF_PATH + '/' + location
 
   try:
 
