@@ -8,8 +8,8 @@ bin/exinfo/
 jsonobjects/
 
 resources/
-signals/
-sniffers/
+/signals/
+/sniffers/
 
 datamining/data
 datamining/notebooks
