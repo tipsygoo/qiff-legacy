@@ -9,6 +9,7 @@ sys.path.append(parent)
 from datetime import datetime as dt
 from filesystem.interface import listDir, removeFile
 
+from config.datetime import DATE_STRING
 from config.logging import LOGS_PATH, RETAIN_LOGS_FOR
 
 
@@ -19,10 +20,9 @@ def cleanup():
     for logfile in logs:
         date = logfile.split('.')[0]
 
-        timedelta = dt.now() - dt.strptime(date, '%Y%m%d')
+        timedelta = dt.now() - dt.strptime(date, DATE_STRING)
         if timedelta.days > RETAIN_LOGS_FOR:
             removeFile(logfile, LOGS_PATH)
-
 
 if __name__ == "__main__":
 

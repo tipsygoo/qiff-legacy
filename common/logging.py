@@ -3,6 +3,7 @@ from datetime import datetime as dt
 
 from os.path import basename
 
+from config.datetime import DATE_STRING, TIME_STRING
 from config.logging import LOGS_PATH, LOG_CATS, BASE_DIR
 
 
@@ -25,7 +26,7 @@ class LogAgent(object):
         self.date, self.time = self.datestring()
 
     def __str__(self):
-        """Custom string for an object"""
+        """Custom string for an object."""
         customStr = """
         Date: {}
         Time: {}
@@ -50,12 +51,12 @@ class LogAgent(object):
         """
         now = dt.now()
 
-        return (now.strftime('%Y%m%d'), now.strftime('%H:%M:%S'))
+        return (now.strftime(DATE_STRING), now.strftime(TIME_STRING))
 
     @staticmethod
     def instanceString(realPath, func):
         """
-        Construct instance string from real path
+        Construct instance string from real path.
 
         Args:
             realPath (str): Instance real path
@@ -76,7 +77,7 @@ class LogAgent(object):
     @classmethod
     def append(cls, category, realPath, func, message):
         """
-        Create a class and appends message to log file
+        Create a class and appends message to log file.
 
         Args:
             category (str): error category
