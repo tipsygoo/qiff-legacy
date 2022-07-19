@@ -8,7 +8,7 @@ sys.path.append(parent)
 
 import random
 
-from binaryfiles import readBinary
+from filesystem.files_io import readPickle
 
 from datamining.digest.utils.cliopts import parseBacktest
 
@@ -26,7 +26,7 @@ from config.datamining.features import PRICE_INDI, INDEX_INDI, CYCLIC_INDI, PATT
 from config.datamining.directories import MINING_DATA_PATH, FITTED_MODELS
 from config.datamining.backtest import MODEL_DUMP, TRADE_MODEL, TRAIL_MODEL
 
-modelsPath = MINING_DATA_PATH + '/' + FITTED_MODELS + '/' + MODEL_DUMP
+modelPath = MINING_DATA_PATH + '/' + FITTED_MODELS + '/' + MODEL_DUMP
 
 
 def summary(counter):
@@ -53,8 +53,8 @@ def main(opts):
     Args:
         opts (dict): Contains the cmd options set by user to run the script
     """
-    trade = readBinary(modelsPath, TRADE_MODEL)
-    trail = readBinary(modelsPath, TRAIL_MODEL)
+    trade = readPickle(modelPath, TRADE_MODEL)
+    trail = readPickle(modelPath, TRAIL_MODEL)
 
     control = {}
 

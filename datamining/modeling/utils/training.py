@@ -4,7 +4,7 @@ from datetime import datetime as dt
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
-from binaryfiles import saveBinary
+from filesystem.files_io import writePickle
 
 from datamining.modeling.utils.fs import verifyIfFolderExistInModelsPath, createFolderForModel
 
@@ -82,6 +82,6 @@ def dumpModel(folder, model, baseName):
     if not verifyIfFolderExistInModelsPath(folder) and not createFolderForModel(folder):
         sys.exit('Destination folder not created')
 
-    saveBinary(model, fittedModelPath + '/' + folder, filename)
+    writePickle(fittedModelPath + '/' + folder, filename, model)
 
     print('Model "{}" dumped in folder {}'.format(filename, folder))

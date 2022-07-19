@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from filemanager import listDir
+from filesystem.interface import listDir
 
 from exchangeinfo import Exchange
 from dataframes import CreateDataFrame

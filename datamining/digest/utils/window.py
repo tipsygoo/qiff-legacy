@@ -1,6 +1,6 @@
 import pandas as pd
 
-from filemanager import listDir
+from filesystem.interface import listDir
 from config.datamining.directories import MINING_DATA_PATH, KLINES_FOLDER
 
 klinesPath = MINING_DATA_PATH + '/' + KLINES_FOLDER

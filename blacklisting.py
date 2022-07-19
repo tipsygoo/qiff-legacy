@@ -1,7 +1,10 @@
 from datetime import datetime as dt
 
 from common.helpers import Stamp
-from jsonobjects import JsonObjects
+
+from filesystem.files_io import readJson, writeJson
+
+from config.cft.directories import JSON_OBJECTS_FOLDER
 
 ##
 # Threshold in days to keep an asset blacklisted
@@ -71,7 +74,7 @@ class BlackList(object):
 
   def Read():
 
-    jsonObject = JsonObjects.Load('blk')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'blk.json')
 
     blkMarkets = []
 
@@ -87,13 +90,13 @@ class BlackList(object):
   
   def ObjectData():
 
-    jsonObject = JsonObjects.Load('blk')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'blk.json')
 
     return jsonObject['blk']
 
   def RevisionTime():
 
-    jsonObject = JsonObjects.Load('blk')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'blk.json')
 
     revisedTime = jsonObject['blk']['revised_at']
 
@@ -163,7 +166,7 @@ class WhiteList(object):
       
   def Read():
 
-    jsonObject = JsonObjects.Load('wht')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'wht.json')
 
     whtMarkets = jsonObject['wht']
   
@@ -200,9 +203,9 @@ class Listings(object):
 
         whtUpdatedFlag = True
 
-    newWhtObject = { "wht" : whtMarkets }
+    newWhtObject = {'wht' : whtMarkets}
 
-    newBlkObject["blk"]['revised_at'] = Stamp.Create()
+    newBlkObject['blk']['revised_at'] = Stamp.Create()
 
     return newBlkObject, newWhtObject, whtUpdatedFlag
 
@@ -212,11 +215,13 @@ class Listings(object):
 
     updatedBlkList, updatedWhtList, whtUpdatedFlag = Listings.UpdateObjects(newAgeObjects, whtMarkets)
 
-    blkSavedFlag = JsonObjects.Save(updatedBlkList, 'blk')
+    writeJson(JSON_OBJECTS_FOLDER, 'blk.json', updatedBlkList)
+    blkSavedFlag = True
 
     if whtUpdatedFlag:
 
-      whtSavedFlag = JsonObjects.Save(updatedWhtList, 'wht') 
+      writeJson(JSON_OBJECTS_FOLDER, 'wht.json', updatedWhtList)
+      whtSavedFlag = True
 
     else:
 

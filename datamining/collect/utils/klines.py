@@ -3,7 +3,7 @@ from time import sleep
 from binance import Binance
 from dataframes import DataFrame
 
-from filemanager import listDir
+from filesystem.interface import listDir
 
 from ktheaders import klinesOriginalHeaders
 

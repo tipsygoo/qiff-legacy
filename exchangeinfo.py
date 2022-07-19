@@ -1,6 +1,6 @@
 from binance import Binance
 
-from binaryfiles import saveBinary, readBinary
+from filesystem.files_io import readPickle, writePickle
 
 from config.cft.directories import EXCHANGE_INFO_PATH
 
@@ -149,8 +149,8 @@ class Exchange(object):
 
     if connFlag:
 
-      saveBinary(ExchangeInfo.Symbols(exInfo), EXCHANGE_INFO_PATH, 'symbols')
-      saveBinary(ExchangeInfo.Exchange(exInfo), EXCHANGE_INFO_PATH, 'exchange')
+      writePickle(EXCHANGE_INFO_PATH, 'symbols', ExchangeInfo.Symbols(exInfo))
+      writePickle(EXCHANGE_INFO_PATH, 'exchange', ExchangeInfo.Exchange(exInfo))
 
       return 'Exchange information updated'
 
@@ -158,11 +158,11 @@ class Exchange(object):
 
   def Symbols():
 
-    return readBinary(EXCHANGE_INFO_PATH, 'symbols')
+    return readPickle(EXCHANGE_INFO_PATH, 'symbols')
 
   def Info():
 
-    return readBinary(EXCHANGE_INFO_PATH, 'exchange')
+    return readPickle(EXCHANGE_INFO_PATH, 'exchange')
 
   def MarketFilters(market, exInfo):
 

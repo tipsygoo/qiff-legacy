@@ -11,7 +11,7 @@ from datetime import datetime as dt
 from common.helpers import Helper
 from common.formatting import Text
 
-from filemanager import listDir
+from filesystem.interface import listDir
 
 from datamining.digest.utils import window, klines
 from datamining.digest.utils import buy_points, sell_points, loss_points

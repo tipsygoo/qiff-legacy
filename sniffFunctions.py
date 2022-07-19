@@ -2,7 +2,7 @@ import json
 
 from common.helpers import Helper, Stamp
 
-from filemanager import listDir
+from filesystem.interface import listDir
 
 # from sniffbasedataprocessing import BaseData
 

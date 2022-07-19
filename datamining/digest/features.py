@@ -9,7 +9,7 @@ sys.path.append(parent)
 from datetime import datetime as dt
 
 from common.formatting import Text
-from filemanager import listDir
+from filesystem.interface import listDir
 
 from datamining.digest.utils import window, klines, normalize
 

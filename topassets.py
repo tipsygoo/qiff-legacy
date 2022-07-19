@@ -5,19 +5,19 @@ from notify import Notify
 
 from common.formatting import Text
 from common.helpers import Stamp
-from binance import Binance
 
-from jsonobjects import JsonObjects
+from binance import Binance
 
 from blacklisting import daysThreshold, BlackList, WhiteList
 
-from filemanager import verifyIfFileExists, SystemCommand, FileHandling
+from filesystem.interface import listDir, removeFile, removeFolderRecursively
+from filesystem.files_io import readJson, writeJson
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
 
 from config.cft.assets import MINIMUN_ASSET_PRICE
-from config.cft.directories import ACTIVE_SNIFF_PATH, TEMP_SNIFF_DATA_PATH
+from config.cft.directories import ACTIVE_SNIFF_PATH, TEMP_SNIFF_DATA_PATH, JSON_OBJECTS_FOLDER
 
 
 class TopObject(object):
@@ -62,13 +62,13 @@ class TopObject(object):
 
       del jsonObject['top_assets'][0]
 
-    JsonObjects.Save(jsonObject, 'top')
+    writeJson(JSON_OBJECTS_FOLDER, 'top.json', jsonObject)
 
     return jsonObject
 
   def GetAllInfo():
 
-    jsonObject = JsonObjects.Load('top')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'top.json')
 
     topSymbols = [] ; topPercentChange = []
 
@@ -88,7 +88,7 @@ class TopObject(object):
 
   def GetMarketsList():
 
-    jsonObject = JsonObjects.Load('top')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'top.json')
 
     markets = []
 
@@ -103,7 +103,7 @@ class TopObject(object):
 
   def GetMarketsPercentChange():
 
-    jsonObject = JsonObjects.Load('top')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'top.json')
 
     percentChange = []
 
@@ -118,8 +118,7 @@ class TopObject(object):
     return percentChange
 
   def TimeStamp():
-
-    jsonObject = JsonObjects.Load('top')
+    jsonObject = readJson(JSON_OBJECTS_FOLDER, 'top.json')
 
     if jsonObject['top_assets']:
 
@@ -169,7 +168,7 @@ class Tops(object):
 
             newObject = BlackList.AddNewMarket(market, age, blkObject)
 
-            JsonObjects.Save(newObject, 'blk')
+            writeJson(JSON_OBJECTS_FOLDER, 'blk.json', newObject)
 
             newBlkItemFlag = True
 
@@ -177,7 +176,7 @@ class Tops(object):
 
             newObject = WhiteList.AddNewMarket(market, whtPairs)
 
-            JsonObjects.Save(newObject, 'wht')
+            writeJson(JSON_OBJECTS_FOLDER, 'wht.json', newObject)
 
         else:
 
@@ -243,15 +242,15 @@ class Tops(object):
 
         message = ''
 
-        if FileHandling.RemoveJsonFile(market, ACTIVE_SNIFF_PATH):
+        if removeFile(market + '.json', ACTIVE_SNIFF_PATH):
 
           removedMarkets.append(market)
 
           message = Text.CYAN + 'Ghost market eliminated ' + market + Text.END
 
-        if verifyIfFileExists(market, TEMP_SNIFF_DATA_PATH):
+        if market in listDir(TEMP_SNIFF_DATA_PATH):
 
-          SystemCommand.RemoveFolderRecursively(market, TEMP_SNIFF_DATA_PATH)
+          removeFolderRecursively(market, TEMP_SNIFF_DATA_PATH)
 
           message = Text.CYAN + 'Ghost market and temp data eliminated ' + market + Text.END
 

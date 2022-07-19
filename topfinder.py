@@ -1,6 +1,6 @@
 from labels import LBL
 
-from jsonobjects import JsonObjects
+from filesystem.files_io import readJson
 
 from exchangeinfo import Exchange
 
@@ -11,6 +11,7 @@ from sniffFunctions import Sniff
 from sniffexchangeFunctions import SniffExchangeUpdate
 
 from config.cft.assets import QUOTE_ASSETS
+from config.cft.directories import JSON_OBJECTS_FOLDER
 
 
 def controlListsData():
@@ -67,7 +68,7 @@ class TopFinder():
 
   def Explore(df):
 
-    topData = JsonObjects.Load('top')
+    topData = readJson(JSON_OBJECTS_FOLDER, 'top.json')
 
     currentAssets = []
 

@@ -1,7 +1,8 @@
 import pandas as pd
 from datetime import datetime as dt
 
-from filemanager import JsonFile, listDir
+from filesystem.interface import listDir
+from filesystem.files_io import readJson
 
 from common.helpers import Stamp, Helper
 
@@ -15,11 +16,11 @@ def loadWrappedSniffData(folder):
 
   market = folder.split(' ')[2]
 
-  fileName = market + '.json'
+  filename = market + '.json'
 
   path =  WRAPPED_SNIFF_PATH + '/' + 'target' + '/' + folder
 
-  sniffJson = JsonFile.Load(fileName, path)
+  sniffJson = readJson(path, filename)
 
   return sniffJson[market] if sniffJson else False
 

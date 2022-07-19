@@ -1,7 +1,7 @@
 import sys
 import pandas as pd
 
-from filemanager import SystemCommand, listDir
+from filesystem.interface import listDir, makeDirectory, removeFolderRecursively
 
 from config.datamining.directories import TRADEPOINTS_DATA_FOLDER, TRADEPOINTS_FEATURES_FOLDER
 from config.datamining.directories import MINING_DATA_PATH, TRADEPOINTS_FOLDER, MERGED_INFO_FOLDER
@@ -26,17 +26,17 @@ def pathVerification(window, market, folder):
     """
     folders = listDir(tradepointsPath)
     if not window in folders:
-        if not SystemCommand.MakeDirectory(window, tradepointsPath):
+        if not makeDirectory(window, tradepointsPath):
             sys.exit(window + ' folder not created')
 
     folders = listDir(tradepointsPath + '/' + window)
     if market not in folders:
-        if not SystemCommand.MakeDirectory(market, tradepointsPath + '/' + window):
+        if not makeDirectory(market, tradepointsPath + '/' + window):
             sys.exit('{} folder in {} not created'.format(market, window))
 
     folders = listDir(tradepointsPath + '/' + window + '/' + market)
     if folder not in folders:
-        if not SystemCommand.MakeDirectory(folder, tradepointsPath + '/' + window + '/' + market):
+        if not makeDirectory(folder, tradepointsPath + '/' + window + '/' + market):
             sys.exit('{} folder in {} not created'.format(folder, window + '/' + market))
 
     return tradepointsPath + '/' + window + '/' + market + '/' + folder
@@ -250,9 +250,8 @@ def deleteFolder(window, market, folder):
         bool
     """
     cwd = tradepointsPath + '/' + window + '/' + market
-    flag = SystemCommand.RemoveFolderRecursively(folder, cwd)
 
-    return flag
+    return removeFolderRecursively(folder, cwd)
 
 def createMergedDataFolder(destFolder):
     """
@@ -264,4 +263,4 @@ def createMergedDataFolder(destFolder):
     Returns:
         bool
     """
-    return SystemCommand.MakeDirectory(destFolder, mergedDataPath)
+    return makeDirectory(destFolder, mergedDataPath)

@@ -20,7 +20,8 @@ from swiping import Swiping
 from wsfunctions import WSFunction
 
 from subprocesses import SubProcess
-from connectiontest import reConnectionAttempts, ConnTest
+
+from network import conntest
 
 from sniffFunctions import Sniff
 
@@ -29,6 +30,7 @@ from validations import Validate
 
 from ktheaders import klinesWSCustomHeaders, klinesRtDFHeaders
 
+from config.network import CONN_ATTEMPTS
 from config.cft.strategy import TOP_FINDER_WAIT_TIME, SWIPING_ACTIVE
 
 from sniffClass import SniffClass
@@ -187,19 +189,19 @@ class Qiff(object):
 
         startTime = Stamp.ToNotify()
 
-        faultyLayer = ''
+        faultyLayer = 'WebSocket'
 
         print(Text.PURPLE + 'Inside disconnection cycle...' + Text.END)
 
-        while retries <= reConnectionAttempts:
+        while retries <= CONN_ATTEMPTS:
 
           attempt = retries + 1
 
           print(Text.RED + 'Connection test #%a' %attempt + Text.END)
 
-          connTestFlag, layer = ConnTest.Sequence()
+          layer = conntest.sequence()
 
-          if connTestFlag:
+          if not layer:
 
             connMsg = Notify.SetMessage(['Disconnection Cycle Ended',
                                          'Start: ' + startTime,
@@ -219,7 +221,7 @@ class Qiff(object):
 
             break
 
-          elif retries == reConnectionAttempts:
+          elif retries == CONN_ATTEMPTS:
 
             nsMain.wsConnErr = False
 

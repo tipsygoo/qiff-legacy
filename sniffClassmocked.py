@@ -20,13 +20,12 @@ from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
 from snifftradeFunctions import SniffTradeRead, SniffTradeUpdate
 
-from filemanager import verifyIfFileExists, SystemCommand
-
 from config.cft.strategy import SWIPING_ACTIVE
 from config.cft.directories import TEMP_SNIFF_DATA_PATH
 from config.cft.indicators import TRADE_INTERVAL, UPPER_INTERVAL
 
-from binaryfiles import readBinary, saveBinary
+from filesystem.files_io import readPickle, writePickle
+from filesystem.interface import listDir, makeDirectory, removeFolderRecursively
 
 from tradeinspectionmocked import marketInspection
 
@@ -143,7 +142,7 @@ class SniffClass:
 
   def Initialize(self, ns):
 
-    if not verifyIfFileExists(self.market, TEMP_SNIFF_DATA_PATH):
+    if not (self.market in listDir(TEMP_SNIFF_DATA_PATH)):
 
       self.InitializeData(ns)
 
@@ -173,21 +172,19 @@ class SniffClass:
 
   def LoadData(self, ns):
 
-    path = TEMP_SNIFF_DATA_PATH + '/' + self.market
-
-    ns.df = readBinary(path, 'ns-df')
-    ns.u_df = readBinary(path, 'ns-u_df')
+    ns.df = readPickle(TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-df')
+    ns.u_df = readPickle(TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-u_df')
 
   def EraseData(self):
 
-    SystemCommand.RemoveFolderRecursively(self.market, TEMP_SNIFF_DATA_PATH)
+    removeFolderRecursively(self.market, TEMP_SNIFF_DATA_PATH)
 
   def StoreData(self, ns):
 
-    if SystemCommand.MakeDirectory(self.market, TEMP_SNIFF_DATA_PATH):
+    if makeDirectory(self.market, TEMP_SNIFF_DATA_PATH):
 
-      saveBinary(ns.df, TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-df')
-      saveBinary(ns.u_df, TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-u_df')
+      writePickle(TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-df', ns.df)
+      writePickle(TEMP_SNIFF_DATA_PATH + '/' + self.market, 'ns-u_df', ns.u_df)
 
   def ProcessIndicators(self, ns):
 

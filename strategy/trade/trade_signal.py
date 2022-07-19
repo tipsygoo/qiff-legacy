@@ -4,7 +4,8 @@ from common.helpers import Helper, Stamp
 
 from notify import Notify
 
-from filemanager import FileHandling
+from filesystem.interface import removeFile
+from strategy.record_relocation import relocateFile
 
 from controllers.signals.signal import Signal
 from controllers.signals.orders import SignalOrderRead
@@ -135,7 +136,7 @@ class SignalTrade():
 
   def WrapUp(signal, category):
 
-    FileHandling.RemoveSwapFile(signal.pair, ACTIVE_SIGNAL_PATH)
+    removeFile(signal.pair + '.swap', ACTIVE_SIGNAL_PATH)
 
     if category != 'eliminate':
 
@@ -153,13 +154,13 @@ class SignalTrade():
                             Signal.ReadSummaryDuration(signal.data)
                            )
 
-      if FileHandling.RelocateJsonFile(signal.pair, ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER, category):
+      if relocateFile(signal.pair, signal.pair + '.json', ACTIVE_SIGNAL_PATH, SIGNALS_FOLDER + '/' + category):
 
         print('Signal closed ' + signal.pair)
 
     else:
 
-      if FileHandling.RemoveJsonFile(signal.pair, ACTIVE_SIGNAL_PATH):
+      if removeFile(signal.pair + '.json', ACTIVE_SIGNAL_PATH):
 
         print('Signal eliminated ' + signal.pair)
 

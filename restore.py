@@ -1,5 +1,5 @@
 from common.formatting import Text
-from filemanager import listDir, SystemCommand
+from filesystem.interface import listDir, removeFolderRecursively
 
 from config.cft.directories import TEMP_SNIFF_DATA_PATH
 
@@ -8,17 +8,16 @@ class CleanUp(object):
 
   def TempSniffData():
 
-    folderList = listDir(TEMP_SNIFF_DATA_PATH)
+    folders = listDir(TEMP_SNIFF_DATA_PATH)
 
-    if folderList:
+    if folders:
 
       print(Text.PURPLE + 'Removing temporary data...' + Text.END)
 
-      for f in folderList:
+      for f in folders:
 
-        SystemCommand.RemoveFolderRecursively(f, TEMP_SNIFF_DATA_PATH)
+        removeFolderRecursively(f, TEMP_SNIFF_DATA_PATH)
 
     else:
 
       print(Text.PURPLE + 'No temporary data found' + Text.END)
-

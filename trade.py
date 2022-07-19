@@ -6,7 +6,8 @@ from klines import GetValue
 
 from common.helpers import Helper, Stamp
 
-from filemanager import FileHandling
+from filesystem.interface import removeFile
+from strategy.record_relocation import relocateFile
 
 from sniffFunctions import Sniff
 from snifforderFunctions import SniffOrderRead
@@ -275,13 +276,13 @@ class Trade(object):
 
         Notify.Ticket(sniff.market, Sniff.ReadSummaryPercent(sniff.data), Sniff.ReadSummaryDuration(sniff.data))
 
-      if FileHandling.RelocateJsonFile(sniff.market, ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH, category):
+      if relocateFile(sniff.market, sniff.market + '.json', ACTIVE_SNIFF_PATH, WRAPPED_SNIFF_PATH + '/' + category):
 
         print('Sniff wrapped ' + sniff.market)
 
     else:
 
-      if FileHandling.RemoveJsonFile(sniff.market, ACTIVE_SNIFF_PATH):
+      if removeFile(sniff.market + '.json', ACTIVE_SNIFF_PATH):
 
         print('Sniff eliminated ' + sniff.market)
 

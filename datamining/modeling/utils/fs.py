@@ -1,4 +1,4 @@
-from filemanager import SystemCommand, listDir
+from filesystem.interface import listDir, makeDirectory
 
 from config.datamining.directories import MINING_DATA_PATH, MERGED_INFO_FOLDER, FITTED_MODELS
 
@@ -32,6 +32,7 @@ def getDirectory(dir):
     mergedFolders = mergedFiles()
     if dir in mergedFolders:
         return dir
+
     return mergedFolders[-1]
 
 def verifyIfFolderExistInModelsPath(folder):
@@ -58,4 +59,4 @@ def createFolderForModel(destFolder):
     Returns:
         bool
     """
-    return SystemCommand.MakeDirectory(destFolder, fittedModelPath)
+    return makeDirectory(destFolder, fittedModelPath)

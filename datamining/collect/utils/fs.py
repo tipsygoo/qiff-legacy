@@ -1,4 +1,4 @@
-from filemanager import SystemCommand
+from filesystem.interface import makeDirectory, removeFolderRecursively
 
 from config.datamining.collect import MARKET_MOVES
 from config.datamining.directories import MINING_DATA_PATH, KLINES_FOLDER
@@ -17,20 +17,20 @@ def createWindowDirWithCategories(markets, firstFrame, lastFrame):
         lastFrame (str): Date (name) of last ticker frame 
 
     Returns:
-        str | bool: window name or directory creation flag
+        str: window directory name
     """
     window = firstFrame + '-' + lastFrame
 
-    if SystemCommand.MakeDirectory(window, klPath):
+    if makeDirectory(window, klPath):
         flags = []
 
         for move in MARKET_MOVES:
-            if SystemCommand.MakeDirectory(move, klPath + '/' + window):
-                flags = [SystemCommand.MakeDirectory(market, klPath + '/' + window + '/' + move) for market in markets[move]]
+            if makeDirectory(move, klPath + '/' + window):
+                flags = [makeDirectory(market, klPath + '/' + window + '/' + move) for market in markets[move]]
 
-        return window if all(flags) else False
+        return window if all(flags) else None
 
-    return False
+    return None
 
 def createWindowDirStructure(markets, firstFrame, lastFrame):
     """
@@ -42,16 +42,16 @@ def createWindowDirStructure(markets, firstFrame, lastFrame):
         lastFrame (str): Date (name) of last ticker frame 
 
     Returns:
-        str | bool: window name or directory creation flag
+        str: window directory name
     """
     window = firstFrame + '-' + lastFrame
 
-    if SystemCommand.MakeDirectory(window, klPath):
-        flags = [SystemCommand.MakeDirectory(market, klPath + '/' + window) for market in markets]
+    if makeDirectory(window, klPath):
+        flags = [makeDirectory(market, klPath + '/' + window) for market in markets]
 
-        return window if all(flags) else False
+        return window if all(flags) else None
 
-    return False
+    return None
 
 def removeMarketsWithIncompleteData(window, markets):
     """
@@ -64,4 +64,4 @@ def removeMarketsWithIncompleteData(window, markets):
     cwd = klPath + '/' + window
 
     for market in markets:
-        SystemCommand.RemoveFolderRecursively(market, cwd)
+        removeFolderRecursively(market, cwd)

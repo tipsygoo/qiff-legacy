@@ -6,7 +6,7 @@ current = dirname(realpath(__file__))
 parent = dirname(dirname(current))
 sys.path.append(parent)
 
-from filemanager import FileHandling
+from filesystem.interface import removeFile
 
 from sniffFunctions import Sniff
 from snifftradeFunctions import SniffTradeRead
@@ -24,7 +24,7 @@ def main():
 
     if SniffTradeRead.Status(sniffData) == 0:
 
-      FileHandling.RemoveJsonFile(market, ACTIVE_SNIFF_PATH) and print('Ghost market eliminated ' + market)
+      removeFile(market + '.json', ACTIVE_SNIFF_PATH) and print('Ghost market eliminated ' + market)
 
 if __name__ == "__main__":
 
