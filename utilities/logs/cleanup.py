@@ -9,8 +9,8 @@ sys.path.append(parent)
 from datetime import datetime as dt
 from filesystem.interface import listDir, removeFile
 
-from config.datetime import DATE_STRING
-from config.logging import LOGS_PATH, RETAIN_LOGS_FOR
+from config.system.datetime import DATE_STRING
+from config.system.logging import LOGS_PATH, RETAIN_LOGS_FOR
 
 
 def cleanup():

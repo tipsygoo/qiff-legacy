@@ -3,8 +3,8 @@ from datetime import datetime as dt
 
 from os.path import basename
 
-from config.datetime import DATE_STRING, TIME_STRING
-from config.logging import LOGS_PATH, LOG_CATS, BASE_DIR
+from config.system.datetime import DATE_STRING, TIME_STRING
+from config.system.logging import LOGS_PATH, LOG_CATS, BASE_DIR
 
 
 class LogAgent(object):
