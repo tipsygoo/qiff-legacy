@@ -1,10 +1,9 @@
-from filesystem.files_io import readPickle
+from filesystem.io import readPickle
 
 from config.cft.directories import MODELS_PATH
 
 tradeModel = readPickle(MODELS_PATH, 'trade')
 trailModel = readPickle(MODELS_PATH, 'trail')
-
 
 class Oracle(object):
 
