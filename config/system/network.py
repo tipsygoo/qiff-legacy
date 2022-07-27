@@ -23,7 +23,19 @@ CONN_SCRIPT_PATH = 'sytem/shell/scripts/network'
 CONN_ATTEMPTS = 3
 
 # #
-# Wait time in seconds before querying device state when trying to re-connect adapter
+# Wait time in seconds before querying device state when trying to reconnect adapter
 # @var=int
 # #
 ADAPTER_CONN_WAIT_TIME = 10
+
+# #
+# URL request connect timeout (seconds)
+# @var=int
+# #
+URL_CONNECT_TIMEOUT = 1
+
+# #
+# URL request read timeout (seconds)
+# @var=int
+# #
+URL_READ_TIMEOUT = 4
