@@ -6,7 +6,7 @@ from time import sleep
 from network import adapter
 from common.logging import LogAgent
 
-from config.network import CONN_SCRIPT_PATH, ADAPTERS_IN_USE, ADAPTER_CONN_WAIT_TIME
+from config.system.network import CONN_SCRIPT_PATH, ADAPTERS_IN_USE, ADAPTER_CONN_WAIT_TIME
 
 
 def sequence():

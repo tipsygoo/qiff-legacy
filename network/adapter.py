@@ -3,7 +3,7 @@ from time import sleep
 
 from common.logging import LogAgent
 
-from config.network import CONN_SCRIPT_PATH
+from config.system.network import CONN_SCRIPT_PATH
 
 
 def state(adapter):
