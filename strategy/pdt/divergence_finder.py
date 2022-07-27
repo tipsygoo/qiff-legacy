@@ -1,6 +1,6 @@
-from common.helpers import Helper
+from common import helper
 
-from exchangeinfo import Exchange
+from exchange.binance import exinfo
 
 from strategy.pdt.signal_processing import RawSignalProcessing
 
@@ -10,13 +10,13 @@ from config.pdt.assets import DVG_QUOTE_ASSETS, DVG_STABLE_COINS, DVG_PRICE_REF_
 
 class DivergenceDataFrame():
 
-  def InsertExtraColumns(df, exchangeSymbols):
+  def InsertExtraColumns(df, exchange):
 
-    df['Tradable'] = df['Symbol'].apply(lambda x: Helper.IsTradable(x, exchangeSymbols))
+    df['Tradable'] = df['Symbol'].apply(lambda x: helper.tradable(x, exchange))
 
-    df['Base Asset'] = df['Symbol'].apply(lambda x: Helper.GetBaseAsset(x, DVG_QUOTE_ASSETS))
+    df['Base Asset'] = df['Symbol'].apply(lambda x: helper.extractBaseAsset(x, DVG_QUOTE_ASSETS))
 
-    df['Quote Asset'] = df['Symbol'].apply(lambda x: Helper.GetQuoteAsset(x, DVG_QUOTE_ASSETS))
+    df['Quote Asset'] = df['Symbol'].apply(lambda x: helper.extractQuoteAsset(x, DVG_QUOTE_ASSETS))
 
     return df
 
@@ -51,7 +51,7 @@ class Divergence():
 
   def PreProcessing(df):
 
-    df = DivergenceDataFrame.InsertExtraColumns(df, Exchange.Symbols())
+    df = DivergenceDataFrame.InsertExtraColumns(df, exinfo.symbols())
 
     refPrices = DivergenceFilters.GetQuoteAssetsMarketPrice(df)
 
@@ -106,11 +106,9 @@ class DivergenceFinder():
 
   def CreateSignalFileFromRawSignal(rawSignals):
 
-    exSymbols = Exchange.Symbols()
-
     for rawSignal in rawSignals:
 
-      RawSignalProcessing.BuildAndSaveSignalFile(rawSignal, DVG_QUOTE_ASSETS, exSymbols)
+      RawSignalProcessing.BuildAndSaveSignalFile(rawSignal, DVG_QUOTE_ASSETS, exinfo.symbols())
 
   def ExploreNewSignals(df):
 
