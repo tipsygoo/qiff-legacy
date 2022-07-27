@@ -4,7 +4,7 @@ from datetime import datetime as dt
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
-from filesystem.files_io import writePickle
+from filesystem.io import writePickle
 
 from datamining.modeling.utils.fs import verifyIfFolderExistInModelsPath, createFolderForModel
 

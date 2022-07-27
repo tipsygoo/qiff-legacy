@@ -8,7 +8,7 @@ sys.path.append(parent)
 
 import random
 
-from filesystem.files_io import readPickle
+from filesystem.io import readPickle
 
 from datamining.digest.utils.cliopts import parseBacktest
 
