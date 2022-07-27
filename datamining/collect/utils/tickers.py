@@ -3,10 +3,10 @@ import pandas as pd
 
 from filesystem.interface import listDir
 
-from exchangeinfo import Exchange
+from exchange.binance import exinfo
 from dataframes import CreateDataFrame
 
-from pretreat import tickers24h
+from dataframe.processing import refinetickers, arrangetickers
 
 from config.datamining.assets import QUOTE_ASSETS, BLACK_LIST
 
@@ -52,17 +52,19 @@ def loadTickers24h(tickers):
 
 def processTickers24hDf(df):
     """
-    Initialize tickers by applying some market filters
+    Initialize tickers by applying adding columns to dataset and applying filters.
 
     Args:
-        df (pandas DataFrame): 24h tickers of a specific market
-    
+        df (pandas DataFrame): 24h tickers dataset
+
     Returns:
         pandas DataFrame
     """
-    df = tickers24h.initialize(df, Exchange.Symbols(), QUOTE_ASSETS)
-    df = tickers24h.filterByVolume(df, QUOTE_ASSETS)
-    df = tickers24h.removeBlackListedMarkets(df, BLACK_LIST)
+    df = arrangetickers.includeTradable(df, exinfo.symbols())
+    df = arrangetickers.includeAssets(df, QUOTE_ASSETS)
+    df = refinetickers.keepTradableMarkets(df)
+    df = refinetickers.filterLowQuoteVolume(df, QUOTE_ASSETS)
+    df = refinetickers.filterList(df, BLACK_LIST)
 
     return df
 
@@ -91,7 +93,7 @@ def keepCommonSymbols(tickers):
 
     Args:
         tickers (dict): Contains all tickers frames for a window
-    
+
     Returns:
         dict
     """
