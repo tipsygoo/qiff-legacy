@@ -22,7 +22,7 @@ def readJson(path, filename):
         return data
 
     except Exception as e:
-        LogAgent.append('FS', __file__, 'readJson', e)
+        LogAgent.append('FS', __file__, 'readJson', str(e))
 
 def writeJson(path, filename, data):
     """
@@ -35,10 +35,10 @@ def writeJson(path, filename, data):
     """
     try:
         with open(path + '/' + filename, 'w') as f:
-            f.write(json.dumps(data))  
+            f.write(json.dumps(data))
 
     except Exception as e:
-        LogAgent.append('FS', __file__, 'writeJson', e)
+        LogAgent.append('FS', __file__, 'writeJson', str(e))
 
 def readPickle(path, filename):
     """
@@ -58,7 +58,7 @@ def readPickle(path, filename):
         return data
 
     except Exception as e:
-        LogAgent.append('FS', __file__, 'readPickle', e)
+        LogAgent.append('FS', __file__, 'readPickle', str(e))
 
 def writePickle(path, filename, object):
     """
@@ -74,4 +74,4 @@ def writePickle(path, filename, object):
             pickle.dump(object, f)
 
     except Exception as e:
-        LogAgent.append('FS', __file__, 'writePickle', e)
+        LogAgent.append('FS', __file__, 'writePickle', str(e))
