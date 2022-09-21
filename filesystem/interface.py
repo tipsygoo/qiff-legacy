@@ -26,7 +26,7 @@ def listDir(path):
 
         return []
 
-def removeFile(filename, cwd=None):
+def removeFile(filename, cwd = None):
     """
     Remove file from directory
 
@@ -38,7 +38,7 @@ def removeFile(filename, cwd=None):
         bool
     """
     cmd = ['rm', filename]
-    response = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    response = subprocess.run(cmd, cwd=cwd, capture_output = True, text = True)
 
     if response.returncode != 0:
         LogAgent.append('FS', __file__, 'removeFile', response.stderr)
@@ -47,7 +47,7 @@ def removeFile(filename, cwd=None):
 
     return True
 
-def removeFolderRecursively(folder, cwd=None):
+def removeFolderRecursively(folder, cwd = None):
     """
     Remove folder with all the content
 
@@ -59,7 +59,7 @@ def removeFolderRecursively(folder, cwd=None):
         bool
     """
     cmd = ['rm', '-r', folder]
-    response = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    response = subprocess.run(cmd, cwd=cwd, capture_output = True, text = True)
 
     if response.returncode != 0:
         LogAgent.append('FS', __file__, 'removeFolderRecursively', response.stderr)
@@ -68,7 +68,7 @@ def removeFolderRecursively(folder, cwd=None):
 
     return True
 
-def moveFile(filename, dest, cwd=None):
+def moveFile(filename, dest, cwd = None):
     """
     Move file to new destination
 
@@ -81,7 +81,7 @@ def moveFile(filename, dest, cwd=None):
         bool
     """
     cmd = ['mv', '-f', filename, dest]
-    response = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    response = subprocess.run(cmd, cwd=cwd, capture_output = True, text = True)
 
     if response.returncode != 0:
         LogAgent.append('FS', __file__, 'moveFile', response.stderr)
@@ -90,7 +90,7 @@ def moveFile(filename, dest, cwd=None):
 
     return True
 
-def makeDirectory(directory, cwd=None):
+def makeDirectory(directory, cwd = None):
     """
     Create a new directory
 
@@ -102,7 +102,7 @@ def makeDirectory(directory, cwd=None):
         bool
     """
     cmd = ['mkdir', directory]
-    response = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    response = subprocess.run(cmd, cwd=cwd, capture_output = True, text = True)
 
     if response.returncode != 0:
         LogAgent.append('FS', __file__, 'makeDirectory', response.stderr)
