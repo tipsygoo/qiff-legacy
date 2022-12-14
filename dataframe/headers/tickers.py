@@ -1,0 +1,41 @@
+TKS_HEADERS = [
+    'Symbol',
+    'Price Change',
+    'Price Change Percent',
+    'Weighted Average Price',
+    'Previous Close Price',
+    'Last Price',
+    'Last Quantity',
+    'Bid Price',
+    'Bid Quantity',
+    'Ask Price',
+    'Ask Quantity',
+    'Open Price',
+    'High Price',
+    'Low Price',
+    'Base Asset Volume',
+    'Quote Asset Volume',
+    'Open Time',
+    'Close Time',
+    'First ID',
+    'Last ID',
+    'Count'
+]
+
+TKS_NUMERIC_HEADERS = [
+    'Price Change',
+    'Price Change Percent',
+    'Weighted Average Price',
+    'Previous Close Price',
+    'Last Price',
+    'Last Quantity',
+    'Bid Price',
+    'Bid Quantity',
+    'Ask Price',
+    'Ask Quantity',
+    'Open Price',
+    'High Price',
+    'Low Price',
+    'Base Asset Volume',
+    'Quote Asset Volume'
+]
