@@ -1,6 +1,6 @@
 from common import helper
 
-from exchange.binance import exinfo
+from controllers.exinfo_controllers import exinfo_read
 
 from strategy.pdt.signal_processing import RawSignalProcessing
 
@@ -51,7 +51,7 @@ class Divergence():
 
   def PreProcessing(df):
 
-    df = DivergenceDataFrame.InsertExtraColumns(df, exinfo.symbols())
+    df = DivergenceDataFrame.InsertExtraColumns(df, exinfo_read.binanceSymbols())
 
     refPrices = DivergenceFilters.GetQuoteAssetsMarketPrice(df)
 
@@ -108,7 +108,7 @@ class DivergenceFinder():
 
     for rawSignal in rawSignals:
 
-      RawSignalProcessing.BuildAndSaveSignalFile(rawSignal, DVG_QUOTE_ASSETS, exinfo.symbols())
+      RawSignalProcessing.BuildAndSaveSignalFile(rawSignal, DVG_QUOTE_ASSETS, exinfo_read.binanceSymbols())
 
   def ExploreNewSignals(df):
 
