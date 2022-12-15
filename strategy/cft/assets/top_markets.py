@@ -1,50 +1,44 @@
 import numpy as np
 
-from binance import Binance
-
-from filesystem.io import writeJson
+from exchange.binance.api.binance import Binance
 
 from dataframe.processing import refinetickers, arrangetickers
-
 from controllers.assets import api_age_allowed, api_age_denied, api_top_markets
 
-from controllers.sniffers.sniff import api_sniff
-from controllers.sniffers.sniff_exchange import api_sniff_exchange_update
+from controllers.exinfo_controllers import exinfo_read
+from controllers.sniff_controllers.sniff import sniff_api
+
+from config.strategy.cft.assets import QUOTE_ASSETS
+from config.strategy.cft.assets import FILTER, ASSET_AGE_TH
+from config.strategy.cft.assets import BLACK_LIST, TEMPORARY_ALLOWED_MARKETS
 
 
-from exchange.binance import exinfo
-
-from config.cft.directories import ACTIVE_SNIFF_PATH
-
-from config.cft.assets import QUOTE_ASSETS
-from config.cft.assets import FILTER, ASSET_AGE_TH
-from config.cft.assets import BLACK_LIST, TEMPORARY_ALLOWED_MARKETS
-
-
-def unlistedMarkets(df):
+def unlisted(df):
     """
-    Find new markets tha are not still listed on any control list.
+    Find markets tha are not listed on any age-control list.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): 24h market tickers dataset
 
-    Returns:
+    Returns
+    ----------
         list
     """
-    allowedMarkets = api_age_allowed.markets()
+    listedMarkets = api_age_allowed.markets() + api_age_denied.markets()
 
-    return df[~df['Symbol'].isin(allowedMarkets)]['Symbol'].to_list()
+    return df[~df['Symbol'].isin(listedMarkets)]['Symbol'].to_list()
 
-def allowTemp(denied):
+def allowtemp(denied):
     """
-    Remove temporary allowed markets from denied list
+    Remove temporary allowed markets from denied list.
 
-    Args:
+    Parameters
+    ----------
         denied (list): list of markets
     """
-    for market in TEMPORARY_ALLOWED_MARKETS:
-        if market in denied:
-            denied.remove(market)
+    mask = np.isin(denied, TEMPORARY_ALLOWED_MARKETS, invert=True)
+    denied = list(np.array(denied)[mask])
 
     return denied
 
@@ -52,18 +46,32 @@ def applyFilters(df):
     """
     Apply filter by type when they are active in configuration file.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): 24h market tickers dataset
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
-    df = refinetickers.keepTradableMarkets(df) if FILTER['INACTIVE'] else df
-    df = refinetickers.filterPrice(df, QUOTE_ASSETS) if FILTER['PRICE-TH'] else df
-    df = refinetickers.filterLowQuoteVolume(df, QUOTE_ASSETS) if FILTER['LOW-QUOTE-VOLUME'] else df
-    df = refinetickers.filterList(df, allowTemp(BLACK_LIST)) if FILTER['BLACKLIST'] else df
-    df = refinetickers.filterList(df, allowTemp(api_age_denied.markets())) if FILTER['AGE-DENIED'] else df
-    df = refinetickers.filterOutOfRange(df) if FILTER['CTIME-RANGE'] else df
+    if FILTER['INACTIVE']:
+        df = refinetickers.inactiveMarkets(df)
+    if FILTER['QUOTE_VOLUME']:
+        df = refinetickers.filterQuoteVolume(df, QUOTE_ASSETS)
+    if FILTER['PRICE']:
+        df = refinetickers.filterPrice(df, QUOTE_ASSETS)
+    if FILTER['AGE_DENIED']:
+        markets = allowtemp(api_age_denied.markets())
+        df = refinetickers.filterList(df, markets)
+    if FILTER['BLACK_LIST']:
+        markets = allowtemp(BLACK_LIST)
+        df = refinetickers.filterList(df, markets)
+    if FILTER['TIME_OUT_OF_RANGE']:
+        df = refinetickers.filterOutOfRange(df)
+    if FILTER['MATCH_KUCOIN_BASE_ASSETS']:
+        df = refinetickers.matchKucoinBaseAssets(df)
+    if FILTER['LAVERAGE_TOKENS']:
+        df = refinetickers.removeLaverageTokens(df)
 
     return df
 
@@ -71,21 +79,26 @@ def explore(df):
     """
     Apply filters to markets to reduce the amount of posible markets to trade.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): 24h market tickers dataset
+
+    Returns
+    ----------
+        list
     """
     newAllowed, newDenied = [], []
-    denyObject, allowObject = (api_age_denied.loadObject(), api_age_allowed.loadObject())
+    denyObject, allowObject = api_age_denied.loadObject(), api_age_allowed.loadObject()
 
-    df = arrangetickers.includeTradable(df, exinfo.symbols())
+    df = arrangetickers.includeTradable(df, exinfo_read.binanceSymbols())
     df = arrangetickers.includeAssets(df, QUOTE_ASSETS)
-    df = arrangetickers.includeCtimeOut(df)
+    df = arrangetickers.includeCloseTimeLag(df)
+
     df = applyFilters(df)
 
-    for market in unlistedMarkets(df):
-        response, submitFlag = Binance.GetKlines(market, '1d')
-
-        if submitFlag:
+    for market in unlisted(df):
+        status, response = Binance.marketKlines(market, '1d')
+        if status == 200:
             age = len(response)
             if age > ASSET_AGE_TH:
                 api_age_allowed.addMarket(allowObject, market)
@@ -101,25 +114,50 @@ def explore(df):
 
     topObject = api_top_markets.loadObject()
     topMarkets = df['Symbol'].to_list()
+
     api_top_markets.replaceMarkets(topObject, topMarkets)
     api_top_markets.write(topObject)
 
     return topMarkets
 
-def dumpNewTopsSniffers(tops):
+def marketsRestart(top, running):
     """
-    Construct and save new sniffers registers.
-    Active sniffers are removed from top list before creating new register.
+    Find out if some new top markets found during exploration are not currently running.
+    Returns a flag indicating if strategy needs to be restarted to process new markets.
 
-    Args:
-        tops (list): list of new top markets
+    Parameters
+    ----------
+        top (list): recently found top markets.
+        running (list): current market's sniffers being analyized.
+
+    Returns
+    ----------
+        bool
     """
-    active = api_sniff.listActive()
-    newTops = tops[np.logical_not(np.isin(np.array(tops), active))] if tops and active else tops
+    flag = bool(np.count_nonzero(np.isin(top, running) == False))
 
-    for market in newTops:
-        sniffObject = api_sniff.construct(market)
-        sniffObject[market] = api_sniff_exchange_update.filters(sniffObject[market], exinfo.marketFilters(market))
-        sniffObject[market] = api_sniff_exchange_update.precision(sniffObject[market], exinfo.marketPrecision(market))
+    return flag
 
-        writeJson(ACTIVE_SNIFF_PATH, market + '.json', sniffObject)
+def classification(top):
+    """
+    Retrieve all active markets and construct a list of unique markets
+    consisting in active markets and new-found top markets.
+
+    Active Markets: markets that have an active trade (a record already exists).
+    Inspecting Markets: new found markets that are still in inspecting stage (only exist in memory).
+
+    Parameters
+    ----------
+        top (list): names of recently found top markets.
+
+    Returns
+    ----------
+        (list, list, list): (markets, active, inspecting)
+    """
+    active = sniff_api.listActive()
+    markets = list(np.unique(np.concatenate([top, active])))
+
+    mask = np.isin(top, active, invert=True)
+    inspecting = list(np.array(top)[mask])
+
+    return (markets, active, inspecting)
