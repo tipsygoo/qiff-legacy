@@ -1,11 +1,16 @@
+import numpy as np
+
+
 def rateLimits(rateLimits):
     """
     Parse exchange rate limits.
 
-    Args:
-        rateLimits (list): exchange rate limits
+    Parameters
+    ----------
+        rateLimits (list): exchange rate limits.
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     limits = {}
@@ -23,30 +28,34 @@ def precisions(symbol):
     """
     Parse market exchange precisions.
 
-    Args:
-        symbol (dict): symbol specific information
+    Parameters
+    ----------
+        symbol (dict): symbol specific information.
 
-    Returns:
+    Returns
+    ----------
         dict
     """
-    precision = {}
+    precisionsDict = {
+        'baseAsset': symbol['baseAssetPrecision'],
+        'quote': symbol['quotePrecision'],
+        'quoteAsset': symbol['quoteAssetPrecision'],
+        'baseCommission': symbol['baseCommissionPrecision'],
+        'quoteCommission': symbol['quoteCommissionPrecision']
+    }
 
-    precision['baseAsset'] = symbol['baseAssetPrecision']
-    precision['quote'] = symbol['quotePrecision']
-    precision['quoteAsset'] = symbol['quoteAssetPrecision']
-    precision['baseCommission'] = symbol['baseCommissionPrecision']
-    precision['quoteCommission'] = symbol['quoteCommissionPrecision']
-
-    return precision
+    return precisionsDict
 
 def functionalities(symbol):
     """
     Parse market exchange allowed functionalities.
 
-    Args:
-        symbol (dict): symbol specific information
+    Parameters
+    ----------
+        symbol (dict): symbol specific information.
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     functionality = {}
@@ -59,14 +68,17 @@ def functionalities(symbol):
 
     return functionality
 
-def filters(symbolFilters):
+def filters(symbolFilters, newfoundFilters):
     """
     Parse exchange filters and create new structure to store in sniff register.
 
-    Args:
-        symbolFilters (list): Filters for a specific market
+    Parameters
+    ----------
+        symbolFilters (list): Filters for a specific market.
+        newfoundFilters (list): list of new filters found in exchange information.
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     filterDict = {}
@@ -119,9 +131,17 @@ def filters(symbolFilters):
                 'minTrailingBelowDelta': f['minTrailingBelowDelta'],
                 'maxTrailingBelowDelta': f['maxTrailingBelowDelta']
             }
+        elif f['filterType'] == 'PERCENT_PRICE_BY_SIDE':
+            filterDict[f['filterType']] = {
+                'bidMultiplierUp': f['bidMultiplierUp'],
+                'bidMultiplierDown': f['bidMultiplierDown'],
+                'askMultiplierUp' : f['askMultiplierUp'],
+                'askMultiplierDown': f['askMultiplierDown'],
+                'avgPriceMins': f['avgPriceMins']
+            }
         else:
             filterDict[f['filterType']] = f
-            print('New exchange filter found, ' + f['filterType'])
+            newfoundFilters += [f['filterType']]
 
     return filterDict
 
@@ -129,30 +149,35 @@ def exchange(exchange):
     """
     Parse exchange specific information.
 
-    Args:
-        exchange (dict): exchange information
+    Parameters
+    ----------
+        exchange (dict): exchange information.
 
-    Returns:
+    Returns
+    ----------
         dict
     """
-    onlyExchange = {
+    exchangeDict = {
         'timezone' : exchange['timezone'],
         'serverTime' : exchange['serverTime'],
         'rateLimits' : rateLimits(exchange['rateLimits'])
     }
 
-    return onlyExchange
+    return exchangeDict
 
 def symbols(exchange):
     """
     Parse exchange symbols information.
 
-    Args:
-        exchange (dict): exchange information
+    Parameters
+    ----------
+        exchange (dict): exchange information.
 
-    Returns:
+    Returns
+    ----------
         dict
     """
+    newfoundFilters = []
     symbols = {}
 
     for symbol in exchange['symbols']:
@@ -162,7 +187,13 @@ def symbols(exchange):
             'precisions' : precisions(symbol),
             'orderTypes' : symbol['orderTypes'],
             'allowed' : functionalities(symbol),
-            'filters' : filters(symbol['filters'])
+            'filters' : filters(symbol['filters'], newfoundFilters)
         }
+
+    if newfoundFilters:
+        newfoundFilters = np.unique(newfoundFilters)
+        print('New symbol filter(s) found: ', end='\n')
+        for filter in newfoundFilters:
+            print(filter, end='\n')
 
     return symbols
