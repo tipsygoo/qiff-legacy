@@ -1,37 +1,37 @@
 import numpy as np
 
-from common.formatting import Text
-
 from common.logging import LogAgent
 
-from controllers.sniffers.sniff import api_sniff
-from controllers.sniffers.sniff_trade import api_sniff_trade_read
+from controllers.sniff_controllers.sniff import sniff_api
+from controllers.sniff_controllers.trade import sniffdata_trade_read
 
 from filesystem.interface import listDir, removeFile, removeFolderRecursively
 
-from config.cft.directories import ACTIVE_SNIFF_PATH, MARKET_TEMPDATA_DIR
+from config.strategy.cft.directories import ACTIVE_SNIFF_DIR, MARKET_TEMPDATA_DIR
 
 
 def remove(active, top):
     """
     Remove active sniffers that are not listed in top markets and trade stage is "inspecting" [0]
 
-    Args:
+    Parameters
+    ----------
         active (list): markets that are being analyzed for potential trades
         top (list): recently found top markets
 
-    Returns:
+    Returns
+    ----------
         list: remaining active markets after removing ghost markets
     """
     removed = []
 
     for market in active:
-        sniffData = api_sniff.load(market)
+        sniffData = sniff_api.load(market)
 
-        if market not in top and api_sniff_trade_read.stage(sniffData) == 0:
+        if market not in top and sniffdata_trade_read.stage(sniffData) == 0:
             message = None
 
-            if removeFile(market + '.json', ACTIVE_SNIFF_PATH):
+            if removeFile(market + '.json', ACTIVE_SNIFF_DIR):
                 removed += [market]
                 message = f'Ghost market eliminated {market}'
 
@@ -40,9 +40,7 @@ def remove(active, top):
                     message = f'Ghost market and temporary data eliminated {market}'
 
             if message:
-                stdout = Text.CYAN + message + Text.END
-                LogAgent.append('INFO', __file__, 'remove', message)
-                print(stdout)
+                LogAgent.append('INFO', __file__, 'remove', message, verbose=True)
 
     remaining = active[np.logical_not(np.isin(np.array(active), removed))] if active and removed else active
 

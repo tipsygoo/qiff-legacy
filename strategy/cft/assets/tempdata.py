@@ -1,7 +1,7 @@
 from common.logging import LogAgent
 from filesystem.interface import listDir, removeFolderRecursively
 
-from config.cft.directories import MARKET_TEMPDATA_DIR
+from config.strategy.cft.directories import MARKET_TEMPDATA_DIR
 
 
 def remove(inspecting):
