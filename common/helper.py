@@ -1,19 +1,21 @@
 import pandas as pd
 from datetime import datetime as dt
 
-from config.cft.assets import PERMITTED_CLOSE_TIME_DELTA
 from config.exchange.binance import BINANCE_SERVER_MS_FACTOR
+from config.strategy.cft.assets import PERMITTED_CLOSETIME_LAG
 
 
 def safeDivision(x, y):
     """
     Avoid division by cero error.
 
-    Args:
+    Parameters
+    ----------
         x (float): numerator
         y (float): denominator
 
-    Returns:
+    Returns
+    ----------
         float
     """
     return x/y if y else 0.0
@@ -22,11 +24,13 @@ def truncate(n , decimals):
     """
     Remove decimals from number n.
 
-    Args:
+    Parameters
+    ----------
         n (float): number to remove decimals from
         decimals (int): amount of decimals to keep
 
-    Returns:
+    Returns
+    ----------
         float | int
     """
     multiplier = 10 ** decimals
@@ -38,11 +42,13 @@ def tradable(market, exchange):
     """
     Detect if market is tradable in exchange.
 
-    Args:
+    Parameters
+    ----------
         market (str): name of the market
         exchange (dict): exchange information
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     try:
@@ -52,12 +58,15 @@ def tradable(market, exchange):
 
 def lvgt(market):
     """
-    Find if market is special laveraged token. True if market contains the strings 'UPUSDT' or 'DOWNUSDT'.
+    Find if market is a special laveraged token.
+    True when market contains the strings 'UPUSDT' or 'DOWNUSDT'.
 
-    Args:
+    Parameters
+    ----------
         market (str): name of the market
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return  market.find('UPUSDT') != -1 or market.find('DOWNUSDT') != -1
@@ -66,11 +75,13 @@ def extractQuoteAsset(market, assets):
     """
     Extract "quote" asset from market name.
 
-    Args:
+    Parameters
+    ----------
         market (str): name of the market
         assets (list): quote assets currently available for trading
 
-    Return:
+    Returns
+    ----------
         str
     """
     for asset in assets:
@@ -84,11 +95,13 @@ def extractBaseAsset(market, assets):
     """
     Extract "base" asset from market name.
 
-    Args:
+    Parameters
+    ----------
         market (str): name of the market
         assets (list): quote assets currently available for trading
 
-    Return:
+    Returns
+    ----------
         str
     """
     for asset in assets:
@@ -102,26 +115,49 @@ def removeExtensions(files):
     """
     Removes the extension from a list of filenames.
 
-    Args:
+    Parameters
+    ----------
         files (list): List of filenames
 
-    Returns:
+    Returns
+    ----------
         list
     """
     files = list(pd.Series(files, dtype='string').transform(lambda x: x.split('.')[0]).values)
 
     return files
 
-def closetimeOutOfRange(timestamp):
+def isCloseTimeLagging(timestamp):
     """
-    Verify if ticker closetime has a significant lag (it is out of range).
+    Verify if ticker's closetime has a significant lag (it is out of range).
 
-    Args:
+    Parameters
+    ----------
         timestamp (int): binance server timestamp
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     delta = dt.now() - dt.fromtimestamp(timestamp / BINANCE_SERVER_MS_FACTOR)
 
-    return False if delta.days == 0 and delta.seconds <= PERMITTED_CLOSE_TIME_DELTA else True
+    return False if delta.days == 0 and delta.seconds <= PERMITTED_CLOSETIME_LAG else True
+
+def minmaxScaling(x, Xmin, Xmax):
+    """
+    Scale an array of values using a fixed min/max as reference.
+    Useful to normalize price features.
+
+    Parameters
+    ----------
+        x (numpy.ndarray): list of values to normalized
+        Xmin (float): minimum value
+        Xmax (float): maximum value
+
+    Returns
+    ----------
+        numpy.ndarray
+    """
+    nX = (x - Xmin) / (Xmax - Xmin)
+
+    return nX
