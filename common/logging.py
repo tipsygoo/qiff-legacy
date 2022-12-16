@@ -8,45 +8,53 @@ from config.system.logging import LOGS_PATH, LOG_CATS, BASE_DIR
 
 
 class LogAgent(object):
-    """ Create log files and append event messages to files."""
+    """
+    Create log files and append event messages to files.
+    """
 
-    def __init__(self, category, realPath, func, message):
+    def __init__(self, category, realPath, func, message, verbose=False):
         """
         Initialize class attributes.
 
-        Args:
+        Parameters
+        ----------
             category (str): error category
             realPath (str): Instance real path
             func (str): function producing the error
             message (str): event message to log
+            verbose (bool): print message to standard output when writting to log, defaults False
         """
         self.category = category
         self.instance = self.instanceString(realPath, func)
         self.message = message
         self.date, self.time = self.datestring()
+        self.verbose = verbose
 
     def __str__(self):
         """Custom string for an object."""
-        customStr = """
-        Date: {}
-        Time: {}
-        Category: {}
-        Instance: {}
-        Message: {}
-        """.format(self.date, self.time, self.category, self.instance, self.message)
+
+        customStr = f"""
+        Date: {self.date}
+        Time: {self.time}
+        Category: {self.category}
+        Instance: {self.instance}
+        Message: {self.message}
+        """
 
         return customStr
 
     def __repr__(self):
         """Printable representation of an object."""
-        return 'LogAgent("{}", "{}", "{}", "{}", "{}")'.format(self.date, self.time, self.category, self.instance, self.message)
+
+        return f'LogAgent("{self.date}", "{self.time}", "{self.category}", "{self.instance}", "{self.message}")'
 
     @staticmethod
     def datestring():
         """
-        Returns current date and time strings in readable format.
+        Return current date and time strings in readable format.
 
-        Returns:
+        Returns
+        ----------
             (str, str): (date, time)
         """
         now = dt.now()
@@ -58,11 +66,13 @@ class LogAgent(object):
         """
         Construct instance string from real path.
 
-        Args:
+        Parameters
+        ----------
             realPath (str): Instance real path
             func (str): function producing the error
 
-        Returns:
+        Returns
+        ----------
             str
         """
         directories = realPath.split('/')
@@ -75,24 +85,27 @@ class LogAgent(object):
         return '.' * i + basename(realPath).split('.')[0] + '.' + func
 
     @classmethod
-    def append(cls, category, realPath, func, message):
+    def append(cls, category, realPath, func, message, verbose=False):
         """
         Create a class and appends message to log file.
 
-        Args:
+        Parameters
+        ----------
             category (str): error category
             realPath (str): Instance real path
             func (str): function producing the error
             message (str): event message to log
+            verbose (bool): print message to standard output when writting to log, defaults False
         """
-        agent = cls(category, realPath, func, message)
+        agent = cls(category, realPath, func, message, verbose)
         agent.dump()
 
     def text(self):
         """
         Construct message to log.
 
-        Returns:
+        Returns
+        ----------
             str
         """
         vlen = np.vectorize(len)
@@ -103,5 +116,8 @@ class LogAgent(object):
 
     def dump(self):
         """Append message to log file."""
+
         with open(LOGS_PATH + '/' + self.date + '.log', 'a') as file:
             file.write(self.text())
+
+        self.verbose and print(f'{self.date} {self.time} {self.message}')
