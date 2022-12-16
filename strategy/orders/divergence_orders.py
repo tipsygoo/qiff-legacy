@@ -1,4 +1,4 @@
-from common.helpers import Helper
+from common.helper import safeDivision
 
 from orders import Parse
 
@@ -156,7 +156,7 @@ class ProcessResponse():
 
     orderId, clientOrderId, cmlQuoteQty, executedQty, status, orderType = Parse.OrderResponse(response)
 
-    price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
+    price = f'{safeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
     signalData = SignalOrderUpdate.BuyOrder(signalData, orderType, orderId, clientOrderId, price, executedQty, cmlQuoteQty)
 
@@ -172,7 +172,7 @@ class ProcessResponse():
 
     cmlQuoteQty = Parse.OrderCummulativeQuoteQty(response)
 
-    price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
+    price = f'{safeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
     signalData = SignalOrderUpdate.BuyOrderExecutedQty(signalData, executedQty)
 
@@ -196,7 +196,7 @@ class ProcessResponse():
 
     orderId, clientOrderId, cmlQuoteQty, executedQty, status, orderType = Parse.OrderResponse(response)
 
-    price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
+    price = f'{safeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
     signalData = SignalOrderUpdate.SellOrder(signalData, orderType, orderId, clientOrderId, price, executedQty, cmlQuoteQty)
 
@@ -212,7 +212,7 @@ class ProcessResponse():
 
     cmlQuoteQty = Parse.OrderCummulativeQuoteQty(response)
 
-    price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
+    price = f'{safeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
     signalData = SignalOrderUpdate.SellOrderExecutedQty(signalData, executedQty)
 
@@ -228,7 +228,7 @@ class ProcessResponse():
 
     orderId, clientOrderId, cmlQuoteQty, executedQty, status, orderType = Parse.OrderResponse(response)
 
-    price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
+    price = f'{safeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
     signalData = SignalOrderUpdate.SwapOrder(signalData, orderType, orderId, clientOrderId, price, executedQty, cmlQuoteQty)
 
@@ -244,7 +244,7 @@ class ProcessResponse():
 
     cmlQuoteQty = Parse.OrderCummulativeQuoteQty(response)
 
-    price = f'{Helper.SafeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
+    price = f'{safeDivision(float(cmlQuoteQty), float(executedQty)):.8f}'
 
     signalData = SignalOrderUpdate.SwapOrderExecutedQty(signalData, executedQty)
 

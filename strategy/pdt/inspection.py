@@ -1,6 +1,6 @@
 from time import sleep
 
-from common.helpers import Stamp
+from datetime import datetime as dt
 
 from binance import BinanceOrder
 from orderparams import SignalOrdersParams
