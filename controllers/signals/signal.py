@@ -1,6 +1,7 @@
 import json
+from datetime import datetime as dt
 
-from common.helpers import Helper, Stamp
+from common.helper import removeExtensions
 
 from filesystem.interface import listDir
 
@@ -12,7 +13,7 @@ class Signal():
   def Construct(sinalPair):
 
     signal = { sinalPair: {
-                            'time_created' : Stamp.Create(), 
+                            'time_created' : dt.now(), 
                             'time_finished' : 'NaN',
                             'exchange' : {},
                             'trade' : {
@@ -82,7 +83,7 @@ class Signal():
 
     signalsList = [signal for signal in signalsList if signal.endswith('json')]
 
-    signalsList = Helper.RemoveJsonExtension(signalsList)
+    signalsList = removeExtensions(signalsList)
 
     return signalsList
 
