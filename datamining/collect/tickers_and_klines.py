@@ -26,7 +26,8 @@ def bootstrap():
     Get initial current tickers time.
     If delta time with last stored tickers is longer than FRAME_DURATION dump new tickers.
 
-    Returns:
+    Returns
+    ----------
         datetime
     """
     currentTime = dt.now()
@@ -49,7 +50,8 @@ def frameControl(nsMain):
     """
     Identify if a window is complete then analyze tickers
 
-    Args:
+    Parameters
+    ----------
         nsMain (NamespaceProxy): Control variables
     """
     frameTime = nsMain.initTime
@@ -84,7 +86,8 @@ def trackDuration(nsMain, duration):
     """
     Subprocess to track execution duration of the script
 
-    Args:
+    Parameters
+    ----------
         nsMain (NamespaceProxy): Control variables
         duration (int): total duration in seconds to run the script
     """
@@ -99,7 +102,8 @@ def main(opts):
     """
     Initialize and manage subprocess
 
-    Args:
+    Parameters
+    ----------
         opts (dict): cli user options
     """
     nsMain = Manager().Namespace()
@@ -122,4 +126,4 @@ if __name__ == "__main__":
 
     opts = parseOptions(sys.argv[1:], basename(__file__))
 
-    main(opts['sec'])
+    main(opts)
