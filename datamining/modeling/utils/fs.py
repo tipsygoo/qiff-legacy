@@ -10,7 +10,8 @@ def mergedFiles():
     """
     Returns a list containing the sorted folder found in merged data path
 
-    Returns:
+    Returns
+    ----------
         list
     """
     files = listDir(mergedDataPath)
@@ -23,10 +24,12 @@ def getDirectory(dir):
     Retrieves the folder in which data files are contained, if folder given in opts is found
     the script will work with files on that folder if not the last folder will be returned.
 
-    Args:
+    Parameters
+    ----------
         folder (str): Name of the folder for merged data
 
-    Returns:
+    Returns
+    ----------
         str
     """
     mergedFolders = mergedFiles()
@@ -39,10 +42,12 @@ def verifyIfFolderExistInModelsPath(folder):
     """
     Veify folder exists in fitted models path
 
-    Args:
+    Parameters
+    ----------
         folder (str): Name of the folder for verification
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     folders = listDir(fittedModelPath)
@@ -53,10 +58,12 @@ def createFolderForModel(destFolder):
     """
     Creates folder to store binary fitted model
 
-    Args:
+    Parameters
+    ----------
         destFolder (str): The name of the folder that is going to be created
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return makeDirectory(destFolder, fittedModelPath)

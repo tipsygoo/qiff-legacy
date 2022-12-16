@@ -9,11 +9,13 @@ def calculateTprFpr(binaryClasses, predicts):
     """
     Calculates the True Positive Rate (tpr) and the True Negative Rate (fpr) based on real and predicted observations
 
-    Args:
+    Parameters
+    ----------
         binaryClasses (pandas Series): The list with real binary classes (1, 0)
         predicts (pandas Series): The list with predicted classes
 
-    Returns:
+    Returns
+    ----------
         float: The True Positive Rate of the classifier
         float: The False Positive Rate of the classifier
     """
@@ -32,11 +34,13 @@ def getAllRocCoordinates(binaryClasses, classProbability):
     """
     Calculates all the ROC Curve coordinates (tpr and fpr) by considering each point as a treshold for the predicion of the class.
 
-    Args:
+    Parameters
+    ----------
         binaryClasses (pandas Series): The list with real binary classes. Prepared for One Vs Rest analysis (1,0)
         classProbability (pandas Series): The list with class probabilities
 
-    Returns:
+    Returns
+    ----------
         list: The list of TPRs representing each threshold.
         list: The list of FPRs representing each threshold.
     """
@@ -55,7 +59,8 @@ def rocOneVsRest(model, X_validation, y_validation, probabilities, height=8, row
     """
     Prepare data to plot ROC curves for each class vs the rest of classes.
 
-    Args:
+    Parameters
+    ----------
         model (sklearn model): Current fitted model
         X_validation (pandas DataFrame): Dataset with features values for validation
         y_validation (pandas Series): The list with the real classes 
@@ -63,7 +68,8 @@ def rocOneVsRest(model, X_validation, y_validation, probabilities, height=8, row
         height (int): Figure height (default=8)
         rows (int): Number of rows to display (default=2)
 
-    Returns:
+    Returns
+    ----------
         dict: The ROC AOC values for each class
     """
     plt.figure(figsize=(12, height))
@@ -92,7 +98,8 @@ def printScores(model, rocAucOvR):
     """
     Print ROC AUV OvR Scores for each class
 
-    Args:
+    Parameters
+    ----------
         model (sklearn model): Current fitted model
         rocAucOvR (dict): Scores for each class
     """

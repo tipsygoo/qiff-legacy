@@ -18,10 +18,12 @@ def verifyFeaturesConfig(features):
     """
     Verification that the features are included in the configuration
 
-    Args:
+    Parameters
+    ----------
         features (list): Contains the features required to be merged into the other dataset
 
-    Returns:
+    Returns
+    ----------
         list
     """
     verified = []
@@ -46,10 +48,12 @@ def verifyTrailsConfig(trails):
     """
     Verification that the trails features are included in the configuration
 
-    Args:
+    Parameters
+    ----------
         trails (list): Contains the base feature trail required to be merged into the other dataset
 
-    Returns:
+    Returns
+    ----------
         list
     """
     verified = []
@@ -68,11 +72,13 @@ def verifyFeaturesInDataset(df, features):
     """
     Verification that features exist in the dataset
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset with features
         features (list): Contains the features required to be merged the other dataset
 
-    Returns:
+    Returns
+    ----------
         list
     """
     verified = []
@@ -87,11 +93,13 @@ def verifyTrailsInDataset(df, trails):
     """
     Verification that features trails exist in the dataset
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset with feature trails
         trails (list): Contains the features required to be merged into the other dataset
 
-    Returns:
+    Returns
+    ----------
         list
     """
     completeTrails = []
@@ -110,11 +118,13 @@ def removeFeatures(df, features):
     """
     Drop columns of features stored in datset not needed to fit model
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset to remove features from
         features (list): Features to be removed
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     verifiedFeatures = verifyFeaturesInDataset(df, features)
@@ -126,11 +136,13 @@ def removeTrails(df, trails):
     """
     Drop columns of features trails stored in datset not needed to fit model
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset to remove features from
         trails (list): Single feature trail to be removed
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     completeTrails = verifyTrailsInDataset(df, trails)
@@ -142,11 +154,13 @@ def mergeFeaturesToTrails(df, features):
     """
     Merge extra features into trails dataset
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset with trails to merge features into it
         features (pandas DataFrame): Dataset with all features
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     verifiedFeatures = verifyFeaturesConfig(ADD_TO_TRAILS)
@@ -160,11 +174,13 @@ def mergeTrailsToFeatures(df, trails):
     """
     Merge features trails into features dataset
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset with features
         trails (pandas DataFrame): Dataset with features trails
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     verifiedTrails = verifyTrailsConfig(ADD_TO_FEATURES)
@@ -177,11 +193,13 @@ def buyTypeToClass(df, reduce=True):
     """
     Adds trails types into dataset class. If reduce is True, trail types are reduced only to 'trail' class
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset to re-organize
         reduce (bool): If true trail types are classified as 'trail' class only
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     trailIdxs = df[(df['type'] != 'buy')]['type'].dropna().index.values
@@ -195,11 +213,13 @@ def removeClasses(df, classesToRemove):
     """
     Remove entry points in the dataset with the corresponding class name
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset to remove classes from
         classesToRemove (list): Name of the classes
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df = df[~df['class'].isin(classesToRemove)]
@@ -210,11 +230,13 @@ def reduceToReject(df, classesToReduce):
     """
     Reduce selected classes to a single class 'reject'
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset to re-organize
         classesToReduce (list): Name of classes to replace 
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     rejectIdxs = df[df['class'].isin(classesToReduce)].index.values
@@ -226,10 +248,12 @@ def reorganizeClassColum(df):
     """
     Move class column to the end of the dataset
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Dataset to get organized
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     classSeries = df['class']
@@ -242,12 +266,14 @@ def preprocessing(dataset, features, trails):
     """
     Create the DataFrame needed to fit the model according to options and configuration
 
-    Args:
+    Parameters
+    ----------
         dataset (str): Name of the dataset using to fit model
         features (pandas DataFrame): features dataset
         trails (pandas DataFrame): trails dataset
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     if dataset == MERGE_FILES['trail']:

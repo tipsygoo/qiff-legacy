@@ -18,7 +18,8 @@ def splitSummary(columns, category):
     """
     Print split summary
 
-    Args:
+    Parameters
+    ----------
         columns (list): Columns representing each feature
         category (str): Name of category column
     """
@@ -32,10 +33,12 @@ def splitTrainTest(df):
     """
     Splits dataset into train and test sets for features and classes
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): dataset to split
 
-    Returns:
+    Returns
+    ----------
         (pandas DataFrame, pandas DataFrame, pandas DataFrame, pandas DataFrame)
     """
     splitSummary(df.columns[:-1], df.columns[-1])
@@ -52,12 +55,14 @@ def fitModel(X, y, hp):
     """
     Initialize and fit model
 
-    Args:
+    Parameters
+    ----------
         X (pandas DataFrame): Dataset containing features' values
         y (pandas Series): Series with the corresponding classes
         hp (dict): Hyper params for the model
 
-    Returns:
+    Returns
+    ----------
         sklearn model
     """
     rfc = RandomForestClassifier(
@@ -72,7 +77,8 @@ def dumpModel(folder, model, baseName):
     """
     Creates file name and dump model binary in the corresponding folder
 
-    Args:
+    Parameters
+    ----------
         folder (str): Folder in which file will be stored
         model (sklearn model): Current fitted model
         baseName (str): Base name for the binary file

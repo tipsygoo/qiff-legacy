@@ -31,10 +31,12 @@ def loadDataFrames(directory):
     """
     Load features and trails datasets for further processing
 
-    Args:
+    Parameters
+    ----------
         directory (str): Directory were datasets are stored
 
-    Returns:
+    Returns
+    ----------
         (pandas DataFrame, pandasDataFrame)
     """
     features = pd.read_csv(mergedDataPath + '/' + directory + '/' + MERGE_FILES['trade'])
@@ -46,7 +48,8 @@ def displayInformation(folder, dataset, df):
     """
     Display information about the dataset to be used.
 
-    Args:
+    Parameters
+    ----------
         folder (str): Folder name
         dataset (str): Name of the dataset to analyze
         df (pandas DataFrame): Dataset to analyze
@@ -69,7 +72,8 @@ def main(opts):
     """
     Read merged dataset and fit a model to classify a trade based on selected features
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Script options
     """
     isTrade = opts['dataset'] == MERGE_FILES['trade']

@@ -2,7 +2,8 @@ def usage(file, mergeFiles):
     """
     Print script's help.
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
         mergeFiles (dict): file names for each type of merged data
     """

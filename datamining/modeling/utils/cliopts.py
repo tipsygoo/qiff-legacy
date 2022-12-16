@@ -10,11 +10,13 @@ def parseOptions(argv, file):
     """
     Parse script's options
 
-    Args:
+    Parameters
+    ----------
         argv (list): contains script's arguments to parse
         file (str): name of the file
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     options = {'dir' : None, 'basename' : None, 'dataset' : None}

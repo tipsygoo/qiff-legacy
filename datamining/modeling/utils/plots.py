@@ -10,7 +10,8 @@ def plotConfusionMatrix(y_validation, predictions, model):
     """
     Computes Confusion Matrix then displays the information with a nice visualization.
 
-    Args:
+    Parameters
+    ----------
         y_validation (pandas DataFrame): The list with the real classes
         predictions (ndarray): The list with the predicted classes
         model (sklearn model): Model to extract classes names from
@@ -27,7 +28,8 @@ def plotImportances(df, model):
     """
     Extracts importances from model, revert sort indices to extracts columns names from df, then plot features importances.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Clean dataset in use
         model (sklearn model): Model to extract features' importances from
     """
@@ -44,7 +46,8 @@ def plotRocCurve(tpr, fpr, scatter = True, ax = None):
     """
     Plots the ROC Curve by using the list of coordinates (tpr and fpr).
 
-    Args:
+    Parameters
+    ----------
         tpr (list): The list of TPRs representing each coordinate
         fpr (list): The list of FPRs representing each coordinate
         scatter (bool): When True, the points used on the calculation will be plotted with the line (default = True)
