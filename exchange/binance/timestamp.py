@@ -1,38 +1,43 @@
-import time
 from datetime import datetime as dt
 
-from config.datetime import ISO_STRING
+from config.system.datetime import ISO_STRING
+from config.exchange.binance import BINANCE_SERVER_MS_FACTOR
 
 
 def create():
     """
     Create timestamp compatible with Binace's servers.
 
-    Returns:
-        int
+    Returns
+    ----------
+        str
     """
-    return int(time.time() * 1000)
+    return str(int(dt.now().timestamp() * BINANCE_SERVER_MS_FACTOR))
 
-def toDatetime(timestamp):
+def todatetime(timestamp):
     """
-    Converts Binance's server timestamp to datetime object.
+    Convert Binance's server timestamp to datetime object.
 
-    Args:
+    Parameters
+    ----------
         timestamp (int): Binance server timestamp format
 
-    Returns:
+    Returns
+    ----------
         datetime object
     """
-    return dt.fromtimestamp(timestamp/1000)
+    return dt.fromtimestamp(timestamp/BINANCE_SERVER_MS_FACTOR)
 
-def toDatetimeIndex(timestamp):
+def isostring(timestamp):
     """
     Format Binance's server timestamp to datetime index string (ISO) to be used in pandas DataFrame.
 
-    Args:
+    Parameters
+    ----------
         timestamp (int): Binance server timestamp format
 
-    Returns:
+    Returns
+    ----------
         str
     """
-    return dt.fromtimestamp(timestamp/1000).strftime(ISO_STRING)
+    return dt.fromtimestamp(timestamp/BINANCE_SERVER_MS_FACTOR).strftime(ISO_STRING)
