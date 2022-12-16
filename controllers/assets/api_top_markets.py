@@ -3,7 +3,7 @@ from datetime import datetime as dt
 from filesystem.io import readJson, writeJson
 
 from config.system.datetime import ISO_STRING
-from config.cft.directories import MARKET_RECORDS
+from config.strategy.cft.directories import MARKET_RECORDS
 
 
 def loadObject():

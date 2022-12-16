@@ -3,7 +3,7 @@ from datetime import datetime as dt
 from filesystem.io import readJson, writeJson
 
 from config.system.datetime import DATE_STRING, ISO_STRING
-from config.cft.directories import AGE_RECORDS_DIR
+from config.strategy.cft.directories import AGE_RECORDS_DIR
 
 
 def loadObject():
