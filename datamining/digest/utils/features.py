@@ -5,10 +5,12 @@ def alternativeMetrics(features):
     """
     Returns the alternative metrics for the features being analyzed
 
-    Args:
+    Parameters
+    ----------
         features (dict): Current features to analyze
 
-    Returns:
+    Returns
+    ----------
         (list, list)
     """
     stdMetrics = []
@@ -27,7 +29,8 @@ def addAltMetricsToNormValues(normValues, features):
     """
     Adds an empty list with the metric as a key to normalized values dict.
 
-    Args:
+    Parameters
+    ----------
         features (dict): Current features to analyze
         normValues (dict): The normalized values for each feature
     """

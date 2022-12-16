@@ -6,12 +6,14 @@ def MinMaxScaling(X, Xmin, Xmax):
     Custom scaling using the same min/max reference price to standarized similar features.
     Used for price values and it's features as SMAs and EMAs.
 
-    Args:
+    Parameters
+    ----------
         X (float): Value to normalized
         Xmin (float): Minimum value
         Xmax (float): Maximum value
 
-    Returns:
+    Returns
+    ----------
         float: normalized value
     """
     nX = (X - Xmin) / (Xmax - Xmin)
@@ -22,12 +24,14 @@ def priceReference(inPoint, klLowInt, klHighInt):
     """
     Consolidates the lowest and the highest price from the trade point back to 2 days
 
-    Args:
+    Parameters
+    ----------
         inPoint (int): Point of interest
         klLowInt (pandas Dataframe): Low indicator value
         klHighInt (pandas Dataframe): High indicator value
 
-    Returns:
+    Returns
+    ----------
         (float, float): (Lowerst value, Highest value)
     """
     end = klLowInt['Close Time'][inPoint].date()

@@ -2,11 +2,13 @@ def highAmplitudeFilter(kl, sellsDf):
     """
     Remove points when amplitude value is greater than amplitude mean
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines information
         sellsDf (pandas DataFrame): sell locations information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     idxs = sellsDf.index.values
@@ -18,11 +20,13 @@ def belowIndicatorFilter(kl, sellsDf):
     """
     Remove points when Close Price is smaller than indicators values
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines information
         sellsDf (pandas DataFrame): sell locations information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     idxs = sellsDf.index.values

@@ -8,7 +8,8 @@ def tradepointsUsage(file):
     """
     Print the correspoing script's help
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
     """
     print(file)
@@ -21,7 +22,8 @@ def featuresUsage(file):
     """
     Print the correspoing script's help
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
     """
     print(file)
@@ -32,7 +34,8 @@ def cleanupUsage(file):
     """
     Print the correspoing script's help
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
     """
     print(file)
@@ -47,7 +50,8 @@ def mergeUsage(file):
     """
     Print the correspoing script's help
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
     """
     print(file)
@@ -57,7 +61,8 @@ def backtestUsage(file):
     """
     Print the correspoing script's help
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
     """
     print(file)

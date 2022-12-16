@@ -33,7 +33,8 @@ def summary(counter):
     """
     Print backtest summary results
 
-    Args:
+    Parameters
+    ----------
         counter (dict): Pair of a category with a pair of counters [True, False]
     """
     print('\nBACKTEST SUMMARY')
@@ -50,7 +51,8 @@ def main(opts):
     Randomly choose a number of markets across different windows to test prediction models outputs
     for a range of testpoints until the amount of markets to test is reached.
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Contains the cmd options set by user to run the script
     """
     trade = readPickle(modelPath, TRADE_MODEL)

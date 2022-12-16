@@ -2,11 +2,13 @@ def updateKeys(normVals, namePairs):
     """
     Updates dictionary of normalized values with the correspoding normalized name as a key
 
-    Args:
+    Parameters
+    ----------
         normVals (dict): Normalized values for a type of features
         namePairs (dict): Features' name pairs
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     updated = {}
@@ -21,10 +23,12 @@ def factorizedFeatures(features):
     """
     Remove repetitive trail-features names, include it just one time as a simplified version (FEAT-)
 
-    Args:
+    Parameters
+    ----------
         features (list): Features needed to feed the model to predict a class
 
-    Returns:
+    Returns
+    ----------
         list
     """
     factFeatures = []
@@ -41,7 +45,8 @@ def predictionStream(features, pnt, price, index, cyclic, patterns, priceTrails,
     """
     Construct an array with normalized values to feed a model and get predictions
 
-    Args:
+    Parameters
+    ----------
         features (list): Features needed to feed the model
         pnt (int): Backtest point
         price (dict): Normalized value for each price indicator
@@ -52,7 +57,8 @@ def predictionStream(features, pnt, price, index, cyclic, patterns, priceTrails,
         indexTrails (dict):  Normalized values for each index-trails
         cyclicTrails (dict):  Normalized values for each cyclic-trails
 
-    Returns:
+    Returns
+    ----------
         array
     """
     stream = []

@@ -15,11 +15,13 @@ def parseTradepoints(argv, file):
     """
     Parse tradepoints script options
 
-    Args:
+    Parameters
+    ----------
         argv (list): contains script's arguments to parse
         file (str): name of the file
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     options = {'all':False, 'lvgt':False, 'mkts':-1}
@@ -57,11 +59,13 @@ def parseFeatures(argv, file):
     """
     Parse features script options
 
-    Args:
+    Parameters
+    ----------
         argv (list): contains script's arguments to parse
         file (str): name of the file
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     options = {'mkts':-1}
@@ -93,11 +97,13 @@ def parseCleanup(argv, file):
     """
     Parse cleanup script options
 
-    Args:
+    Parameters
+    ----------
         argv (list): contains script's arguments to parse
         file (str): name of the file
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     options = {'all' : False, 'complete' : False, 'lvgt' : False, 'folder' : None}
@@ -141,11 +147,13 @@ def parseMerge(argv, file):
     """
     Parse merge script options
 
-    Args:
+    Parameters
+    ----------
         argv (list): contains script's arguments to parse
         file (str): name of the file
     
-    Returns:
+    Returns
+    ----------
         dict
     """
     options = {}
@@ -169,11 +177,13 @@ def parseBacktest(argv, file):
     """
     Parse backtest script options
 
-    Args:
+    Parameters
+    ----------
         argv (list): contains script's arguments to parse
         file (str): name of the file
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     options = {

@@ -8,11 +8,13 @@ def removeTrailPointByLoss(buysDf, lossesDf):
     """
     Removes a trail point gain if it is preceded by a loss by adding a np.nan to the trail factor
 
-    Args:
+    Parameters
+    ----------
         buysDf (pandas DataFrame): contains buy location information
         lossesDf (pandas DataFrame): contains losses location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     buysDf = buysDf[buysDf < buysDf.shape[0]]
@@ -41,11 +43,13 @@ def highAmplitudeFilter(kl, buysDf):
     'in' points are removed if they are in a high amplitude event measure by the mean value
     'out' points are removed by adding np.nan if the point is in a high amplitude event measure by the std*factor
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines dataframe
         buysDf (pandas Dataframes): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     buysDf['in'] = buysDf.index
@@ -68,11 +72,13 @@ def aboveIndicatorFilter(kl, buysDf):
     """
     Keep only buy points below the lower bollinger band indicator
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines dataframe
         buysDf (pandas Dataframes): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     idxs = buysDf.index.values

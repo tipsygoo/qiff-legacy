@@ -10,7 +10,8 @@ def listAll():
     """
     List all stored windows
 
-    Returns:
+    Returns
+    ----------
         list: containing all windows
     """
     windows = listDir(klinesPath)
@@ -22,10 +23,12 @@ def markets(window):
     """
     List all markets from a specific window
 
-    Args:
+    Parameters
+    ----------
         window (str): window name
 
-    Returns:
+    Returns
+    ----------
         list: containing all markets for the window
     """
     markets = listDir(klinesPath + '/' + window)
@@ -36,11 +39,13 @@ def listKlines(window, market):
     """
     List stored klines for a market in a specific window
 
-    Args:
+    Parameters
+    ----------
         window (str): window name
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         list: containing all klines for the the specific market
     """
     klines = listDir(klinesPath + '/' + window + '/' + market)
@@ -51,12 +56,14 @@ def loadKlines(window, market, interval):
     """
     Load klines for a market in a window
 
-    Args:
+    Parameters
+    ----------
         window (str): window name
         market (str): market name
         interval (str): the interval of klines to use
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     path = klinesPath + '/' + window + '/' + market

@@ -6,7 +6,7 @@ current = dirname(realpath(__file__))
 parent = dirname(dirname(current))
 sys.path.append(parent)
 
-from common.helpers import Helper
+from common.helper import safeDivision
 
 from datamining.digest.utils import window
 from datamining.digest.utils.fs import tradepointsExist, featuresExist
@@ -17,7 +17,8 @@ def report(counters):
     """
     Print summary
 
-    Args:
+    Parameters
+    ----------
         counters (dict): Counters
     """
     print('---------------\n')
@@ -27,8 +28,8 @@ def report(counters):
     print('Tradepoints', counters['tradepoints'])
     print('Features', counters['features'], '\n')
 
-    tp = Helper.SafeDivision(counters['tradepoints'], counters['markets'])
-    ft = Helper.SafeDivision(counters['features'], counters['markets'])
+    tp = safeDivision(counters['tradepoints'], counters['markets'])
+    ft = safeDivision(counters['features'], counters['markets'])
 
     print('Processed')
     print('Tradepoints: ', str(round(tp*100, 2)) + '%')

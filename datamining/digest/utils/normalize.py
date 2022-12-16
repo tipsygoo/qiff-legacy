@@ -15,12 +15,14 @@ def priceIndicators(lKl, hKl, tradepoints):
     Normalize price-related indicators using a custom MinMaxScaling function.
     It uses higher interval kline data to get high and lower prices in the past few days to use them as reference across all indicators.
 
-    Args:
+    Parameters
+    ----------
         lKl (pandas DataFrame): Market's klines for the lower interval
         hKl (pandas DataFrame): Market's klines for a higher interval
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         dict: With feature as a key and pnt's normalized value as a value
     """
     normValues = {indi:[] for indi in PRICE_INDI}
@@ -35,11 +37,13 @@ def indexIndicators(kl, tradepoints):
     """
     Normalize non zero-centered indicators using minmax_scale function
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): Market's klines for base interval (the lower interval)
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         dict: With feature as a key and pnt's normalized value as a value
     """
     normValues = {indi:[] for indi in INDEX_INDI}
@@ -65,11 +69,13 @@ def cyclicIndicators(kl, tradepoints):
     """
     Normalize zero-centered indicators using maxabs_scale function
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): Market's klines for base interval (the lower interval)
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         dict: With feature as a key and pnt's normalized value as a value
     """
     normValues = {indi:[] for indi in CYCLIC_INDI}
@@ -95,11 +101,13 @@ def patterns(kl, tradepoints):
     """
     Normalize patterns' result values with maxabs_scale function. Keeps value of previous closed point before pnt
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): Market's klines for base interval (the lower interval)
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame: Tradepoints dataframe is updated with normalized indicators values
     """
     normValues = {pat:[] for pat in PATTERNS}
@@ -113,7 +121,8 @@ def appendValuesToDataFrame(tradepoints, normValues, features):
     """
     Adds normalized data to the corresponding tradepoints dataframe
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
         features (dict): Features to be proccesed 
@@ -132,7 +141,8 @@ def appendPriceIndicators(tradepoints, normValues):
     """
     Calls appendValuesToDataFrame with PRICE_INDI as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
     """
@@ -142,7 +152,8 @@ def appendIndexIndicators(tradepoints, normValues):
     """
     Calls appendValuesToDataFrame with INDEX_INDI as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
     """
@@ -152,7 +163,8 @@ def appendCyclicIndicators(tradepoints, normValues):
     """
     Calls appendValuesToDataFrame with CYCLIC_INDI as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
     """
@@ -162,7 +174,8 @@ def appendPatterns(tradepoints, normValues):
     """
     Calls appendValuesToDataFrame with PATTERNS as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
     """
@@ -173,12 +186,14 @@ def trailPrice(lKl, hKl, tradepoints):
     Recursively normalize price-related indicators using a custom MinMaxScaling function for each trail value.
     It uses higher interval klines data to get high and lower prices in the past few days to use them as reference across all indicators.
 
-    Args:
+    Parameters
+    ----------
         lKl (pandas DataFrame): Low interval klines information
         hKl (pandas DataFrame): High interval klines information
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     normValues = {indi:{} for indi in TRAIL_PRICE}
@@ -200,11 +215,13 @@ def trailIndexIndicators(kl, tradepoints):
     """
     Recursively normalize non zero-centered indicators using minmax_scale function for each trail value
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): Market's klines for base interval (the lower interval)
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         dict: With feature as a key and pnt's normalized value as a value
     """
     normValues = {indi:{} for indi in TRAIL_INDEX}
@@ -225,11 +242,13 @@ def trailCyclicIndicators(kl, tradepoints):
     """
     Recursively normalize zero-centered indicators using maxabs_scale function for each trail value
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): Market's klines for base interval (the lower interval)
         tradepoints (iterable): Contains the tradepoints extracted for a specific market
 
-    Returns:
+    Returns
+    ----------
         dict: With feature as a key and pnt's normalized value as a value
     """
     normValues = {indi:{} for indi in TRAIL_CYCLIC}
@@ -250,7 +269,8 @@ def appendTrailsToDataFrame(tradepoints, normValues, features):
     """
     Adds the amount of trailed normalized data to the corresponding tradepoints dataframe
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
         features (dict): Features to be proccesed 
@@ -266,7 +286,8 @@ def appendPriceTrails(tradepoints, normValues):
     """
     Calls appendTrailsToDataFrame with TRAIL_PRICE as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
      """
@@ -276,7 +297,8 @@ def appendIndexTrails(tradepoints, normValues):
     """
     Calls appendTrailsToDataFrame with TRAIL_INDEX as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
     """
@@ -286,7 +308,8 @@ def appendCyclicTrails(tradepoints, normValues):
     """
     Calls appendTrailsToDataFrame with TRAIL_CYCLIC as features
 
-    Args:
+    Parameters
+    ----------
         tradepoints (pandas DataFrame): Contains the tradepoints extracted for a specific market
         normValues (dict): Normalized values per each feature
     """

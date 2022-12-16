@@ -16,12 +16,14 @@ def pathVerification(window, market, folder):
     """
     Verify if subfolders for tradepoints exist, otherwise create them
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         folder (str): name of subfolder inside market directory
 
-    Returns:
+    Returns
+    ----------
         str: complete path to 'folder'
     """
     folders = listDir(tradepointsPath)
@@ -45,11 +47,13 @@ def dataPathVerification(window, market):
     """
     Calls pathVerification function passing TRADEPOINTS_DATA_FOLDER
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         str
     """
     path = pathVerification(window, market, TRADEPOINTS_DATA_FOLDER)
@@ -60,11 +64,13 @@ def featuresPathVerification(window, market):
     """
     Calls pathVerification function passing TRADEPOINTS_FEATURES_FOLDER
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         str
     """
     path = pathVerification(window, market, TRADEPOINTS_FEATURES_FOLDER)
@@ -75,12 +81,14 @@ def folderVerification(window, market, folder):
     """
     Verify if subfolders for tradepoints exist and return a flag
     
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         folder (str): name of subfolder inside market directory
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     folders = listDir(tradepointsPath)
@@ -98,11 +106,13 @@ def dataFolderVerification(window, market):
     """
     Calls folderVerification functions passing TRADEPOINTS_DATA_FOLDER
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return folderVerification(window, market, TRADEPOINTS_DATA_FOLDER)
@@ -111,11 +121,13 @@ def featuresFolderVerification(window, market):
     """
     Calls folderVerification functions passing TRADEPOINTS_FEATURES_FOLDER
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return folderVerification(window, market, TRADEPOINTS_FEATURES_FOLDER)
@@ -124,12 +136,14 @@ def filesExist(window, market, folder):
     """
     Verify if digested files for tradepoints exist
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         folder (str): name of subfolder inside market directory
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     folders = listDir(tradepointsPath + '/' + window)
@@ -151,11 +165,13 @@ def tradepointsExist(window, market):
     """
     Calls filesExist function with TRADEPOINTS_DATA_FOLDER
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return filesExist(window, market, TRADEPOINTS_DATA_FOLDER)
@@ -164,11 +180,13 @@ def featuresExist(window, market):
     """
     Calls filesExist fucntion with TRADEPOINTS_FEATURES_FOLDER
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return filesExist(window, market, TRADEPOINTS_FEATURES_FOLDER)
@@ -177,10 +195,12 @@ def windowFolderVerification(window):
     """
     Verification if a window folder exists in tradepoints
 
-    Args:
+    Parameters
+    ----------
         window (str): Folder name corresponding to the window
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     windows = listDir(tradepointsPath)
@@ -191,13 +211,15 @@ def loadTradepoints(window, market, clss, folder):
     """
     Loads tradepoints digested information
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         clss (str): name of the classification of tradepoints to be loaded
         folder (str): name of subfolder inside market directory
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     path = tradepointsPath + '/' + window + '/' + market + '/' + folder
@@ -209,12 +231,14 @@ def loadTradepointsData(window, market, clss):
     """
     Calls loadTradepoints function for digested data
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         clss (str): name of the classification of tradepoints to be loaded
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df = loadTradepoints(window, market, clss, TRADEPOINTS_DATA_FOLDER)
@@ -225,12 +249,14 @@ def loadTradepointsFeatures(window, market, clss):
     """
     Calls loadTradepoints function digested features
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         clss (str): name of the classification of tradepoints to be loaded
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame  
     """
     df = loadTradepoints(window, market, clss, TRADEPOINTS_FEATURES_FOLDER)
@@ -241,12 +267,14 @@ def deleteFolder(window, market, folder):
     """
     Delete tradepoints market subdirectory (folder)
 
-    Args:
+    Parameters
+    ----------
         window (str): directory name of the window
         market (str): market name
         folder (str): name of subfolder inside market directory
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     cwd = tradepointsPath + '/' + window + '/' + market
@@ -257,10 +285,12 @@ def createMergedDataFolder(destFolder):
     """
     Creates folder to store dataset with all merged information.
 
-    Args:
+    Parameters
+    ----------
         destFolder (str): The name of the folder that is going to be created
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     return makeDirectory(destFolder, mergedDataPath)

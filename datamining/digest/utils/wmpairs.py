@@ -7,7 +7,8 @@ def generateTestPair():
     """
     Generate a test window and market pair from random numbers
 
-    Returns:
+    Returns
+    ----------
         (str, str)
     """
     windows = window.listAll()
@@ -22,12 +23,14 @@ def isPairAlreadyTested(control, window, market):
     """
     Checks if test pair already exsist in control variable
 
-    Args:
+    Parameters
+    ----------
         control (dict): Control lists per window as key
         window (str): Window name
         market (str): Market name
     
-    Returns:
+    Returns
+    ----------
         bool
     """
     if window in control.keys():
@@ -39,12 +42,14 @@ def updateControl(control, window, market):
     """
     Updates control variable
 
-    Args:
+    Parameters
+    ----------
         control (dict): Control lists per window as key
         window (str): Window name
         market (str): Market name
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     if not window in control.keys():

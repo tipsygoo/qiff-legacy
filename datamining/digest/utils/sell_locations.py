@@ -9,14 +9,16 @@ def keepMaxLossPerOut(locsDf):
     """
     Keep the 'out' point with min percentage (%) and drop the rest
 
-    Args:
+    Parameters
+    ----------
         locsDf (pandas Dataframe): location information
 
-    Returns:
+    Returns
+    ----------
         pandas Datafram
     """
-    maxs=locsDf.groupby(['out']).min()['%'].values
-    mask=locsDf['%'].isin(maxs)
+    maxs = locsDf.groupby(['out']).min()['%'].values
+    mask = locsDf['%'].isin(maxs)
 
     locsDf = locsDf[mask].drop_duplicates('out', keep='last').reset_index(drop=True)
 
@@ -26,10 +28,12 @@ def createSellLocationsDf(df):
     """
     Drop nan values assign index to 'in' point and 'out' to new df 'out'
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): points information
 
-    Returns:
+    Returns
+    ----------
         pandas Datafram
     """
     df = df.dropna()
@@ -42,11 +46,13 @@ def sellInOutPercent(kl, locsDf):
     """
     Calculate the % change of the 'out' point relative to the 'in' point
 
-    Args:
+    Parameters
+    ----------
         kl (pandas Dataframe): klines information
         locsDf (pandas Dataframe): locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     ins = kl['Close Price'].iloc[locsDf['in'].values].reset_index(drop=True)
@@ -60,11 +66,13 @@ def processSellLocations(kl, sellsDf):
     """
     Call functions to construct dataframe with sell locations
 
-    Args:
+    Parameters
+    ----------
         kl (pandas Dataframe): klines information
         sellsDf (pandas Dataframe): sell location information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     sellLocsDf = createSellLocationsDf(sellsDf)
@@ -77,10 +85,12 @@ def createSellLossLocationsDf(df):
     """
     Drop nan values and assign index to 'in' and 'out' to new 'out' columns
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): sell points information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     df = df.dropna()
@@ -93,11 +103,13 @@ def sellLossInOutPercent(kl, locsDf):
     """
     Calculate the % change of the 'out' point relative to the 'in' point using 'High Price'
 
-    Args:
+    Parameters
+    ----------
         kl (pandas Dataframe): klines information
         locsDf (pandas Dataframe): locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     ins = kl['Close Price'].iloc[locsDf['in'].values].reset_index(drop=True)
@@ -111,11 +123,13 @@ def processSellLossLocations(kl, lossesDf):
     """
     Call functions to construct dataframe with sell-loss locations
 
-    Args:
+    Parameters
+    ----------
         kl (pandas Dataframe): klines information
         lossesDf (pandas Dataframe): losses information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     lossLocsDf = createSellLossLocationsDf(lossesDf)
@@ -128,11 +142,13 @@ def removeSellLossCloseToSellLocs(sellLocs, sellLoss):
     """
     Remove sell-loss locations which are relative close to sell points 
 
-    Args:
+    Parameters
+    ----------
         sellLocs (pandas Dataframe): Sell locations
         sellLoss (pandas Dataframe): Sell loss locations
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     for i in range(sellLocs.shape[0]):

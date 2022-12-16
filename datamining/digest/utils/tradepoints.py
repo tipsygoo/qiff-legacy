@@ -13,11 +13,13 @@ def recursiveLossPoints(df, n):
     For the n 'Close Price' find a point where 'Low Price' reaches the stop margin
     and assigns the nearest point to n
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): klines information
         n (int): n point of the interation
 
-    Returns:
+    Returns
+    ----------
         dict: containing the trail factor [1,2,3..] as a key and the point it encounter a loss
     """
     outPoints = {factor:np.nan for factor in TRAIL_FACTOR}
@@ -36,11 +38,13 @@ def recursiveTrailGains(df, n):
     For the n 'Close Price' find a point where 'High Price' reaches the buy margin * trail factor
     and assigns the nearest points to n to the corresponding trail.
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): klines information
         n (int): n point of the interation
 
-    Returns:
+    Returns
+    ----------
         dict: containing the gain point for each trail factor [1,2,3..]
     """
     outPoints = {factor:np.nan for factor in TRAIL_FACTOR}
@@ -58,11 +62,13 @@ def removeBuyPointByLoss(buyPoints, lossPoints):
     """
     If there is a loss points before the buy point the buy point is removed by a nan value
 
-    Args:
+    Parameters
+    ----------
         buyPoints (dict): contains buy points 
         lossPoints (dict): contains loss points
 
-    Returns:
+    Returns
+    ----------
         dict: with buy points
     """
     factors = list(buyPoints.keys())
@@ -79,12 +85,14 @@ def findSellPoints(df, n, margin=SELL_MARGIN):
     For the n 'Close Price' find a point where 'Low Price' reaches the sell margin 
     and assign the nearest point to n.
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): kline information
         n (int): n point of the interation
         margin (float): margin to consider a sell
 
-    Returns:
+    Returns
+    ----------
         float, float
     """
     tradePoints = np.where(df['Low Price'] / df.iloc[n]['Close Price'] - 1 <= margin)[0]
@@ -104,11 +112,13 @@ def findFlatSegment(df,n):
     For the n 'Close Price' find a segment where points are in between flat margins.
     Assign the index for the end of segment if iquals to the min duration.
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): kline information
         n (int): n point of the interation
 
-    Returns:
+    Returns
+    ----------
         nan or int
     """
     flatPoints = np.where((df['Low Price'] / df.iloc[n]['Close Price'] - 1 >= FLAT_MARGINS[0]) & (df['High Price'] / df.iloc[n]['Close Price'] - 1 <= FLAT_MARGINS[1]))[0]
@@ -125,11 +135,13 @@ def findTradePoints(df, n):
     """
     Analyze tradepoints for the current value of n
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): klines information
         n (int): n point of the iteration
 
-    Returns:
+    Returns
+    ----------
         (pandas Dataframe, pandas Dataframe, pandas Dataframe, pandas Dataframe, pandas Dataframe)
     """
     lossPoints = recursiveLossPoints(df, n)
@@ -147,10 +159,12 @@ def tradePoints(df):
     """
     Create tradepoints dataframes
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): kline information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe, pandas Dataframe, pandas Dataframe, pandas Dataframe , pandas Dataframe
     """
     buysDf  = pd.DataFrame(columns=POINTS_HEADERS['buy'])
@@ -180,10 +194,12 @@ def onlySellPoints(df):
     """
     Creates sells tradepoints dataframe only
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): klines interval
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     sellsDf = pd.DataFrame(columns=POINTS_HEADERS['sell'])

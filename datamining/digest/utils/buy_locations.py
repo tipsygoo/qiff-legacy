@@ -11,10 +11,12 @@ def formatBuyDataFrame(df):
     Store 'in' points as index values.
     Drop column if all are nan values (ie. all trail3 can be nan) and drop rows where all are nan.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): contains buy locations information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df = df.reset_index(drop=True)
@@ -31,10 +33,12 @@ def createBuyLocationsDf(df):
     """
     Assing columns: index to 'in', max across rows to 'out', max column id to 'type'
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     if not df.empty:
@@ -50,11 +54,13 @@ def buyInOutPercent(kl, locsDf):
     """
     Calculate the % change of the 'out' point relative to the 'in' point
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines dataframe
         locsDf (pandas Dataframes): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     ins = kl['Close Price'].iloc[locsDf['in'].values].reset_index(drop=True)
@@ -68,11 +74,13 @@ def processBuyLocations(kl, buysDf):
     """
     Call functions to construct dataframe with buy locations
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines dataframe
         buysDf (pandas Dataframes): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     buysDf = formatBuyDataFrame(buysDf)
@@ -87,10 +95,12 @@ def createBuyLossLocationsDf(df):
     """
     Drop nan values and assign index to 'in' and 'loss' to 'out' columns
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df = df.dropna()
@@ -103,11 +113,13 @@ def buyLossInOutPercent(kl, locsDf):
     """
     Calculate the % change of the 'out' point relative to the 'in' point using 'Low Price'
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines dataframe
         locsDf (pandas Dataframes): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     ins = kl['Close Price'].iloc[locsDf['in'].values].reset_index(drop=True)
@@ -121,11 +133,13 @@ def processBuyLossLocations(kl, lossesDf):
     """
     Call functions to construct dataset with buy-loss locations
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): klines dataset
         lossesDf (pandas Dataframes): contains location information
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     lossLocsDf = createBuyLossLocationsDf(lossesDf)

@@ -10,13 +10,15 @@ import pandas as pd
 from datetime import datetime as dt
 
 from common.formatting import Text
-from common.helpers import Helper, Stamp
+from common.helper import extractQuoteAsset, extractBaseAsset
 
 from datamining.digest.utils import window
 from datamining.digest.utils.fs import featuresExist, loadTradepointsFeatures, featuresFolderVerification
 from datamining.digest.utils.fs import createMergedDataFolder
 
 from datamining.digest.utils.cliopts import parseMerge
+
+from config.system.datetime import ISO_STRING
 
 from config.datamining.assets import QUOTE_ASSETS
 from config.datamining.digest import TRADEPOINT_CLASS, MERGE_FILES
@@ -36,7 +38,8 @@ def trailsHeaders():
     Iterates over trail features and appends the -t to each feature's name to create all
     needed names.
 
-    Returns:
+    Returns
+    ----------
         list
     """
     for fea in TRAIL_PRICE.values():
@@ -54,7 +57,8 @@ def featuresHeaders():
     """
     Creates a list with the names and order of the columns to use for features merged data
 
-    Returns:
+    Returns
+    ----------
         list
     """
     headers = list(PRICE_INDI.values())
@@ -72,7 +76,8 @@ def initEmptyDataFrames():
     Initialize empty dataframes which will contain all merged information
     with columns names.
 
-    Returns:
+    Returns
+    ----------
         (pandas DataFrame, pandas DataFrame, pandas DataFrame): Empty dataframes with columns names
     """
     tradepoints = ['base', 'quote', 'in', 'out', '%', 'ptn', 'type', 'class']
@@ -107,8 +112,8 @@ def main():
                         mask = df[clss].columns.isin(tradepoints.columns)
                         cols = df[clss].columns.values[mask]
                         temp = df[clss].loc[:][cols].copy()
-                        temp['base'] = Helper.GetBaseAsset(mkt, QUOTE_ASSETS)
-                        temp['quote'] = Helper.GetQuoteAsset(mkt, QUOTE_ASSETS)
+                        temp['base'] = extractBaseAsset(mkt, QUOTE_ASSETS)
+                        temp['quote'] = extractQuoteAsset(mkt, QUOTE_ASSETS)
                         tradepoints = pd.concat([tradepoints, temp], ignore_index=True)
 
                         temp = df[clss][features.columns].copy()
@@ -119,7 +124,7 @@ def main():
                         temp = df[clss].loc[:][cols].copy()
                         trails = pd.concat([trails, temp], ignore_index=True)
 
-    destFolder = Stamp.CurrentISO()
+    destFolder = dt.now().strftime(ISO_STRING)
     if not createMergedDataFolder(destFolder):
         sys.exit('Destination folder not created')
 

@@ -8,8 +8,9 @@ sys.path.append(parent)
 
 from datetime import datetime as dt
 
-from common.helpers import Helper
 from common.formatting import Text
+
+from common.helper import lvgt
 
 from filesystem.interface import listDir
 
@@ -32,7 +33,8 @@ def settingsConfirmation(opts):
     """
     Ask user to confirm execution of the script
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Script's options variables
     """
     if opts['lvgt']:
@@ -45,7 +47,8 @@ def missingFilesReport(info):
     """
     Print information about files not found during execution
 
-    Args:
+    Parameters
+    ----------
         info (dict): The data of missing files
     """
     if info['markets']:
@@ -58,10 +61,12 @@ def getTradePoints(kl):
     """
     Load klines, find tradepoints and apply filters to extract locations
 
-    Args:
+    Parameters
+    ----------
         kl (pandas DataFrame): Dataset with market's klines
 
-    Returns:
+    Returns
+    ----------
         (pandas Dataframe, pandas Dataframe, pandas Dataframe, pandas Dataframe, pandas Dataframe)
     """
     kl = klines.tradepointsIndicators(kl)
@@ -102,7 +107,8 @@ def main(opts):
     """
     Iterates over windows and markets and extract tradepoints klines
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Contains the cmd options set by user to run the script
     """
     start = dt.now()
@@ -120,8 +126,7 @@ def main(opts):
             if opts['mkts'] > 0 and opts['mkts'] == c:
                 break
 
-            isLVGT = Helper.isLaveragedToken(mkt)
-            if opts['all'] or (opts['lvgt'] and isLVGT) or (not opts['lvgt'] and not isLVGT):
+            if opts['all'] or (opts['lvgt'] and lvgt(mkt)) or (not opts['lvgt'] and not lvgt(mkt)):
                 completePath = dataPathVerification(win, mkt)
                 files = listDir(completePath)
 

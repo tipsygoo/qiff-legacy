@@ -6,7 +6,7 @@ current = dirname(realpath(__file__))
 parent = dirname(dirname(current))
 sys.path.append(parent)
 
-from common.helpers import Helper
+from common.helper import lvgt
 
 from datamining.digest.utils.cliopts import parseCleanup
 from datamining.digest.utils import window
@@ -22,7 +22,8 @@ def settingsConfirmation(opts):
     """
     Ask user to confirm execution of the script
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Script's options
     """
     folder = 'all' if opts['all'] else opts['folder']
@@ -41,7 +42,8 @@ def cleanDataFolders(win, mkt, complete=False):
     """
     Erase data folder in tradepoints either if folder is empty or not according to complete option
 
-    Args:
+    Parameters
+    ----------
         win (str): window name
         mkt (str): market name
         complete (bool): If True delete folder and all features (default=False)
@@ -60,7 +62,8 @@ def cleanFeaturesFolders(win, mkt, complete=False):
     """
     Erase features folder in tradepoints either if folder is empty or not according to complete option
 
-    Args:
+    Parameters
+    ----------
         win (str): window name
         mkt (str): market name
         complete (bool): If True delete folder and all features (default=False)
@@ -79,7 +82,8 @@ def cleanAll(win, mkt, complete=False):
     """
     Calls both functions to erase both folders
 
-    Args:
+    Parameters
+    ----------
         win (str): window name
         mkt (str): market name
         complete (bool): If True delete folder and all features (default=False)
@@ -91,7 +95,8 @@ def main(opts):
     """
     Iterates over windows and markets and erase their tradepoints information according to script options
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Contains the cmd options set by user to run the script
     """
     windows = window.listAll()
@@ -100,7 +105,7 @@ def main(opts):
         markets = window.markets(win)
 
         for mkt in markets:
-            if not opts['lvgt'] or (opts['lvgt'] and Helper.isLaveragedToken(mkt)):
+            if not opts['lvgt'] or (opts['lvgt'] and lvgt(mkt)):
                 if opts['all']:
                     cleanAll(win, mkt, opts['complete'])
                 elif opts['folder'] == TRADEPOINTS_DATA_FOLDER:

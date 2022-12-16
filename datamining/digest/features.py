@@ -27,7 +27,8 @@ def main(opts):
     computes features then dumps dataframes with tradepoints and features to 
     correspoding window/market features folder.
 
-    Args:
+    Parameters
+    ----------
         opts (dict): Contains the cmd options set by user to run the script
     """
     start = dt.now()

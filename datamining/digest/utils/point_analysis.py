@@ -9,7 +9,8 @@ def isBuy(df, n, expire, buyMargin, buyStop, buyWait):
     """
     Inspect klines dataset to extract gains and losses and termine if n is a buy point with the specific parameters
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Market klines dataset
         n (int): Point n to inspect
         expire (bool): If True losses before max wait don't count
@@ -17,7 +18,8 @@ def isBuy(df, n, expire, buyMargin, buyStop, buyWait):
         buyStop (float): Stop loss for the trade
         buyWait (int): Number of bins to wait before the trade expires (x * int) (240 * 3[m] -> 12h)
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     buyMargin = buyMargin if buyMargin else BUY_MARGIN
@@ -40,7 +42,8 @@ def isSell(df, n, expire, sellMargin, sellStop, sellWait):
     """
     Inspect klines dataset to extract gains and losses and termine if n is a sell point with the specific parameters
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Market klines dataset
         n (int): Point n to inspect
         expire (bool): If True losses before max wait don't count
@@ -48,7 +51,8 @@ def isSell(df, n, expire, sellMargin, sellStop, sellWait):
         sellStop (float): Stop loss for the trade
         sellWait (int): Number of bins to wait before the trade expires (x * int) (240 * 3[m] -> 12h)
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     sellMargin = sellMargin if sellMargin else SELL_MARGIN
@@ -71,11 +75,13 @@ def isFlat(df, n):
     """
     Extract flat points for a specific n point
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Market klines dataset
         n (int): Point n to inspect
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     flats = np.where((df['Low Price'] / df.iloc[n]['Close Price'] - 1 >= FLAT_MARGINS[0]) & (df['High Price'] / df.iloc[n]['Close Price'] - 1 <= FLAT_MARGINS[1]))[0]
@@ -93,14 +99,16 @@ def isTrail(df, n, buyMargin, buyWait, progressive):
     Extract maximun gain by testing trail factors for each n point.
     When a progressive trail is required the n point is updated with previous factor gain point to get the next oco donw limit.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Market klines dataset
         n (int): Point n to inspect
         buyMargin (float): Rate to consider a trade a gain
         buyWait (int): Number of bins to wait before the trade expires (x * int) (240 * 3[m] -> 12h)
         progressive (bool): If True trail calculation is progressive, n point changes according to found gain point
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     buyMargin = buyMargin if buyMargin else BUY_MARGIN
@@ -158,7 +166,8 @@ def trailSummary(df, n, target, stoploss, factor, progressive):
     """
     Print trail data summary
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): Market klines dataset
         n (int): Point n to inspect
         target (dict): Maximun target reached for each factor
@@ -185,13 +194,15 @@ def evaluation(opts, prediction, df, n):
     """
     Evaluates model results to confirm an acurrate prediction
 
-    Args:
+    Parameters
+    ----------
         opts (dict): cmd user options
         prediction (str): Category predicted by model
         df (pandas DataFrame):
         n (int):
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     if prediction == 'buy':

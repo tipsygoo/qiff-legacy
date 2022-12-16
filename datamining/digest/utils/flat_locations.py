@@ -6,10 +6,12 @@ def formatFlatSegsDataFrame(df):
     """
     Save df index information into 'init' column, drop nan values and reset index
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): contains flat locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     df['init'] = df.index
@@ -21,10 +23,12 @@ def mergeSegmentsIntoLocationDf(df):
     """
     Detect consecutive 'init', 'end' points (segments) and exctract a unique ('in', 'out') data pair
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): contains flat locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     dff  = np.diff(df['init'].values)
@@ -50,10 +54,12 @@ def removeLocationsWithInPoints(buyDf, sellDf, flatDf):
     """
     Remove a flat location if a buy or sell point is found inside the segment
 
-    Args:
+    Parameters
+    ----------
         df (pandas Dataframe): contains flat locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     mask = np.full(flatDf.shape[0], True)
@@ -71,11 +77,13 @@ def removeLocationsNotTouchingIndicator(klDf, flatDf):
     """
     Remove a flat location if no point doesn't touch the mid Bollinger band value
 
-    Args:
+    Parameters
+    ----------
         klDf (pandas Dataframe): klines data
         flatDf (pandas Dataframe): contains flat locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     mask = np.full(flatDf.shape[0], True)
@@ -93,11 +101,13 @@ def pointCloserToIndicator(klDf, flatDf):
     """
     Extract the point closest to the min Bollinger band value
 
-    Args:
+    Parameters
+    ----------
         klDf (pandas Dataframe): klines data
         flatDf (pandas Dataframe): contains flat locations information
     
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     ptn = np.zeros(flatDf.shape[0])
@@ -119,11 +129,13 @@ def flatInOutPercent(klDf, flatDf):
     """
     Calculate the % change of the 'out' point relative to the 'in' point
 
-    Args:
+    Parameters
+    ----------
         klDf (pandas Dataframe): klines data
         flatDf (pandas Dataframe): contains flat locations information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     ins = klDf['Close Price'].iloc[flatDf['in'].values].reset_index(drop=True)
@@ -137,13 +149,15 @@ def processFlatLocations(klDf, buyDf, sellDf, flatSegsDf):
     """
     Call functions to create a dataframe with flat locations information
 
-    Args:
+    Parameters
+    ----------
         klDf (pandas Dataframe): klines data
         buyDf (pandas Dataframe): buy locations information
         sellDf (pandas Dataframe): sell location information
         flatSegsDf (padnas Dataframe): flat segments information
 
-    Returns:
+    Returns
+    ----------
         pandas Dataframe
     """
     flatSegsDf = formatFlatSegsDataFrame(flatSegsDf)
