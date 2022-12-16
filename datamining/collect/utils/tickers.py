@@ -3,9 +3,9 @@ import pandas as pd
 
 from filesystem.interface import listDir
 
-from exchange.binance import exinfo
-from dataframes import CreateDataFrame
+from controllers.exinfo_controllers import exinfo_read
 
+from dataframe import dataframe
 from dataframe.processing import refinetickers, arrangetickers
 
 from config.datamining.assets import QUOTE_ASSETS, BLACK_LIST
@@ -23,10 +23,12 @@ def listTickers24h(sorted=True):
     """
     List all tickers stored in the designated directory. Sorted if flag is True
 
-    Args:
+    Parameters
+    ----------
         sorted (bool): Sort items in tickers list
 
-    Returns:
+    Returns
+    ----------
         list
     """
     tickers = listDir(tickersPath)
@@ -40,10 +42,12 @@ def loadTickers24h(tickers):
     """
     Load tickers dataframe into a dictionary
 
-    Args:
+    Parameters
+    ----------
         tickers (list): List of tickers to be loaded as pandas DataFrame
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     tickers = {i:pd.read_csv(tickersPath + '/' + ticker) for i, ticker in enumerate(tickers)}
@@ -54,16 +58,19 @@ def processTickers24hDf(df):
     """
     Initialize tickers by applying adding columns to dataset and applying filters.
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): 24h tickers dataset
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
-    df = arrangetickers.includeTradable(df, exinfo.symbols())
+    df = arrangetickers.includeTradable(df, exinfo_read.binanceSymbols())
     df = arrangetickers.includeAssets(df, QUOTE_ASSETS)
-    df = refinetickers.keepTradableMarkets(df)
-    df = refinetickers.filterLowQuoteVolume(df, QUOTE_ASSETS)
+
+    df = refinetickers.inactiveMarkets(df)
+    df = refinetickers.filterQuoteVolume(df, QUOTE_ASSETS)
     df = refinetickers.filterList(df, BLACK_LIST)
 
     return df
@@ -72,29 +79,34 @@ def dumpTickers24h(dumpTime):
     """
     Get tickers from API and store information as csv
 
-    Args:
+    Parameters
+    ----------
         dumpTime (datetime): Current time to name ticker file
 
-    Returns:
+    Returns
+    ----------
         bool
     """
-    df, submit = CreateDataFrame.Tickers24()
+    df = dataframe.tickers24h()
 
-    if submit:
+    if not df.empty:
         fileName = dumpTime.strftime('%Y%m%d %H%M%S')
         df.to_csv(tickersPath + '/' + fileName, index=False)
 
         return True
+
     return False
 
 def keepCommonSymbols(tickers):
     """
     Keep repeated symbols across all filtered tickers
 
-    Args:
+    Parameters
+    ----------
         tickers (dict): Contains all tickers frames for a window
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     symbols = tickers[0]['Symbol']
@@ -113,10 +125,12 @@ def analyzeTickers24hWithCategories(tickers):
     Compare price movement across tickers frames.
     Keep only those which reached a TH and classify them according to threashold.
 
-    Args:
+    Parameters
+    ----------
         tickers (dict): Contains all tickers frames for a window
 
-    Return:
+    Returns
+    ----------
         dict
     """
     idxs = {move:[] for move in MARKET_MOVES}
@@ -143,10 +157,12 @@ def analyzeTickers24h(tickers):
     """
     Compare price movement across tickers frames. Keep only those which reached a buy or sell threashold.
 
-    Args:
+    Parameters
+    ----------
         tickers (dict): Contains all tickers frames for a window
 
-    Returns:
+    Returns
+    ----------
         list
     """
     idxs = {move:[] for move in MARKET_MOVES}

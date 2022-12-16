@@ -1,11 +1,8 @@
 from time import sleep
 
-from binance import Binance
-from dataframes import DataFrame
-
 from filesystem.interface import listDir
 
-from ktheaders import klinesOriginalHeaders
+from dataframe import dataframe
 
 from config.datamining.collect import COLLECT_INTERVALS
 from config.datamining.directories import MINING_DATA_PATH, KLINES_FOLDER
@@ -17,7 +14,8 @@ def dumpKlinesWithCategories(window, markets, category):
     """
     Save klines dataframes as csv classified by categories
 
-    Args:
+    Parameters
+    ----------
         window (str): Directory name
         markets (list): List of markets
         category (str): Category name
@@ -27,18 +25,17 @@ def dumpKlinesWithCategories(window, markets, category):
         print('...', category, market)
 
         for interval, limit in COLLECT_INTERVALS:
-            response, submit = Binance.GetKlines(market, interval, limit)
-            if submit:
-                df = DataFrame.Construct(response, klinesOriginalHeaders)
-                path = klinesPath + '/' + window + '/' + category + '/' + market
-                fileName =  'kl' + interval 
-                df.to_csv(path + '/' + fileName, index=False)
+            df = dataframe.klines(market, interval)
+            path = klinesPath + '/' + window + '/' + category + '/' + market
+            fileName =  'kl' + interval 
+            df.to_csv(path + '/' + fileName, index=False)
 
 def dumpKlines(window, markets):
     """
     Save klines dataframes as csv
 
-    Args:
+    Parameters
+    ----------
         window (str): Directory name
         markets (list): List of markets
     """
@@ -47,18 +44,17 @@ def dumpKlines(window, markets):
         print('...', market)
 
         for interval, limit in COLLECT_INTERVALS:
-            response, submit = Binance.GetKlines(market, interval, limit)
-            if submit:
-                df = DataFrame.Construct(response, klinesOriginalHeaders)
-                path = klinesPath + '/' + window + '/' + market
-                fileName =  'kl' + interval 
-                df.to_csv(path + '/' + fileName, index=False)
+            df = dataframe.klines(market, interval)
+            path = klinesPath + '/' + window + '/' + market
+            fileName =  'kl' + interval 
+            df.to_csv(path + '/' + fileName, index=False)
 
 def areKlinesComplete(window):
     """
     Iterates over markets in the window and verify if klines files are complete
 
-    Args:
+    Parameters
+    ----------
         window (str): Directory name
     """
     files = listDir(klinesPath + '/' + window)
