@@ -11,7 +11,7 @@ import numpy as np
 from common.logging import LogAgent
 from controllers.assets import api_age_allowed, api_age_denied
 
-from config.cft.assets import ASSET_AGE_TH
+from config.strategy.cft.assets import ASSET_AGE_TH
 
 
 def refresh():
