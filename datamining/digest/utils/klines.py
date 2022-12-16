@@ -1,17 +1,19 @@
 import talib
 import pandas as pd
 
-from common.helpers import Stamp
+from exchange.binance.timestamp import isostring
 
 
 def tradepointsIndicators(df):
     """
     Compute indicators needed to find tradepoints (buys, sells and flats)
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): klines dataframe
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df['TRANGE'] = talib.TRANGE(df['High Price'], df['Low Price'], df['Close Price'])
@@ -24,10 +26,12 @@ def classificationIndicators(df):
     """
     Compute indicators used for further classification analysis
 
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): klines dataframe
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df['BBAND UP'], df['BBAND MID'], df['BBAND LOW'] = talib.BBANDS(df['Close Price'], timeperiod=50, nbdevup=0.5, nbdevdn=0.5, matype=0)
@@ -45,10 +49,12 @@ def classificationPatterns(df):
     """
     Compute patterns used for further classification analysis
     
-    Args:
+    Parameters
+    ----------
         df (pandas DataFrame): klines dataframe
 
-    Returns:
+    Returns
+    ----------
         pandas DataFrame
     """
     df['BELTHOLD'] = talib.CDLBELTHOLD(df['Open Price'], df['High Price'], df['Low Price'], df['Close Price'])
@@ -65,12 +71,14 @@ def timestampToDatetimeIndex(timestamp):
     """
     Converts timestamp to pandas datetime index
 
-    Args:
+    Parameters
+    ----------
         timestamp (pandas Series): Series containing timestamp date information
 
-    Returns:
+    Returns
+    ----------
         pandas Series
     """
-    timeIndex = pd.DatetimeIndex(timestamp.apply(lambda x: Stamp.ToDateTimeIndex(x)))
+    timeIndex = pd.DatetimeIndex(timestamp.apply(lambda x: isostring(x)))
 
     return timeIndex
