@@ -8,7 +8,7 @@ LOGS_PATH = 'system/logs'
 # Valid log categories
 # @var = list
 # #
-LOG_CATS = ['ERROR', 'INFO', 'WARNING', 'TRACE', 'EVENT', 'NETWORK', 'FS', 'SYS']
+LOG_CATS = ['ERROR', 'INFO', 'WARNING', 'TRACE', 'EVENT', 'FS', 'SYS', 'NETWORK', 'API', 'WS']
 
 # #
 # Number of days to keep log files stored
