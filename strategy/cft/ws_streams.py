@@ -3,7 +3,7 @@ import json
 from common.logging import LogAgent
 from exchange.binance.api.wss import BinanceWss
 
-from config.cft.trade import TRADE_INTERVAL
+from config.strategy.cft.trade import TRADE_INTERVAL
 
 
 def sniffStreams(App, sniffers):
