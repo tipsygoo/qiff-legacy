@@ -9,10 +9,12 @@ def allTickers(reverse=False):
     """
     List all stored tickers
 
-    Args:
+    Parameters
+    ----------
         reverse (bool): Flag to return a inverted list
 
-    Returns:
+    Returns
+    ----------
         list
     """
     tickers = listTickers24h()
@@ -26,10 +28,12 @@ def windowedTickers(reverse=False):
     """
     List only the tickers belonging to a window
 
-    Args:
+    Parameters
+    ----------
         reverse (bool): Flag to return a inverted windowed list of tickers
 
-    Returns:
+    Returns
+    ----------
         list
     """
     tickers = listTickers24h()
@@ -44,7 +48,8 @@ def windowedTickersDfs():
     """
     Load tickers24h dataframe for each frame of the window.
 
-    Returns:
+    Returns
+    ----------
         dict, dict: All 24h tickers, Tickers' name for init and end frames
     """
     wTickers = windowedTickers()
@@ -57,7 +62,8 @@ def isFittedWindowComplete():
     Verification if a fitted window is complete.
     Fitted window: next window is calculated at each frame increment, tickers are intercaleted
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     wTickers = windowedTickers(reverse = True)
@@ -84,7 +90,8 @@ def isSpacedWindowComplete():
     Verification if a spaced window is complete.
     Spaced window: next window starts after the last frame of previous window.
 
-    Returns:
+    Returns
+    ----------
         bool
     """
     tickers = allTickers(reverse = True)

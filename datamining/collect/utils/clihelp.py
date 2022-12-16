@@ -2,7 +2,8 @@ def usage(file):
     """
     Print script's help
 
-    Args:
+    Parameters
+    ----------
         file (str): name of the file
     """
     print(file)

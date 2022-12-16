@@ -8,10 +8,12 @@ def reduceFlatMarkets(markets):
     """
     Reduces the total amount of markets without movement to FLAT_MARKETS_QTY
 
-    Args:
+    Parameters
+    ----------
         markets (dict):
 
-    Returns:
+    Returns
+    ----------
         dict
     """
     mask = np.isin(markets['flat'], markets['buy'], invert=True) + np.isin(markets['flat'], markets['sell'], invert=True)

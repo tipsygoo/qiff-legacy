@@ -11,12 +11,14 @@ def createWindowDirWithCategories(markets, firstFrame, lastFrame):
     Create a directory with categories as subdirectories
     and the market directory at the lowest level.
 
-    Args:
+    Parameters
+    ----------
         markets (dict): Markets classified by market move
         firstFrame (str): Date (name) of first ticker frame
         lastFrame (str): Date (name) of last ticker frame 
 
-    Returns:
+    Returns
+    ----------
         str: window directory name
     """
     window = firstFrame + '-' + lastFrame
@@ -36,12 +38,14 @@ def createWindowDirStructure(markets, firstFrame, lastFrame):
     """
     Create a directory with a market directory as subdirectory
 
-    Args:
+    Parameters
+    ----------
         markets (list): All markets names
         firstFrame (str): Date (name) of first ticker frame
         lastFrame (str): Date (name) of last ticker frame 
 
-    Returns:
+    Returns
+    ----------
         str: window directory name
     """
     window = firstFrame + '-' + lastFrame
@@ -57,7 +61,8 @@ def removeMarketsWithIncompleteData(window, markets):
     """
     Iterats over markets to remove folders created buy don't contain complete information
 
-    Args:
+    Parameters
+    ----------
         window (str): Directory name
         markets (list): All markets names 
     """
