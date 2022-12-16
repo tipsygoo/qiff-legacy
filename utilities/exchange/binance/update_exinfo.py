@@ -6,27 +6,27 @@ current = dirname(realpath(__file__))
 parent = dirname(dirname(dirname(current)))
 sys.path.append(parent)
 
-from filesystem.io import writePickle
-
-from binance import Binance
-from exchange.binance import parser
-
 from common.logging import LogAgent
+from exchange.binance.api.binance import Binance
 
-from config.exchange.binance import BINANCE_INFO_DIR
+from exchange.binance import binance_info_parser
+from controllers.exinfo_controllers import exinfo_update
 
 
 def update():
-    """Retrieve current exchange information from API and store binary files on disk."""
-    exchange, submit = Binance.ExchangeInfo()
+    """
+    Retrieve current exchange information from API and store binary files on disk.
+    """
+    message = '<i>Update Binance exchange information failed</i>'
+    status, response = Binance.exchange()
 
-    message = '<i>Update exchange information failed</i>'
+    if status == 200:
+        parsedSymbolsInfo = binance_info_parser.symbols(response)
+        parsedExchangeInfo = binance_info_parser.exchange(response)
+        exinfo_update.binanceSymbols(parsedSymbolsInfo)
+        exinfo_update.binanceExchangeData(parsedExchangeInfo)
 
-    if submit:
-        writePickle(BINANCE_INFO_DIR, 'symbols', parser.symbols(exchange))
-        writePickle(BINANCE_INFO_DIR, 'exchange', parser.exchange(exchange))
-
-        message = 'Exchange information retrieved and updated'
+        message = 'Binance exchange information retrieved and updated'
         LogAgent.append('EVENT', __file__, 'update', message)
 
     return message
