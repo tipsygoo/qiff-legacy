@@ -14,8 +14,7 @@ from config.system.datetime import NOTIFY_STRING
 from config.system.network import URL_CONNECT_TIMEOUT, URL_READ_TIMEOUT
 
 load_dotenv()
-TELEGRAM_PARSE_MODE = os.getenv('TELEGRAM_PARSE_MODE')
-TELEGRAM_API_ENDPOINT = os.getenv('TELEGRAM_API_ENDPOINT')
+
 APP_VERSION = os.getenv('APP_VERSION')
 
 
@@ -23,8 +22,8 @@ class Notify(object):
     """
     Create notification messages or ticket to send to corresponding telegram channel.
     """
-    PARSE_MODE = TELEGRAM_PARSE_MODE
-    BOT_ENDPOINT = TELEGRAM_API_ENDPOINT + '/bot'
+    PARSE_MODE = os.getenv('TELEGRAM_PARSE_MODE')
+    BOT_ENDPOINT = os.getenv('TELEGRAM_API_ENDPOINT') + '/bot'
 
     HTTP = urllib3.PoolManager(cert_reqs='CERT_REQUIRED', ca_certs=certifi.where())
     TIMEOUT = urllib3.Timeout(connect=URL_CONNECT_TIMEOUT, read=URL_READ_TIMEOUT)
