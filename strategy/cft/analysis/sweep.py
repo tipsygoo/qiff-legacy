@@ -4,7 +4,7 @@ from datetime import datetime as dt
 from controllers.sniff_controllers.sniff import sniffdata_update
 
 from config.system.datetime import ISO_STRING
-from config.cft.strategy import SIMULTANEOUS_SNIFFERS, SWEEP_FRAME_DURATION
+from config.strategy.cft.scheme import SIMULTANEOUS_SNIFFERS, SWEEP_FRAME_DURATION
 
 
 def assignframes(ns, markets, sniffers):
