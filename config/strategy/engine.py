@@ -6,8 +6,7 @@
 RESET_ON_EXPLORATION = False
 
 # #
-# Time to wait for the next markets exploration.
-# Time in seconds
+# Time in seconds to wait for the next markets exploration.
 # @var=int
 # #
 EXPLORATION_WAIT_TIME = 3600
