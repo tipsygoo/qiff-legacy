@@ -14,7 +14,7 @@ ADAPTERS_IN_USE = ['enp3s0']
 # Complete path to shell scripts to test connectivity
 # @var=str
 # #
-CONN_SCRIPT_PATH = 'sytem/shell/scripts/network'
+CONN_SCRIPT_PATH = 'system/shell/scripts/network'
 
 # #
 # Reconnection attempts after connectivity failure
