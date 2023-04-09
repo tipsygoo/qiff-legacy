@@ -1,6 +1,6 @@
 from datetime import datetime as dt
 
-from config.system.datetime import ISO_STRING
+from config.system.datetime import FILE_STRING
 
 from filesystem.interface import moveFile, makeDirectory
 
@@ -20,7 +20,7 @@ def relocateFile(basename, filename, source, destPath):
     ----------
         bool
     """
-    folder = str(dt.now().strftime(ISO_STRING)) + ' ' + basename
+    folder = str(dt.now().strftime(FILE_STRING)) + ' ' + basename
     category = destPath.split('/')[-1]
 
     if makeDirectory(folder, destPath):
